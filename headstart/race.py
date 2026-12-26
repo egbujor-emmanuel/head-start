@@ -41,13 +41,13 @@ def main() -> None:
     tick = np.arange(int(END * 10) + 1) / 10
     path = {s: PchipInterpolator(tick, c.loc[s].loc[men].to_numpy(), axis=1) for s in (False, True)}
 
-    fig, ax = plt.subplots(figsize=(9, 7.6), dpi=100); fig.subplots_adjust(left=.205, right=.965, top=.83, bottom=.085)
+    fig, ax = plt.subplots(figsize=(9, 7.6), dpi=100); fig.subplots_adjust(left=.205, right=.965, top=.83, bottom=.095)
     y = np.arange(n); far = float(path[True](END).max())
     ax.set_xlim(-.12, far + .45); ax.set_ylim(-.9, n - .1); ax.set_yticks(y, men); ax.tick_params(axis="y", labelcolor=F.INK, labelsize=10)
     ax.set_xlabel("Yards gained upfield since the snap"); ax.xaxis.grid(True, color=F.HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False); ax.axvline(0, color=F.SOFT, lw=1.2)
     F.heading(fig, f"{out['ahead after 1.5 s']} of {n} men get upfield sooner when a pass is easy to see coming", "Every lane is one edge rusher racing himself, slowed four times. Averages of all his real passes, 2023 to 2025.")
     for x, colour, text in ((.03, F.IDLE, "Coin-flip downs"), (.215, F.EDGE, "Near-sure passes")):
-        fig.text(x, .862, "\u25cf", size=15, color=colour, va="center"); fig.text(x + .022, .862, text, size=11, va="center")
+        fig.add_artist(plt.Line2D([x + .008], [.862], marker="o", ms=9, color=colour, lw=0)); fig.text(x + .022, .862, text, size=11, va="center")
     clock = fig.text(.965, .862, "", size=13, weight="bold", ha="right", va="center")
     gap = ax.hlines(y, 0, 0, color=F.EDGE, lw=2.4, alpha=.45)
     dots = {s: ax.scatter(np.zeros(n), y, s=78, color=F.EDGE if s else F.IDLE, edgecolor="white", lw=1.4, zorder=3 + s) for s in (False, True)}

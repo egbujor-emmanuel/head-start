@@ -1,0 +1,96 @@
+"""Assemble the public notebook from the very files this study runs on, so the two can never differ."""
+from __future__ import annotations
+
+import base64
+from pathlib import Path
+
+import nbformat as nbf
+
+OUT = Path("notebook/head-start.ipynb")
+md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
+
+
+def module(path: str) -> nbf.NotebookNode:
+    return code(f"%%writefile {path}\n" + Path(path).read_text(encoding="utf-8").rstrip())
+
+
+def packed(paths: list[Path]) -> nbf.NotebookNode:
+    body = ",\n".join(f'    "{p.as_posix()}": "{base64.b64encode(p.read_bytes()).decode()}"' for p in paths)
+    cell = code("# The typeface used in the charts and the game (Saira Semi Condensed, SIL Open Font License), packed so nothing is downloaded.\nimport base64\nFILES = {\n"
+                + body + "\n}\nfor name, data in FILES.items():\n    Path(name).parent.mkdir(parents=True, exist_ok=True)\n    Path(name).write_bytes(base64.b64decode(data))")
+    cell.metadata["_kg_hide-input"] = True
+    return cell
+
+
+def hidden(cell: nbf.NotebookNode) -> nbf.NotebookNode:
+    cell.metadata["_kg_hide-input"] = True
+    return cell
+
+
+SETUP = '''import subprocess
+import sys
+from pathlib import Path
+from IPython.display import HTML, Image, display
+
+try:
+    import duckdb
+except ImportError:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "duckdb"], check=True)
+for folder in ("headstart", "tests", "results", "figures", "data/pq", "game/vendor"):
+    Path(folder).mkdir(parents=True, exist_ok=True)
+Path("headstart/__init__.py").touch()
+RAW = next(p.parent for root in ("/kaggle/input", "raw") if Path(root).exists() for p in Path(root).rglob("combine_tracking.csv"))
+
+
+def run(*step):
+    """Run one step in its own process, show what it says, and stop the notebook if it fails."""
+    done = subprocess.run([sys.executable, "-W", "ignore", "-m", *map(str, step)], capture_output=True, text=True)
+    print(done.stdout.strip())
+    if done.returncode:
+        raise RuntimeError(done.stderr[-3000:])
+
+
+print("Contest files:", RAW)'''
+
+
+def cells() -> list[nbf.NotebookNode]:
+    fonts = sorted(Path("headstart/fonts").glob("*.ttf")) + sorted(Path("game/vendor").glob("*.woff2"))
+    return [
+        md("# Head Start: what knowing a pass is coming is worth in Combine speed\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
+           "It writes each step to a small file, runs it, and shows what it found.\n\n"
+           "1. Read the contest files\n2. How sure was it a pass?\n3. One row per man and play\n4. The locked test\n5. The price in Combine speed\n6. The figures, the race and the call sheet\n7. Try it yourself"),
+        code(SETUP), packed(fonts),
+        md("## 1. Read the contest files\nThe tracking files are large, so we keep only the columns we use."),
+        module("headstart/unpack.py"), code("run(\"headstart.unpack\", RAW)"),
+        md("## 2. How sure was it a pass?\nWe estimate the odds of a pass from what everyone in the stadium can see before the snap: down, distance, field position, score, clock, win probability, and whether the offense is in shotgun or hurrying. "
+           "A game never helps to estimate its own odds. Preseason and playoff games get odds from a model that has only seen the regular season.\n\n"
+           "Everything below counts in **doublings** of those odds. From a coin flip, three doublings make a pass 8-in-9 sure.\n\n"
+           "## 3. One row per man and play\nEdge rushers and tackles, with their speed 0.5 s and 1.0 s after the snap. Men already moving, men dropping into coverage and plays wiped out by penalty are left out."),
+        module("headstart/own_games.py"), code("run(\"headstart.own_games\")"),
+        md("## 4. The locked test\nEach man is compared with himself in the same game, with his line-up spot and the shotgun held fixed. Ranges come from resampling men.\n\n"
+           "Everything was first found in the **regular season**. The code and the pass marks were then fixed, and the test was run once on **preseason and playoff games**, whose speeds had not been looked at. Three things had to hold after Holm's correction:\n\n"
+           "- **H1** edge rushers start quicker on likely passes, when it is a real pass\n- **H2** they also do it when the play turns out to be a run, so they react to what they expect and not to what they see\n- **H3** the change is larger than for tackles, who know the play"),
+        module("headstart/test_price.py"), module("headstart/test_unseen.py"),
+        md("Before trusting the test on real plays, we plant known answers in made-up plays and check that it finds them, and that it finds nothing when nothing is planted."),
+        module("tests/test_unseen.py"), code("run(\"pytest\", \"-q\", \"-p\", \"no:cacheprovider\", \"tests/test_unseen.py\")"),
+        code("run(\"headstart.test_unseen\", \"regular\")"), code("run(\"headstart.test_unseen\", \"unseen\")"),
+        md("## 5. The price in Combine speed\nHow much faster would a man have to be at the Combine to start as well while guessing? We divide what knowing adds, beyond what it adds for tackles, by the game speed that goes with 1 yd/s of **tracked top speed in the Combine 40-yard dash**.\n\n"
+           "One choice was changed after the locked test: the test took men *listed* as DE or OLB, and some of them mostly line up inside. The price uses snaps where he **lined up on the edge**. With listed positions the price is about half as large; both are shown. "
+           "So that no choice is hidden, we compute the price every reasonable way and plot them all."),
+        module("headstart/price.py"), code("run(\"headstart.price\")"),
+        md("## 6. The figures, the race and the call sheet"),
+        module("headstart/figures.py"), code("run(\"headstart.figures\")\nfor name in (\"1_men\", \"2_knowing\", \"3_price\", \"4_ways\"):\n    display(Image(f\"figures/{name}.png\", width=820))"),
+        module("headstart/pair.py"), module("headstart/race.py"), code("run(\"headstart.race\")\ndisplay(Image(\"figures/0_race.gif\"))"),
+        module("headstart/sheet.py"), code("run(\"headstart.sheet\")\ndisplay(Image(\"figures/5_call_sheet.png\", width=820))"),
+        md("**What a quicker start is worth.** The same man in the same game, with the odds, down, distance and spot held fixed: how many more pressures per 100 rushes go with each extra yard per second?"),
+        module("headstart/value.py"), code("run(\"headstart.value\")"),
+        md("## 7. Try it yourself\nSix snaps, about ten seconds. Half the time you know what is coming and half the time you guess. Then race your own head start against the NFL's."),
+        hidden(module("game/template.html")), hidden(module("game/vendor/gsap.min.js")), module("headstart/build_game.py"),
+        code("import html\nrun(\"headstart.build_game\")\npage = html.escape(Path(\"game/head_start.html\").read_text(encoding=\"utf-8\"), quote=True)\n"
+             "display(HTML(f'<iframe title=\"Head Start, the reaction game\" srcdoc=\"{page}\" style=\"width:100%;height:760px;border:0\" allow=\"clipboard-write\"></iframe>'))"),
+    ]
+
+
+if __name__ == "__main__":
+    nb = nbf.v4.new_notebook(cells=cells(), metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}, "language_info": {"name": "python"}})
+    nbf.validate(nb); OUT.parent.mkdir(exist_ok=True); nbf.write(nb, OUT); print(OUT, round(OUT.stat().st_size / 1024), "KB", len(nb.cells), "cells")

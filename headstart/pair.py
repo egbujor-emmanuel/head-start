@@ -26,7 +26,7 @@ def paths(con: duckdb.DuckDBPyConnection, plays: pd.DataFrame) -> pd.DataFrame:
         t0 as (select game_id, play_id, min(time) snap from 'data/pq/game_tracking_{y}.parquet' semi join want using (game_id, play_id) where event = 'ball_snap' group by all)
         select game_id, play_id, m, round(date_diff('millisecond', snap, time) / 100.0)::int k, x, y, s from trk join t0 using (game_id, play_id)
         where k between {STEPS[0]} and {STEPS[-1]}""").df() for y in sorted(plays.season.unique())]
-    d = pd.concat(parts).drop_duplicates(["game_id", "play_id", "m", "k"]).sort_values(["game_id", "play_id", "k"])
+    d = pd.concat(parts).drop_duplicates(["game_id", "play_id", "m", "k"]).sort_values(["game_id", "play_id", "m", "k"])
     at = d[d.k == 0].set_index(["game_id", "play_id", "m"])[["x", "y"]].rename(columns={"x": "x0", "y": "y0"})
     last = d[d.k == 10].set_index(["game_id", "play_id", "m"])[["x"]].rename(columns={"x": "x1"})
     d = d.join(at, on=["game_id", "play_id", "m"]).join(last, on=["game_id", "play_id", "m"])

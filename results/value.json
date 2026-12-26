@@ -1,0 +1,26 @@
+{
+ "regular season": {
+  "rushes": 10213,
+  "pressure rate": 12.082639772838538,
+  "points per yd/s": {
+   "est": 4.08,
+   "range90": [
+    3.12,
+    4.97
+   ],
+   "p": 1.4513354185187057e-13
+  }
+ },
+ "preseason and playoffs": {
+  "rushes": 3189,
+  "pressure rate": 12.292254625274381,
+  "points per yd/s": {
+   "est": 5.23,
+   "range90": [
+    4.14,
+    6.28
+   ],
+   "p": 1.1562156789981802e-15
+  }
+ }
+}

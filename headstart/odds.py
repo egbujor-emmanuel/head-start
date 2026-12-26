@@ -10,8 +10,9 @@ import sys
 import duckdb
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import log_loss, roc_auc_score
+
+from headstart.own_games import model, with_odds
 
 NFLVERSE = "data/ext/nflverse"
 OUT = "data/pq/odds_v2.parquet"
@@ -33,16 +34,6 @@ def load_plays(seasons: tuple[int, ...]) -> pd.DataFrame:
         where season_type = 'REG' and (pass = 1 or rush = 1) and xpass is not null
           and coalesce(qb_kneel, 0) = 0 and coalesce(qb_spike, 0) = 0 and down is not null
         order by season, week, game_id, play_id""").df()
-
-
-def model() -> HistGradientBoostingClassifier:
-    return HistGradientBoostingClassifier(max_iter=140, learning_rate=0.08, max_leaf_nodes=24,
-                                          min_samples_leaf=60, l2_regularization=1.0, random_state=0)
-
-
-def with_odds(plays: pd.DataFrame, p: np.ndarray) -> pd.DataFrame:
-    p = p.clip(0.005, 0.995)
-    return plays.assign(p=p, B=np.log2(p / (1 - p)).clip(-1, 3.2))
 
 
 def cross_fitted(plays: pd.DataFrame, folds: int = 4) -> pd.DataFrame:

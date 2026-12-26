@@ -7,8 +7,8 @@ from __future__ import annotations
 import duckdb
 import numpy as np
 import pandas as pd
-
-from headstart.odds import model, with_odds
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import roc_auc_score
 
 SEASONS = (2023, 2024, 2025)
 EDGE, TACKLE = ("DE", "OLB"), ("T",)
@@ -32,6 +32,17 @@ def plays(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return d.assign(sd=(d.hs - d.vs) * sign, wp=np.where(d.home == 1, d.hwp, 1 - d.hwp),
                     gsr=(4 - d.qtr).clip(lower=0) * 900 + d.secs, hsr=np.where(d.qtr.isin([1, 3]), 900, 0) + d.secs,
                     gun=d.txt.str.contains("Shotgun").astype(int), nh=d.txt.str.contains("No Huddle").astype(int)).reset_index(drop=True)
+
+
+def model() -> HistGradientBoostingClassifier:
+    return HistGradientBoostingClassifier(max_iter=140, learning_rate=0.08, max_leaf_nodes=24,
+                                          min_samples_leaf=60, l2_regularization=1.0, random_state=0)
+
+
+def with_odds(plays: pd.DataFrame, p: np.ndarray) -> pd.DataFrame:
+    """B is the log2 odds of a pass: one unit is one doubling. Kept between -1 and 3.2, where men have plenty of snaps."""
+    p = p.clip(0.005, 0.995)
+    return plays.assign(p=p, B=np.log2(p / (1 - p)).clip(-1, 3.2))
 
 
 def odds(d: pd.DataFrame, folds: int = 4) -> pd.DataFrame:
@@ -70,3 +81,14 @@ def men(con: duckdb.DuckDBPyConnection, play_odds: pd.DataFrame, season_types: t
     d = pd.concat(parts, ignore_index=True)
     rushing = (d.grp == "tackle") | (d.y == 0) | d.cover.fillna("NO_ASSIGNMENT").eq("NO_ASSIGNMENT")
     return d[rushing & (d.s0.fillna(0) < MAX_SET_SPEED)].reset_index(drop=True)[TABLE]
+
+
+def main() -> None:
+    d = odds(plays(duckdb.connect()))
+    for kind, g in d.groupby("season_type"):
+        print(f"{kind}: {len(g):,} plays, {g.y.mean():.0%} passes, AUC {roc_auc_score(g.y, g.p):.3f}")
+    d.drop(columns="txt").to_parquet("data/pq/own_odds.parquet")
+
+
+if __name__ == "__main__":
+    main()
