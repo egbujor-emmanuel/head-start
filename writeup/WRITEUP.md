@@ -59,7 +59,7 @@ This is a price tag, not a law. It moves with the choices above, and leaving out
 
 This can be used before the game. We gave each offense a number from its *earlier* games only, then looked at the next one. The same man in the same season started 0.22 yards per second faster for every extra doubling of warning (0.10 to 0.33). None of 500 random reshuffles of the offenses did as well. It showed in 2024 and 2025, but not in 2023, when we had only 18 men. Part of it is simply winning, since a team that is ahead does not have to throw. And it is about starts, not sacks: pressure was no higher against the offenses that gave more warning.
 
-**One opponent, one page.** This is what Tampa Bay's staff could have printed before that Carolina game, from weeks 1 to 17.
+**One opponent, one page.** This is the page we would hand Tampa Bay's staff before that Carolina game. Carolina's snaps are from weeks 1 to 17.
 
 | Carolina's look | Snaps | League | Carolina passed | Rusher's usual start |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ This can be used before the game. We gave each offense a number from its *earlie
 
 The league column is the chance of a pass in those same situations. The first row says play the run: under center on first down, Carolina threw about half as often as others would. The third row is the one to warn him about. On passes there, rushers start as fast as on 3rd and 7 to 9, yet Carolina ran on four of every ten.
 
-The last column comes from the call sheet, which holds for any opponent.
+The last column comes from our call sheet, which pools every opponent over three seasons.
 
 ![Call sheet chart. Inches gained one second after the snap against his own coin-flip downs, for twelve situations. 4th and 4 to 6 is highest at 15 inches, 3rd and 4 to 6 gives 12, 1st and 10 in shotgun gives 4, and 1st and 10 under center is 13 inches behind.](../figures/5_call_sheet.png)
 
