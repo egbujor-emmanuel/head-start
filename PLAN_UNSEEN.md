@@ -1,4 +1,47 @@
-# Locked test plan: does knowing still buy speed in seasons and in men we have never seen?
+# Locked test plan: does the head start show up in games we never used?
+
+**Version 3, locked 2026-12-26 before any speed from these games was read.** Versions 1 and 2 are kept below. Their files (2022, 2021 and 2017 to 2019 tracking) could not be downloaded and were never opened.
+
+## The unseen games
+The contest files also hold **preseason and playoff games, 2023 to 2025**. Every finding so far came from the regular season only. Before locking we read only counts of these games, missing values and how well the pass odds predict pass or run (AUC 0.80 preseason, 0.83 playoffs). No speeds.
+
+| | Rows | Men |
+|---|---|---|
+| Edge rushers, real passes | 3,769 | 61 preseason, 23 playoffs |
+| Edge rushers, runs | 3,179 | 61, 22 |
+| Tackles, real passes | 3,396 | 50, 11 |
+| Tackles, runs | 2,965 | 50, 12 |
+
+These are new games, mostly the same men (5% of edge rows and 18% of tackle rows are men absent from our regular-season table). So this tests whether the effect repeats in new games. It does not test new men.
+
+## Fixed in advance
+- **Code:** `headstart/own_games.py` reads the regular season and the unseen games with one recipe. `headstart/test_unseen.py` is the test. `tests/test_unseen.py` plants known answers and finds them.
+- **Pass odds:** contest fields only (down, distance, field position, score, clock, quarter, win probability, home, no-huddle, shotgun). The model is trained on regular-season plays only.
+- **Men:** listed DE or OLB, not in coverage on passes; blockers listed T. Not already moving at the snap. Plays wiped out by penalty are out.
+- **Comparison:** a man against himself in the same game, line-up spot and shotgun held fixed. Ranges come from resampling men.
+- **Clock:** 1.0 s after the snap on real passes (no play action), 0.5 s on runs, before most handoffs change what he sees.
+
+## What the regular season says, same code (`results/own_regular.json`)
+| yd/s per doubling of the pass odds | Estimate | 90% range |
+|---|---|---|
+| H1. Edge rushers, real passes | +0.119 | 0.100 to 0.140 |
+| H2. Edge rushers, runs that looked like passes | +0.043 | 0.029 to 0.057 |
+| H3. Edge minus tackles, average of passes and runs | +0.041 | 0.027 to 0.054 |
+| Tackles, real passes | +0.081 | 0.069 to 0.094 |
+| Tackles, runs | +0.000 | -0.015 to 0.014 |
+
+**A correction found on the way:** earlier tackle numbers (+0.064 on passes) used only plays with a rookie pass rusher on the field, under half of the tackle plays. All tackle plays give +0.081. We keep the full set, which lowers the blocker-adjusted price from 0.075 s to **0.051 s [0.019, 0.089]** of 40-yard-dash time.
+
+## Decision
+- **Holds up:** H1, H2 and H3 all pass Holm at 5%, one-sided.
+- **Partly:** H1 and H2 pass, H3 does not. We then say the quicker start repeats, and that the part beyond what blockers do was not confirmed.
+- **Falls:** H1 or H2 fails. The claim that goes with it is dropped and the failure is reported.
+- Strength, simulated from the regular season at this size, one-sided 5%: H1 about 100%, H2 87%, edge minus tackle on passes alone 48%, on runs alone 57%. That is why H3 averages the two.
+- One run. The price itself stays a regular-season number; the unseen edge-minus-tackle gap is printed beside it whichever way it goes.
+
+---
+
+# Version 2 (superseded, never run)
 
 Written before any of the files below were on this computer. The code that runs the test is committed with this plan.
 
