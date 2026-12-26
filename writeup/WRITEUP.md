@@ -2,11 +2,13 @@
 
 **What knowing a pass is coming is worth, in Combine speed**
 
-It is November 2025, and Donovan Ezeiruaku lines up on the edge for 1st and 10. It is early in the game and could be a run or a pass. It is a pass, and one second after the snap he is moving at 3.40 yards per second. Late in the same half he lines up for another 1st and 10. This time there are 53 seconds left and the offense is not huddling. Everyone in the stadium knows: we put the odds of a pass at 94%, against 51% before. One second after the snap he is moving at 3.69.
+It is the last week of the 2025 season, and Tampa Bay leads Carolina by six in the third quarter. YaYa Diaby lines up on the edge for 1st and 10. It could be a run or a pass. It is a pass, and one second after the snap he is moving at 3.79 yards per second.
 
-Same man, same night, same down and distance. The Combine tells us how fast he is. It does not tell us how much of a fast start came from his legs and how much came from knowing.
+Now there are 18 seconds left. Carolina is down two, on its own 3-yard line. It is 1st and 10 again, from the same shotgun look, and everyone in the stadium knows what is coming. One second after the snap Diaby is moving at 4.27.
 
-One pair of plays proves nothing. So we measured it on every edge rush by the young players the contest tracks, and put it in a unit scouts already use.
+Same man, same game, same down and distance. The Combine tells us how fast he is. It does not tell us how much of a fast start came from his legs and how much came from knowing.
+
+One pair of plays proves nothing, even one picked by rule: of 565 such pairs, it is the closest to the man's own averages. So we measured it on every edge rush by the young players the contest tracks, and put it in a unit scouts already use.
 
 ## Every man races himself
 
@@ -36,7 +38,7 @@ In the regular season, each doubling adds 0.119 yards per second to an edge rush
 | Edge rushers, runs that looked like passes | +0.043 | **+0.025** | 0.000 to 0.049 |
 | Edge rushers minus tackles, both kinds of play | +0.041 | **+0.039** | 0.014 to 0.064 |
 
-The result on passes is firm. The result on runs only just passed, and tackles crept up a little on those runs too (+0.019), so we use it as support and rest the price on passes. Most of these men also played in the regular season, so this is a test on new games rather than on new men.
+The result on passes is firm. The result on runs only just passed: its range touches zero, and tackles crept up a little on those runs too (+0.019). So we use it as support and rest the price on passes. Most of these men also played in the regular season, so this is a test on new games rather than on new men.
 
 ## What is it worth in Combine speed?
 

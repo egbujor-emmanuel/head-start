@@ -11,7 +11,7 @@ from headstart import figures as F, test_price as t
 from headstart.pair import paths
 
 NEAR_SURE, LONG = .87, 10
-OPENING = {"game": 2025111700, "man": "Donovan Ezeiruaku", "plays": (368, 2173)}
+SAD_GAME = 2025111700      # the first Dallas game after the death of Marshawn Kneeland is not a place to look for an example
 
 
 def rushes(d: pd.DataFrame) -> pd.DataFrame:
@@ -38,11 +38,17 @@ def gap(q: pd.DataFrame, y: str, seed: int = 27) -> dict:
     return {"long": int(q.long.sum()), "shorter": int((1 - q.long).sum()), "est": est["est"], "range90": est["range90"]}
 
 
-def opening(d: pd.DataFrame) -> list[dict]:
-    q = d[(d.game_id == OPENING["game"]) & (d.man == OPENING["man"]) & d.play_id.isin(OPENING["plays"])]
-    odds = pd.read_parquet("data/pq/own_odds.parquet")[["game_id", "play_id", "down", "ytg", "p"]]
-    q = q.merge(odds, on=["game_id", "play_id"]).sort_values("play_id")
-    return [{"play": int(r.play_id), "down": int(r.down), "to go": int(r.ytg), "pass odds": round(float(r.p), 2), "speed after 1.0 s": round(float(r.s10), 2)} for r in q.itertuples()]
+def opening(d: pd.DataFrame) -> dict:
+    """The example that opens the writeup, picked by rule: one coin-flip and one near-sure pass, same man, game, down, distance and look,
+    on first down, closest to that man's own two averages."""
+    men = F.men_side_by_side(d)
+    q = d[F.ON_EDGE(d) & d.man.isin(men.index) & (d.game_id != SAD_GAME)].dropna(subset=["s10"])
+    q = q.merge(pd.read_parquet("data/pq/own_odds.parquet")[["game_id", "play_id", "down", "ytg", "p"]], on=["game_id", "play_id"])
+    q = q[q.down == 1]
+    pairs = q[q.B.between(*F.TOSS)].merge(q[q.B >= F.SURE], on=["m", "man", "game_id", "gun", "down", "ytg"], suffixes=("_flip", "_sure")).join(men[["mean_toss", "mean_sure"]], on="man")
+    best = pairs.assign(miss=np.hypot(pairs.s10_flip - pairs.mean_toss, pairs.s10_sure - pairs.mean_sure)).sort_values(["miss", "game_id", "play_id_flip"]).iloc[0]
+    side = lambda k: {"play": int(best[f"play_id_{k}"]), "pass odds": round(float(best[f"p_{k}"]), 2), "speed after 1.0 s": round(float(best[f"s10_{k}"]), 2)}
+    return {"pairs": len(pairs), "man": best.man, "game": int(best.game_id), "down": int(best.down), "to go": int(best.ytg), "coin flip": side("flip"), "near sure": side("sure")}
 
 
 if __name__ == "__main__":

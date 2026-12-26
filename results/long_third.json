@@ -1,20 +1,21 @@
 {
- "opening pair": [
-  {
-   "play": 368,
-   "down": 1,
-   "to go": 10,
-   "pass odds": 0.51,
-   "speed after 1.0 s": 3.4
+ "opening pair": {
+  "pairs": 565,
+  "man": "YaYa Diaby",
+  "game": 2026010300,
+  "down": 1,
+  "to go": 10,
+  "coin flip": {
+   "play": 2074,
+   "pass odds": 0.59,
+   "speed after 1.0 s": 3.79
   },
-  {
-   "play": 2173,
-   "down": 1,
-   "to go": 10,
-   "pass odds": 0.94,
-   "speed after 1.0 s": 3.69
+  "near sure": {
+   "play": 3837,
+   "pass odds": 0.9,
+   "speed after 1.0 s": 4.27
   }
- ],
+ },
  "third and 10+ against shorter": {
   "regular season": {
    "yards per second": {
