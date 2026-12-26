@@ -48,10 +48,10 @@ def draw(t: pd.DataFrame) -> None:
     ax.set_yticks(y, [f"{ORDINAL[r.down]} and {r['to go']}" + ("" if r.shotgun else ", under center") for _, r in t.iterrows()]); ax.tick_params(axis="y", labelcolor=F.INK, labelsize=11)
     for yy, p in zip(y, t["pass odds"]):
         ax.text(1.03, yy, f"{p:.0%}", transform=ax.get_yaxis_transform(), va="center", size=10.5)
-    ax.text(1.03, len(t) - .35, "Odds of a pass", transform=ax.get_yaxis_transform(), size=10, color=F.SOFT)
+    ax.text(1.03, len(t) - .35, "Chance of a pass", transform=ax.get_yaxis_transform(), size=10, color=F.SOFT)
     ax.set_ylim(-.7, len(t) + .1); ax.xaxis.grid(True, color=F.HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False)
     ax.set_xlabel("Inches gained or lost one second after the snap, against his own coin-flip downs")
-    F.heading(fig, "The call sheet: which downs hand an edge rusher a head start", "Real passes from the regular season, 2023 to 2025. Shotgun unless it says under center; situations with 80 or more rushes.\nThe odds are what down, distance, score, clock and formation said before the snap. Lines show 90% ranges.")
+    F.heading(fig, "The call sheet: which downs hand an edge rusher a head start", "Real passes from the regular season, 2023 to 2025. Shotgun unless it says under center; situations with 80 or more rushes.\nThe chance is what down, distance, score, clock and formation said before the snap. Lines show 90% ranges.")
     F.save(fig, "5_call_sheet")
 
 

@@ -63,11 +63,11 @@ def cells() -> list[nbf.NotebookNode]:
         md("# Head Start: what knowing a pass is coming is worth in Combine speed\n\n"
            "**An edge rusher who can tell a pass is coming starts as if he were 0.33 yards per second faster at the Combine** (90% range 0.13 to 0.59). That is about nine-tenths of the typical gap between two edge rushers.\n\n"
            "- All 23 men with enough rushes of both kinds start quicker on near-sure passes than on coin-flip downs, by 0.36 yards per second on average.\n"
-           "- It held up in preseason and playoff games, tested once with the plan fixed first.\n"
-           "- For the same man, each extra yard per second at that moment goes with about 4 more pressures per 100 rushes.\n\n"
-           "Short on time? Go to **section 6** for the race and the call sheet, or **section 7** to try it on yourself.\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
+           "- That head start repeated almost exactly in preseason and playoff games. The price itself is a regular-season estimate: in those games the Combine link did not show up.\n"
+           "- An offense's earlier games say how fast the same rusher will start against it next week. Section 7 ranks all 32.\n\n"
+           "Short on time? Go to **section 6** for the race, **section 7** for the weekly sheet, or **section 8** to try it on yourself.\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
            "It writes each step to a small file, runs it, and shows what it found.\n\n"
-           "1. Read the contest files\n2. How sure was it a pass?\n3. One row per man and play\n4. The locked test\n5. The price in Combine speed\n6. The figures, the race and the call sheet\n7. Try it yourself"),
+           "1. Read the contest files\n2. How sure was it a pass?\n3. One row per man and play\n4. The locked test\n5. The price in Combine speed\n6. The figures and the race\n7. The Tuesday job\n8. Try it yourself"),
         code(SETUP), packed(fonts),
         md("## 1. Read the contest files\nThe tracking files are large, so we keep only the columns we use."),
         module("headstart/unpack.py"), code("run(\"headstart.unpack\", RAW)"),
@@ -78,27 +78,34 @@ def cells() -> list[nbf.NotebookNode]:
         module("headstart/own_games.py"), code("run(\"headstart.own_games\")"),
         md("## 4. The locked test\nEach man is compared with himself in the same game, with his line-up spot and the shotgun held fixed. Ranges come from resampling men.\n\n"
            "Everything was first found in the **regular season**. The code and the pass marks were then fixed, and the test was run once on **preseason and playoff games**, whose speeds had not been looked at. Three things had to hold after Holm's correction:\n\n"
-           "- **H1** edge rushers start quicker on likely passes, when it is a real pass\n- **H2** they also do it when the play turns out to be a run, so they react to what they expect and not to what they see\n- **H3** the change is larger than for tackles, who know the play"),
+           "- **H1** edge rushers start quicker on likely passes, when it is a real pass\n- **H2** they also do it when the play turns out to be a run\n- **H3** the change is larger than for tackles, who know the play"),
         module("headstart/test_price.py"), module("headstart/test_unseen.py"),
         md("Before trusting the test on real plays, we plant known answers in made-up plays and check that it finds them, and that it finds nothing when nothing is planted."),
         module("tests/test_unseen.py"), code("run(\"pytest\", \"-q\", \"-p\", \"no:cacheprovider\", \"tests/test_unseen.py\")"),
         code("run(\"headstart.test_unseen\", \"regular\")"), code("run(\"headstart.test_unseen\", \"unseen\")"),
+        md("All three passed, but read the parts. Passes repeated almost exactly. On **runs alone** the gap over tackles did not repeat (+0.006), so H3 is carried by passes. Section 6 returns to the runs, and nothing in the writeup rests on them."),
         md("## 5. The price in Combine speed\nHow much faster would a man have to be at the Combine to start as well while guessing? We divide what knowing adds, beyond what it adds for tackles, by the game speed that goes with 1 yd/s of **tracked top speed in the Combine 40-yard dash**.\n\n"
            "One choice was changed after the locked test: the test took men *listed* as DE or OLB, and some of them mostly line up inside. The price uses snaps where he **lined up on the edge**. With listed positions the price is about half as large; both are shown. "
-           "So that no choice is hidden, we try 576 ways of counting. In 292 of them the Combine measure has no sure link to game speed, so there is no exchange rate and no price; that includes every way that uses speed one second into the 40. The other 284 are plotted."),
+           "In preseason and playoff games alone the Combine link did not show up, so the price is a regular-season estimate. So that no choice is hidden, we try 576 ways of counting. In 292 of them the Combine measure has no sure link to game speed, so there is no price; that includes every way that uses our sensor reading one second into the 40, which was too noisy (the league's own 10-yard split does go with game starts). The other 284 are plotted."),
         module("headstart/price.py"), code("run(\"headstart.price\")"),
-        md("## 6. The figures, the race and the call sheet"),
+        md("## 6. The figures and the race"),
         module("headstart/figures.py"), code("run(\"headstart.figures\")\nshow(\"1_men.png\", \"Each of 23 edge rushers starts quicker on near-sure passes than on coin-flip downs\", width=820)\n"
                                                 "show(\"2_knowing.png\", \"Speed gained per doubling of the pass odds, edge rushers and tackles, regular season and unseen games\", width=820)\n"
                                                 "show(\"3_price.png\", \"Tracked Combine top speed against speed one second after the snap for 31 edge rushers, with the price marked\", width=820)\n"
+                                                "show(\"4_choices.png\", \"The price when one choice at a time is changed\", width=820)\n"
                                                 "show(\"4_ways.png\", \"The price counted 284 ways, smallest to largest, with the headline 47th smallest\", width=820)"),
+        md("**What a line coach would ask.** Is it only the down, the width, the hurry-up? Does the league's own get-off time agree? Are the runs just draws? Which Combine numbers go with game starts, and does one man carry the price?"),
+        module("headstart/checks.py"), code("run(\"headstart.checks\")"),
         module("headstart/pair.py"), module("headstart/race.py"), code("run(\"headstart.race\")\nshow(\"0_race.gif\", \"Animated race of 23 edge rushers, each against himself: near-sure passes against coin-flip downs\")"),
+        md("## 7. The Tuesday job\nFirst the call sheet: which downs hand an edge rusher a head start, whoever the opponent is."),
         module("headstart/sheet.py"), code("run(\"headstart.sheet\")\nshow(\"5_call_sheet.png\", \"Inches gained or lost after one second in twelve down-and-distance situations\", width=820)"),
-        md("**Two smaller checks.** The pair of plays that opens the writeup, picked by rule, and third-and-10-or-more against shorter third downs that were just as sure to be passes: the same man in the same season, with the odds held fixed. We noticed the second one after looking at the call sheet, so read it as a question for the film room. It is there in 2023, 2025 and the unseen games, and not in 2024."),
+        md("**Who gives the head start away?** Each offense gets a number from its earlier games only. Does it say how fast the same rusher starts against it this week? Then one opponent's page, as it could have been printed before the game."),
+        module("headstart/tuesday.py"), code("run(\"headstart.tuesday\")\nshow(\"6_giveaway.png\", \"All 32 offenses in 2025 by the share of passes on coin-flip and near-sure downs\", width=820)"),
+        md("**Two smaller checks.** The pair of plays that opens the writeup, picked by rule (one game is left out of the search, out of respect), and third-and-10-or-more against shorter third downs that were just as sure to be passes: the same man in the same season, with the odds held fixed. We noticed the second one after looking at the call sheet, so read it as a question for the film room. It is there in 2023, 2025 and the unseen games, and not in 2024."),
         module("headstart/long_third.py"), code("run(\"headstart.long_third\")"),
         md("**What a quicker start is worth.** The same man in the same game, with the odds, down, distance and spot held fixed: how many more pressures per 100 rushes go with each extra yard per second?"),
         module("headstart/value.py"), code("run(\"headstart.value\")"),
-        md("## 7. Try it yourself\nSix snaps, about ten seconds. Half the time you know what is coming and half the time you guess. Then race your own head start against the NFL's."),
+        md("## 8. Try it yourself\nSix snaps, about ten seconds. Half the time you know what is coming and half the time you guess. Then race your own head start against the NFL's."),
         hidden(module("game/template.html")), hidden(module("game/vendor/gsap.min.js")), module("headstart/build_game.py"),
         code("import html\nimport warnings\nrun(\"headstart.build_game\")\npage = html.escape(Path(\"game/head_start.html\").read_text(encoding=\"utf-8\"), quote=True)\n"
              "warnings.filterwarnings(\"ignore\", message=\"Consider using IPython\")\ndisplay(HTML(f'<iframe title=\"Head Start, the reaction game\" srcdoc=\"{page}\" style=\"width:100%;height:760px;border:0\" allow=\"clipboard-write\"></iframe>'))"),

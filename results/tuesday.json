@@ -1,0 +1,410 @@
+{
+ "earlier weeks, same rusher": {
+  "rushes": 7751,
+  "m": 55,
+  "est": 0.22,
+  "range90": [
+   0.1,
+   0.33
+  ]
+ },
+ "offenses resampled": {
+  "rushes": 7751,
+  "team": 96,
+  "est": 0.22,
+  "range90": [
+   0.05,
+   0.38
+  ]
+ },
+ "shuffles that did as well": "0 of 500",
+ "by season": {
+  "2023": {
+   "rushes": 1201,
+   "m": 18,
+   "est": -0.11,
+   "range90": [
+    -0.49,
+    0.23
+   ]
+  },
+  "2024": {
+   "rushes": 2856,
+   "m": 39,
+   "est": 0.28,
+   "range90": [
+    0.08,
+    0.47
+   ]
+  },
+  "2025": {
+   "rushes": 3694,
+   "m": 50,
+   "est": 0.28,
+   "range90": [
+    0.1,
+    0.46
+   ]
+  }
+ },
+ "playoffs, from the regular season": {
+  "rushes": 720,
+  "m": 22,
+  "est": 0.79,
+  "range90": [
+   0.27,
+   1.09
+  ]
+ },
+ "average start, least to most warning": [
+  3.75,
+  3.79,
+  3.8,
+  3.94
+ ],
+ "pressure per 100 rushes, least to most warning": [
+  13.2,
+  11.8,
+  12.1,
+  12.0
+ ],
+ "1st and 10": {
+  "under center": {
+   "rushes": 184,
+   "start": 3.08,
+   "pressure per 100": 11.4
+  },
+  "shotgun": {
+   "rushes": 2435,
+   "start": 3.73,
+   "pressure per 100": 8.7
+  },
+  "under center, coin flip both ways": {
+   "rushes": 39,
+   "start": 3.36,
+   "pressure per 100": 15.4
+  },
+  "shotgun, coin flip both ways": {
+   "rushes": 898,
+   "start": 3.56,
+   "pressure per 100": 6.1
+  }
+ },
+ "odd weeks against even weeks, r": 0.64,
+ "earlier weeks against this week, r": 0.33,
+ "teams 2025": [
+  {
+   "off": "LAR",
+   "give": 1.151,
+   "sure": 0.25,
+   "flip": 0.533,
+   "passes": 623
+  },
+  {
+   "off": "NE",
+   "give": 1.424,
+   "sure": 0.282,
+   "flip": 0.42,
+   "passes": 609
+  },
+  {
+   "off": "SEA",
+   "give": 1.443,
+   "sure": 0.328,
+   "flip": 0.448,
+   "passes": 518
+  },
+  {
+   "off": "GB",
+   "give": 1.47,
+   "sure": 0.319,
+   "flip": 0.412,
+   "passes": 546
+  },
+  {
+   "off": "BUF",
+   "give": 1.477,
+   "sure": 0.298,
+   "flip": 0.394,
+   "passes": 584
+  },
+  {
+   "off": "SF",
+   "give": 1.498,
+   "sure": 0.332,
+   "flip": 0.413,
+   "passes": 624
+  },
+  {
+   "off": "JAX",
+   "give": 1.513,
+   "sure": 0.308,
+   "flip": 0.376,
+   "passes": 643
+  },
+  {
+   "off": "IND",
+   "give": 1.521,
+   "sure": 0.309,
+   "flip": 0.388,
+   "passes": 598
+  },
+  {
+   "off": "CHI",
+   "give": 1.53,
+   "sure": 0.363,
+   "flip": 0.413,
+   "passes": 637
+  },
+  {
+   "off": "DET",
+   "give": 1.591,
+   "sure": 0.385,
+   "flip": 0.394,
+   "passes": 624
+  },
+  {
+   "off": "HOU",
+   "give": 1.594,
+   "sure": 0.328,
+   "flip": 0.356,
+   "passes": 643
+  },
+  {
+   "off": "DEN",
+   "give": 1.619,
+   "sure": 0.342,
+   "flip": 0.365,
+   "passes": 663
+  },
+  {
+   "off": "DAL",
+   "give": 1.622,
+   "sure": 0.37,
+   "flip": 0.36,
+   "passes": 681
+  },
+  {
+   "off": "PHI",
+   "give": 1.635,
+   "sure": 0.336,
+   "flip": 0.346,
+   "passes": 572
+  },
+  {
+   "off": "MIN",
+   "give": 1.646,
+   "sure": 0.367,
+   "flip": 0.361,
+   "passes": 570
+  },
+  {
+   "off": "KC",
+   "give": 1.649,
+   "sure": 0.331,
+   "flip": 0.343,
+   "passes": 686
+  },
+  {
+   "off": "ARI",
+   "give": 1.657,
+   "sure": 0.345,
+   "flip": 0.313,
+   "passes": 744
+  },
+  {
+   "off": "PIT",
+   "give": 1.667,
+   "sure": 0.363,
+   "flip": 0.348,
+   "passes": 592
+  },
+  {
+   "off": "LAC",
+   "give": 1.697,
+   "sure": 0.334,
+   "flip": 0.3,
+   "passes": 680
+  },
+  {
+   "off": "MIA",
+   "give": 1.702,
+   "sure": 0.349,
+   "flip": 0.313,
+   "passes": 530
+  },
+  {
+   "off": "LV",
+   "give": 1.719,
+   "sure": 0.391,
+   "flip": 0.313,
+   "passes": 598
+  },
+  {
+   "off": "CIN",
+   "give": 1.734,
+   "sure": 0.367,
+   "flip": 0.291,
+   "passes": 687
+  },
+  {
+   "off": "BAL",
+   "give": 1.757,
+   "sure": 0.393,
+   "flip": 0.323,
+   "passes": 501
+  },
+  {
+   "off": "NYG",
+   "give": 1.772,
+   "sure": 0.405,
+   "flip": 0.301,
+   "passes": 624
+  },
+  {
+   "off": "CAR",
+   "give": 1.777,
+   "sure": 0.408,
+   "flip": 0.297,
+   "passes": 579
+  },
+  {
+   "off": "TB",
+   "give": 1.825,
+   "sure": 0.412,
+   "flip": 0.281,
+   "passes": 622
+  },
+  {
+   "off": "ATL",
+   "give": 1.829,
+   "sure": 0.386,
+   "flip": 0.267,
+   "passes": 577
+  },
+  {
+   "off": "WAS",
+   "give": 1.861,
+   "sure": 0.379,
+   "flip": 0.22,
+   "passes": 564
+  },
+  {
+   "off": "NO",
+   "give": 1.885,
+   "sure": 0.396,
+   "flip": 0.227,
+   "passes": 670
+  },
+  {
+   "off": "CLE",
+   "give": 1.945,
+   "sure": 0.449,
+   "flip": 0.253,
+   "passes": 637
+  },
+  {
+   "off": "NYJ",
+   "give": 1.999,
+   "sure": 0.489,
+   "flip": 0.236,
+   "passes": 607
+  },
+  {
+   "off": "TEN",
+   "give": 2.047,
+   "sure": 0.481,
+   "flip": 0.2,
+   "passes": 646
+  }
+ ],
+ "example": {
+  "season": 2025,
+  "week": 18,
+  "offense": "CAR",
+  "rows": [
+   {
+    "down": 1,
+    "togo": "10+",
+    "gun": 1,
+    "snaps": 202,
+    "chance": 0.69416,
+    "passed": 0.67327,
+    "inches": 4.41373
+   },
+   {
+    "down": 1,
+    "togo": "10+",
+    "gun": 0,
+    "snaps": 146,
+    "chance": 0.3373,
+    "passed": 0.18493,
+    "inches": -13.01461
+   },
+   {
+    "down": 2,
+    "togo": "10+",
+    "gun": 1,
+    "snaps": 82,
+    "chance": 0.82002,
+    "passed": 0.81707,
+    "inches": 7.07716
+   },
+   {
+    "down": 2,
+    "togo": "7 to 9",
+    "gun": 1,
+    "snaps": 60,
+    "chance": 0.80308,
+    "passed": 0.85,
+    "inches": 5.36151
+   },
+   {
+    "down": 3,
+    "togo": "4 to 6",
+    "gun": 1,
+    "snaps": 59,
+    "chance": 0.9292,
+    "passed": 0.84746,
+    "inches": 11.67815
+   },
+   {
+    "down": 3,
+    "togo": "10+",
+    "gun": 1,
+    "snaps": 45,
+    "chance": 0.92485,
+    "passed": 0.86667,
+    "inches": 7.72861
+   },
+   {
+    "down": 3,
+    "togo": "1 to 3",
+    "gun": 1,
+    "snaps": 40,
+    "chance": 0.67496,
+    "passed": 0.6,
+    "inches": 8.86977
+   },
+   {
+    "down": 2,
+    "togo": "4 to 6",
+    "gun": 1,
+    "snaps": 38,
+    "chance": 0.65924,
+    "passed": 0.73684,
+    "inches": 4.56444
+   },
+   {
+    "down": 2,
+    "togo": "4 to 6",
+    "gun": 0,
+    "snaps": 34,
+    "chance": 0.33603,
+    "passed": 0.5,
+    "inches": NaN
+   }
+  ],
+  "snaps": 892
+ }
+}

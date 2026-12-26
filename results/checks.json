@@ -1,0 +1,233 @@
+{
+ "regular season": {
+  "real passes": {
+   "all": {
+    "rows": 10213,
+    "men": 56,
+    "est": 0.122,
+    "range90": [
+     0.1,
+     0.146
+    ]
+   },
+   "down and distance held fixed": {
+    "rows": 10213,
+    "men": 56,
+    "est": 0.112,
+    "range90": [
+     0.09,
+     0.136
+    ]
+   },
+   "1st and 10 from shotgun only": {
+    "rows": 2435,
+    "men": 56,
+    "est": 0.16,
+    "range90": [
+     0.121,
+     0.205
+    ]
+   },
+   "no hurry-up": {
+    "rows": 8763,
+    "men": 56,
+    "est": 0.124,
+    "range90": [
+     0.102,
+     0.148
+    ]
+   },
+   "ball position known": {
+    "rows": 1054,
+    "men": 46,
+    "est": 0.151,
+    "range90": [
+     0.108,
+     0.197
+    ]
+   },
+   "ball position known, width held fixed": {
+    "rows": 1054,
+    "men": 46,
+    "est": 0.123,
+    "range90": [
+     0.081,
+     0.169
+    ]
+   },
+   "league get-off time, seconds": {
+    "rows": 9923,
+    "men": 56,
+    "est": -0.022,
+    "range90": [
+     -0.027,
+     -0.017
+    ]
+   }
+  },
+  "runs": {
+   "all": {
+    "rows": 10213,
+    "men": 56,
+    "est": 0.047,
+    "range90": [
+     0.03,
+     0.064
+    ]
+   },
+   "a lineman is tracked": {
+    "rows": 6844,
+    "men": 56,
+    "est": 0.039,
+    "range90": [
+     0.024,
+     0.058
+    ]
+   },
+   "pass sets removed": {
+    "rows": 6527,
+    "men": 56,
+    "est": 0.022,
+    "range90": [
+     0.005,
+     0.044
+    ]
+   },
+   "share showing a pass set, %": {
+    "pass likely (80% or more)": 14.7,
+    "run likelier than pass": 3.2
+   }
+  }
+ },
+ "preseason and playoffs": {
+  "real passes": {
+   "all": {
+    "rows": 3189,
+    "men": 63,
+    "est": 0.125,
+    "range90": [
+     0.101,
+     0.147
+    ]
+   },
+   "down and distance held fixed": {
+    "rows": 3189,
+    "men": 63,
+    "est": 0.134,
+    "range90": [
+     0.094,
+     0.17
+    ]
+   },
+   "1st and 10 from shotgun only": {
+    "rows": 707,
+    "men": 61,
+    "est": 0.134,
+    "range90": [
+     0.063,
+     0.2
+    ]
+   },
+   "no hurry-up": {
+    "rows": 2813,
+    "men": 63,
+    "est": 0.129,
+    "range90": [
+     0.105,
+     0.152
+    ]
+   },
+   "ball position known": {
+    "rows": 505,
+    "men": 45,
+    "est": 0.107,
+    "range90": [
+     0.041,
+     0.178
+    ]
+   },
+   "ball position known, width held fixed": {
+    "rows": 505,
+    "men": 45,
+    "est": 0.094,
+    "range90": [
+     0.027,
+     0.167
+    ]
+   },
+   "league get-off time, seconds": {
+    "rows": 2969,
+    "men": 63,
+    "est": -0.02,
+    "range90": [
+     -0.025,
+     -0.016
+    ]
+   }
+  },
+  "runs": {
+   "all": {
+    "rows": 2715,
+    "men": 62,
+    "est": 0.039,
+    "range90": [
+     0.015,
+     0.062
+    ]
+   },
+   "a lineman is tracked": {
+    "rows": 1717,
+    "men": 61,
+    "est": 0.022,
+    "range90": [
+     -0.009,
+     0.054
+    ]
+   },
+   "pass sets removed": {
+    "rows": 1635,
+    "men": 61,
+    "est": 0.0,
+    "range90": [
+     -0.027,
+     0.028
+    ]
+   },
+   "share showing a pass set, %": {
+    "pass likely (80% or more)": 15.4,
+    "run likelier than pass": 2.7
+   }
+  }
+ },
+ "Combine numbers against game starts": {
+  "sensor_top": {
+   "r": 0.52,
+   "men": 31
+  },
+  "sensor_one_second": {
+   "r": 0.06,
+   "men": 31
+  },
+  "ten_yd_split": {
+   "r": -0.63,
+   "men": 32
+  },
+  "forty": {
+   "r": -0.65,
+   "men": 32
+  },
+  "vertical": {
+   "r": 0.46,
+   "men": 37
+  },
+  "broad_jump": {
+   "r": 0.61,
+   "men": 37
+  }
+ },
+ "price, leaving out one man at a time": {
+  "smallest": 0.24,
+  "largest": 0.37,
+  "smallest without": "Byron Young from the line"
+ }
+}

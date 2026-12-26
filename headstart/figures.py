@@ -22,7 +22,7 @@ ON_EDGE = lambda d: (d.grp == "edge") & (d["al"] == "EDGE") & (d.season_type == 
 for face in (Path(__file__).parent / "fonts").glob("*.ttf"):
     font_manager.fontManager.addfont(face)
 plt.rcParams.update({"font.family": "Saira SemiCondensed", "font.weight": 500, "axes.labelweight": 500, "axes.unicode_minus": False, "font.size": 12, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT,
-                     "axes.edgecolor": HAIR, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 1, "xtick.major.size": 0, "ytick.major.size": 0, "svg.fonttype": "none"})
+                     "axes.edgecolor": HAIR, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 1, "xtick.major.size": 0, "ytick.major.size": 0, "ytick.alignment": "center", "svg.fonttype": "none"})
 
 
 def table() -> pd.DataFrame:
@@ -70,10 +70,10 @@ def fig_men(d: pd.DataFrame) -> dict:
 
 def fig_knowing() -> None:
     reg, new = (json.load(open(f"results/own_{k}.json")) for k in ("regular", "unseen"))
-    lines = [("edge pass", "Edge rushers, real passes", EDGE), ("edge run", "Edge rushers, runs that\nlooked like passes", EDGE),
-             ("tackle pass", "Tackles, real passes", BLOCK), ("tackle run", "Tackles, runs that\nlooked like passes", BLOCK)]
+    lines = [("edge pass", "Edge rushers, real passes", EDGE), ("edge run", "Edge rushers, runs", EDGE),
+             ("tackle pass", "Tackles, real passes", BLOCK), ("tackle run", "Tackles, runs", BLOCK)]
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.9), sharex=True, sharey=True); fig.subplots_adjust(left=.215, right=.97, top=.72, bottom=.13, wspace=.07)
-    for ax, src, name in zip(axes, (reg, new), ("Regular season: where we found it", "Preseason and playoffs: tested once, plan locked first")):
+    for ax, src, name in zip(axes, (reg, new), ("Regular season: where we found it", "Preseason and playoffs: the test")):
         for i, (key, _, colour) in enumerate(lines):
             r = src[key]; yy = len(lines) - 1 - i
             ax.hlines(yy, *r["range90"], color=colour, lw=2); ax.scatter(r["est"], yy, s=80, color=colour, edgecolor="white", lw=1.5, zorder=3)
@@ -82,8 +82,8 @@ def fig_knowing() -> None:
         ax.xaxis.grid(True, color=HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False); ax.set_ylim(-.6, 3.6); ax.set_xlim(-.022, .175)
         ax.set_yticks(range(4), [l[1] for l in lines][::-1]); ax.tick_params(axis="y", labelcolor=INK)
     fig.supxlabel("Extra speed each time the odds of a pass double (yards per second)", size=11, color=SOFT, y=.015)
-    heading(fig, "He reacts to what he expects, and it repeats in games we had never used",
-            "Even on a run, an edge rusher starts quicker if the down looked like a pass. Tackles know the play, and on runs they show little change.\nPasses are measured one second after the snap, runs half a second after. Lines show 90% ranges.")
+    heading(fig, "On passes the head start repeats in new games. On runs it is thin.",
+            "What each man gains every time the odds of a pass double, against himself in the same game. Tackles know the play; rushers do not.\nPasses are measured one second after the snap, runs half a second after. Lines show 90% ranges.")
     save(fig, "2_knowing")
 
 
@@ -103,7 +103,7 @@ def fig_price(d: pd.DataFrame) -> None:
     ax.set_xlabel("Tracked top speed in the Combine 40-yard dash (yards per second)"); ax.set_ylabel("Speed one second after the snap (yards per second)")
     ax.yaxis.grid(True, color=HAIR); ax.set_axisbelow(True); ax.spines["left"].set_visible(False)
     heading(fig, f"Knowing a pass is coming is worth {h['price']:.2f} yd/s of Combine speed",
-            f"That is {h['gaps']:.1f} of the typical gap between two edge rushers (90% range {h['gaps_lo']:.1f} to {h['gaps_hi']:.1f}). Each dot is one man, sized by rushes;\nCombine sensor speed and his regular-season starts go together, r = {h['r']:.2f}, {h['men']} men.")
+            f"That is {h['gaps']:.1f} of the usual spread among edge rushers (90% range {h['gaps_lo']:.1f} to {h['gaps_hi']:.1f}). Each dot is one man, sized by rushes, and\nthe line gives more weight to men with more rushes. Regular season, r = {h['r']:.2f}, {h['men']} men.")
     save(fig, "3_price")
 
 
@@ -116,16 +116,34 @@ def fig_curve() -> None:
     x = np.arange(len(c)); ax.vlines(x, c.gaps_lo, c.gaps_hi.clip(upper=7), color="#cce3fd", lw=1.4); ax.scatter(x, c.gaps, s=9, color=EDGE, zorder=3)
     ax.scatter(k, h["gaps"], s=95, color=INK, edgecolor="white", lw=1.5, zorder=5)
     ax.annotate(f"Our headline, {h['gaps']:.1f}: {k + 1}th smallest of {len(c)}", (k, h["gaps"]), (10, 92), textcoords="offset points", size=11, arrowprops=dict(arrowstyle="-", color=SOFT, lw=1))
-    ax.axhline(0, color=SOFT, lw=1.2); ax.set_ylim(-.15, 7); ax.set_ylabel("Worth of knowing, in typical\ngaps between edge rushers", linespacing=.95); ax.yaxis.grid(True, color=HAIR); ax.set_axisbelow(True)
+    ax.axhline(0, color=SOFT, lw=1.2); ax.set_ylim(-.15, 7); ax.set_ylabel("Worth of knowing, in usual\nspreads among edge rushers", linespacing=.95); ax.yaxis.grid(True, color=HAIR); ax.set_axisbelow(True)
     for i, (col, val, label) in enumerate(rows):
         on = x[(c[col].astype(str) == str(val)).to_numpy()]
         low.scatter(on, np.full(len(on), len(rows) - 1 - i), marker="|", s=48, color=INK if k in on else IDLE, lw=1.3)
     low.set_yticks(range(len(rows)), [r[2] for r in rows][::-1]); low.tick_params(axis="y", labelcolor=INK, labelsize=10); low.set_ylim(-.7, len(rows) - .3); low.set_xticks([])
     for a in (ax, low): a.spines[["left", "bottom"]].set_visible(False); a.set_xlim(-2, len(c) + 1)
-    heading(fig, f"Counted {len(c)} ways, the price is usually higher than ours", "Each blue dot is one way to count, with its 90% range (cut at 7). Only ways whose Combine measure has a sure link to game speed\ncan give a price. The marks below show the choices behind each; darker rows are choices our headline makes.")
+    heading(fig, f"The price of knowing, counted {len(c)} ways", "Each blue dot is one way to count, with its 90% range (cut at 7). Only ways whose Combine measure has a sure link to game speed\ncan give a price. Ways that do not subtract tackles run higher. Darker rows below are choices our headline makes.")
     save(fig, "4_ways")
 
 
+def fig_choices() -> None:
+    """Change one choice at a time and see what happens to the headline."""
+    r = json.load(open("results/price.json")); one, h = r["one change at a time"], r["headline"]
+    rows = [("Our price", h, INK), ("Every man listed as DE or OLB, wherever he lined up", one["listed DE or OLB"], EDGE), ("At equal body weight", one["equal weight"], EDGE), ("All games, not only the regular season", one["all games"], EDGE),
+            ("Men with 100 or more rushes", one["100"], EDGE), ("Fake handoffs kept in", one["all passes"], EDGE), ("What tackles gain is not taken away", one["raw"], EDGE),
+            ("Preseason and playoff games only", None, None), ("Combine speed one second into the 40", None, None)]
+    fig, ax = plt.subplots(figsize=(9, 5.2)); fig.subplots_adjust(left=.42, right=.94, top=.8, bottom=.13)
+    for y, (_, v, colour) in zip(range(len(rows))[::-1], rows):
+        if v is None:
+            ax.text(.02, y, "No price: no sure link to game starts", va="center", size=10.5, color=SOFT, bbox=dict(facecolor="white", edgecolor="none", pad=1.5)); continue
+        ax.hlines(y, v["lo"], v["hi"], color=colour, lw=2, alpha=.6); ax.scatter(v["price"], y, s=80, color=colour, edgecolor="white", lw=1.5, zorder=3); ax.text(v["hi"] + .02, y, f"{v['price']:.2f}", va="center", size=10.5)
+    ax.axvline(0, color=SOFT, lw=1.2); ax.axvline(h["price"], color=INK, lw=1, ls=(0, (2, 3)), alpha=.5, zorder=0)
+    ax.set_yticks(range(len(rows))[::-1], [x[0] for x in rows]); ax.tick_params(axis="y", labelcolor=INK, labelsize=11); ax.set_ylim(-.6, len(rows) - .4); ax.set_xlim(-.02, 1.55)
+    ax.xaxis.grid(True, color=HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False); ax.set_xlabel("Worth of knowing, in yards per second of Combine top speed")
+    heading(fig, "Change one choice and the price moves, mostly up", "Each row changes one thing about how we count. Lines show 90% ranges.")
+    save(fig, "4_choices")
+
+
 if __name__ == "__main__":
-    d = table(); out = fig_men(d); fig_knowing(); fig_price(d); fig_curve()
+    d = table(); out = fig_men(d); fig_knowing(); fig_price(d); fig_choices(); fig_curve()
     json.dump(out, open("results/men.json", "w"), indent=1); print(out)

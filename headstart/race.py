@@ -45,7 +45,7 @@ def main() -> None:
     y = np.arange(n); far = float(path[True](END).max())
     ax.set_xlim(-.12, far + .45); ax.set_ylim(-.9, n - .1); ax.set_yticks(y, men); ax.tick_params(axis="y", labelcolor=F.INK, labelsize=10)
     ax.set_xlabel("Yards gained upfield since the snap"); ax.xaxis.grid(True, color=F.HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False); ax.axvline(0, color=F.SOFT, lw=1.2)
-    F.heading(fig, f"{out['ahead after 1.5 s']} of {n} men get upfield sooner when a pass is easy to see coming", "Every lane is one edge rusher racing himself, slowed four times. Averages of all his real passes, 2023 to 2025.")
+    F.heading(fig, f"{n} edge rushers, each racing himself", "Every lane is one edge rusher racing himself, slowed four times. Averages of all his real passes, 2023 to 2025.")
     for x, colour, text in ((.03, F.IDLE, "Coin-flip downs"), (.215, F.EDGE, "Near-sure passes")):
         fig.add_artist(plt.Line2D([x + .008], [.862], marker="o", ms=9, color=colour, lw=0)); fig.text(x + .022, .862, text, size=11, va="center")
     clock = fig.text(.965, .862, "", size=13, weight="bold", ha="right", va="center")
@@ -57,7 +57,7 @@ def main() -> None:
         gap.set_segments([[(p, i), (q, i)] for i, (p, q) in enumerate(zip(a, b))])
         for s, v in ((False, a), (True, b)):
             dots[s].set_offsets(np.column_stack([v, y]))
-        clock.set_text(f"{t:.2f} s after the snap" + (f"    average lead {np.mean(b - a) * INCHES:.0f} inches" if t >= END else ""))
+        clock.set_text(f"{t:.2f} s after the snap" + (f"    {int((b > a).sum())} of {n} ahead, by {np.mean(b - a) * INCHES:.0f} inches" if t >= END else ""))
         fig.canvas.draw()
         return Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3])
 

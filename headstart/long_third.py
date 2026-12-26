@@ -11,7 +11,7 @@ from headstart import figures as F, test_price as t
 from headstart.pair import paths
 
 NEAR_SURE, LONG = .87, 10
-SAD_GAME = 2025111700      # the first Dallas game after the death of Marshawn Kneeland is not a place to look for an example
+LEFT_OUT = 2025111700      # one game is left out of the search for an example, out of respect
 
 
 def rushes(d: pd.DataFrame) -> pd.DataFrame:
@@ -42,7 +42,7 @@ def opening(d: pd.DataFrame) -> dict:
     """The example that opens the writeup, picked by rule: one coin-flip and one near-sure pass, same man, game, down, distance and look,
     on first down, closest to that man's own two averages."""
     men = F.men_side_by_side(d)
-    q = d[F.ON_EDGE(d) & d.man.isin(men.index) & (d.game_id != SAD_GAME)].dropna(subset=["s10"])
+    q = d[F.ON_EDGE(d) & d.man.isin(men.index) & (d.game_id != LEFT_OUT)].dropna(subset=["s10"])
     q = q.merge(pd.read_parquet("data/pq/own_odds.parquet")[["game_id", "play_id", "down", "ytg", "p"]], on=["game_id", "play_id"])
     q = q[q.down == 1]
     pairs = q[q.B.between(*F.TOSS)].merge(q[q.B >= F.SURE], on=["m", "man", "game_id", "gun", "down", "ytg"], suffixes=("_flip", "_sure")).join(men[["mean_toss", "mean_sure"]], on="man")
