@@ -26,7 +26,7 @@ Obvious passing downs differ in other ways, so we asked what a line coach would 
 
 We found this in regular-season games. Then we fixed the code and ran it once on preseason and playoff games, with mostly the same men.
 
-![Edge rushers gain about 0.12 yards per second per doubling on real passes in both sets of games. On runs they gain 0.043, then 0.025 in the test. Tackles gain less on passes and little or nothing on runs.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Fd31b36483fdf6f018f80611d7112f1cb%2F2_knowing.png?generation=1798318990117530&alt=media)
+![Edge rushers gain about 0.12 yards per second per doubling on real passes in both sets of games. On runs they gain 0.043, then 0.025 in the test. Tackles gain less on passes and little or nothing on runs.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Fc11798bddede160c83217f96dc157894%2F2_knowing.png?generation=1798320799199412&alt=media)
 
 On passes it repeated almost exactly: 0.118, then 0.126.
 
@@ -40,11 +40,11 @@ Take a down that goes from a coin flip to 8 to 1. That adds 0.36 yards per secon
 
 How much faster would a man have to be at the Combine to start that well while guessing? Edge rushers with a higher tracked top speed in the 40-yard dash also start faster in regular-season games, and that line gives the answer.
 
-![Scatter plot of 31 edge rushers, tracked Combine top speed against speed one second after the snap. The line rises: 0.12 of extra start equals 0.33 of Combine speed.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Fec2baf64e365989f8896ac171f734cba%2F3_price.png?generation=1798319051125258&alt=media)
+![Scatter plot of 31 edge rushers, tracked Combine top speed against speed one second after the snap. The line rises: 0.12 of extra start equals 0.33 of Combine speed.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Fd95340a5394c109fdff18ad2cfedc2bb%2F3_price.png?generation=1798320803175153&alt=media)
 
 **Counted in yards per second, knowing is worth 0.33 yards per second of Combine top speed** (90% range 0.13 to 0.57, from the choice of men alone). On a stopwatch that is about 0.08 seconds of 40 time. The link runs through top speed (r = 0.52), the stopwatch 40 (-0.65) and the broad jump (0.61). Sensor speed one second into the 40 shows none (0.06).
 
-![Dot chart of the price when one choice changes. Ours is 0.33. Listed positions give 0.17, all games 0.46, tackles not subtracted 0.96, tackles subtracted as a share of speed -0.08.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Ffa8d6ea3c630632bc34a4d702b1e5304%2F4_choices.png?generation=1798319053827589&alt=media)
+![Dot chart of the price when one choice changes. Ours is 0.33. Listed positions give 0.17, all games 0.46, tackles not subtracted 0.96, tackles subtracted as a share of speed -0.08.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Fe3fa2fa3955cc16cff949a2ea65679d1%2F4_choices.png?generation=1798320811176473&alt=media)
 
 This is a price tag, not a law, and the tackles decide it. Take nothing away for them and it is 0.96. But a tackle is slower at that moment, and as a share of his own speed he gains as much as the rusher does. Counted that way, nothing is left. The head start itself does not depend on the tackles. Only its price does.
 
@@ -54,7 +54,7 @@ After the test we changed two choices: the unit, from 40 time to tracked top spe
 
 **What he already uses: the situation.** Here is how far each down moves him. The chance of a pass is a large part of it, but third down adds its own. From shotgun, a pass is about as likely on 3rd and 1 to 3 (67%) as on 1st and 10 (71%), yet he gains 9 inches on the first and 5 on the second.
 
-![Call sheet chart: inches gained one second after the snap in thirteen situations. 4th and 4 to 6 is highest at 15. 1st and 10 gives 5 from shotgun, but is 8 behind from pistol and 13 behind from under center.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2F63b794617ebc0afa80d2eb5c8d6e014a%2F5_call_sheet.png?generation=1798319056792864&alt=media)
+![Call sheet chart: inches gained one second after the snap in thirteen situations. 4th and 4 to 6 is highest at 15. 1st and 10 gives 5 from shotgun, but is 8 behind from pistol and 13 behind from under center.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2F85fc89947c689152766b4a5033a2192e%2F5_call_sheet.png?generation=1798320815386354&alt=media)
 
 **What he leaves behind: the opponent.** Every offense has habits, looks where it passes more or less than others would at the same down, distance, score and formation. We took each habit from an offense's *earlier* games only, then watched its next game.
 
@@ -64,7 +64,7 @@ The habits came through at full size: 1.11 times what we predicted (90% range 1.
 
 So there is a head start left to teach. This page, live in the notebook for any 2025 offense, teaches it.
 
-![Opponent page for Carolina. On 1st and 10 from under center it gives a pass 22%, against 33% for others. Then the real snaps land.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2Fc3b3d344d01662a67a33af841ff3f50b%2F7_opponent_page.gif?generation=1798319062996875&alt=media)
+![Opponent page for Carolina. On 1st and 10 from under center it gives a pass 22%, against 33% for others. Then the real snaps land.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2F20ae396ee83cd1897b29dcc01c95a959%2F7_opponent_page.gif?generation=1798320820704820&alt=media)
 
 Take the strongest habit each way before the last week of 2025, on 100 snaps or more. From under center on 1st and 10, others would pass 33% of the time. Carolina had called 27 passes in 146. *Plan for 22%.* From shotgun on 1st and 10, others would pass 66%. Denver had called 156 in 187. *Plan for 80%.* That week Carolina passed on 2 of 9, and Denver on 5 of 8: one hit, one miss.
 
