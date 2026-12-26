@@ -1,6 +1,6 @@
 """One price for knowing, in Combine sensor speed, and every other reasonable way of counting it.
 
-Headline: regular season, real passes, speed 1.0 s after the snap, edge rushers minus tackles,
+Headline: regular season, snaps where he lined up on the edge, real passes, speed 1.0 s after the snap, edge rushers minus tackles,
 divided by the game speed that goes with 1 yd/s of tracked top speed in the 40-yard dash.
 """
 from __future__ import annotations
@@ -19,8 +19,8 @@ MOVING = 1.0        # yd/s; the run starts here
 DRAWS, SEED = 1000, 27
 GAMES = {"regular season": ("REG",), "preseason and playoffs": ("PRE", "POST"), "all games": ("REG", "PRE", "POST")}
 MEASURES = {"sensor top speed": 1, "sensor speed after 1.0 s": 1, "stopwatch 40 time": -1}
-HEADLINE = dict(blockers="minus tackles", games="regular season", weight="as he is", measure="sensor top speed", fakes="real passes", compare="same game", least=30)
-CHOICES = dict(blockers=["minus tackles", "raw"], games=list(GAMES), weight=["as he is", "equal weight"], measure=list(MEASURES),
+HEADLINE = dict(who="lined up on the edge", blockers="minus tackles", games="regular season", weight="as he is", measure="sensor top speed", fakes="real passes", compare="same game", least=30)
+CHOICES = dict(who=["lined up on the edge", "listed DE or OLB"], blockers=["minus tackles", "raw"], games=list(GAMES), weight=["as he is", "equal weight"], measure=list(MEASURES),
                fakes=["real passes", "all passes"], compare=["same game", "same season"], least=[30, 100])
 MIN_LINK = 0.95     # share of resamples in which the Combine measure must go with game speed before it may serve as a unit
 
@@ -73,8 +73,10 @@ class Pricer:
         self.men = {g: np.sort(d[d.grp == g].m.unique()) for g in ("edge", "tackle")}
         self.pick = {g: rng.integers(0, len(m), (draws, len(m))) for g, m in self.men.items()}
 
-    def rows(self, grp: str, games: str, fakes: str) -> pd.DataFrame:
+    def rows(self, grp: str, games: str, fakes: str, who: str) -> pd.DataFrame:
         q = self.d[(self.d.grp == grp) & self.d.season_type.isin(GAMES[games])]
+        if grp == "edge" and who == "lined up on the edge":
+            q = q[q["al"] == "EDGE"]
         return q[q.fake == 0] if fakes == "real passes" else q
 
     def keep(self, key, make):
@@ -82,20 +84,20 @@ class Pricer:
             self.cache[key] = make()
         return self.cache[key]
 
-    def clue(self, grp: str, games: str, fakes: str, compare: str) -> tuple[float, np.ndarray]:
+    def clue(self, grp: str, games: str, fakes: str, compare: str, who: str = "listed DE or OLB") -> tuple[float, np.ndarray]:
         def make():
-            a, b = shares(self.rows(grp, games, fakes), self.y, compare, self.men[grp])
+            a, b = shares(self.rows(grp, games, fakes, who), self.y, compare, self.men[grp])
             i = self.pick[grp]
             return a.sum() / b.sum(), a[i].sum(1) / b[i].sum(1)
-        return self.keep(("clue", grp, games, fakes, compare), make)
+        return self.keep(("clue", grp, games, fakes, compare, who), make)
 
-    def price(self, blockers, games, weight, measure, fakes, compare, least) -> dict:
-        e, ed = self.clue("edge", games, fakes, compare)
+    def price(self, who, blockers, games, weight, measure, fakes, compare, least) -> dict:
+        e, ed = self.clue("edge", games, fakes, compare, who)
         if blockers == "minus tackles":
             b, bd = self.clue("tackle", games, fakes, compare)
             e, ed = e - b, ed - bd
-        k = self.keep(("link", games, weight, measure, fakes, least), lambda: link(
-            self.rows("edge", games, fakes), self.y, measure, weight, least, self.men["edge"], self.pick["edge"]))
+        k = self.keep(("link", who, games, weight, measure, fakes, least), lambda: link(
+            self.rows("edge", games, fakes, who), self.y, measure, weight, least, self.men["edge"], self.pick["edge"]))
         unit, unit_d = t.CLUE * e / k["slope"], t.CLUE * ed / k["draws"]
         lo, hi = np.quantile(unit_d, [.05, .95])
         return {"price": float(unit), "lo": float(lo), "hi": float(hi), "gaps": float(unit / k["sd"]), "gaps_lo": float(lo / k["sd"]), "gaps_hi": float(hi / k["sd"]),
@@ -138,7 +140,7 @@ def main() -> None:
         for k, r in out[part].items():
             show(k, r)
     print(out["curve"], "\nleft out, link not sure:", out["not usable as a unit"])
-    print(c.groupby("blockers").gaps.describe().round(2).to_string())
+    print(c.groupby(["who", "blockers"]).gaps.describe().round(2).to_string())
 
 
 if __name__ == "__main__":

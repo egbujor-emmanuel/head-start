@@ -14,7 +14,7 @@ def league():
     top = dict(zip(range(40), rng.normal(9.5, .4, 40))); B = rng.uniform(-1, 3.2, n); f = np.array([top.get(i, 9.5) for i in m])
     s = LINK * f + np.where(grp == "edge", CLUE, BLOCK) * B + rng.normal(0, .4, n)
     wt = np.random.default_rng(9).normal(260, 12, 200)
-    return pd.DataFrame({"season": rng.integers(2023, 2026, n), "season_type": "REG", "game_id": rng.integers(0, 10, n), "m": m, "grp": grp, "al": "a", "gun": rng.integers(0, 2, n),
+    return pd.DataFrame({"season": rng.integers(2023, 2026, n), "season_type": "REG", "game_id": rng.integers(0, 10, n), "m": m, "grp": grp, "al": "EDGE", "gun": rng.integers(0, 2, n),
                          "y": 1, "fake": 0, "B": B, "s10": s, "wt": wt[m], "sensor top speed": f, "stopwatch 40 time": 14.5 - f})
 
 

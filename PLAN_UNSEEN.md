@@ -50,6 +50,8 @@ These are new games, mostly the same men (5% of edge rows and 18% of tackle rows
 
 **Verdict by the locked rule: holds up.** H2 passed with nothing to spare (0.048 against 0.05). H3 is carried by passes; on runs alone the gap over tackles did not repeat. So the headline rests on real passes, and the run result is supporting evidence, always printed with its unseen number.
 
+**After the run, reported as such:** the locked test took men *listed* as DE or OLB, and some of them mostly line up inside. Counting only snaps lined up on the edge, the same test gives +0.125 on passes, +0.039 [0.015, 0.063] on runs and +0.046 [0.021, 0.071] over tackles, and also holds up. The price now uses these edge snaps (0.33 yd/s of Combine sensor speed; 0.17 with listed positions). Both are in `results/price.json`. The unseen games are too few to re-test the Combine link itself.
+
 ---
 
 # Version 2 (superseded, never run)
