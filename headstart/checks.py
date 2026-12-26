@@ -7,7 +7,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from headstart import figures as F, price, test_price as t
+from headstart import figures as F, own_games, price, test_price as t
 from headstart.own_games import SEASONS
 from headstart.test_unseen import sums
 
@@ -44,7 +44,8 @@ def slope(q: pd.DataFrame, y: str, hold: str | None = None, seed: int = 27) -> d
 def passes(q: pd.DataFrame) -> dict:
     known = q.dropna(subset=["wide"])
     known = known.assign(band=pd.qcut(known.wide, 8, labels=False))
-    return {"all": slope(q, "s10"), "down and distance held fixed": slope(q, "s10", "situation"), "1st and 10 from shotgun only": slope(q[(q.down == 1) & (q.ytg == 10) & (q.gun == 1)], "s10"),
+    return {"all": slope(q, "s10"), "down and distance held fixed": slope(q, "s10", "situation"), "1st and 10 from shotgun only": slope(q[(q.down == 1) & (q.ytg == 10) & (q.form == "shotgun")], "s10"),
+            "odds know the exact formation, and it is held fixed": slope(q.assign(B=q.B_form), "s10", "form"), "odds know formation and receivers": slope(q.assign(B=q.B_seen), "s10", "form"),
             "no hurry-up": slope(q[q.nh == 0], "s10"), "ball position known": slope(known, "s10"), "ball position known, width held fixed": slope(known, "s10", "band"),
             "league get-off time, seconds": slope(q, "player_get_off")}
 
@@ -75,12 +76,21 @@ def one_man_out(d: pd.DataFrame) -> dict:
     return {"smallest": round(got[low], 2), "largest": round(max(got.values()), 2), "smallest without": " ".join(low)}
 
 
+def scout_table(d: pd.DataFrame, per_doubling: float) -> dict:
+    """Take the head start off every rush, as the scout table does. Does a whole season's order of men change?"""
+    q = d[F.ON_EDGE(d)].dropna(subset=["s10"])
+    g = q.assign(fair=q.s10 - per_doubling * q.B.clip(0, 3)).groupby("m").agg(rushes=("s10", "size"), raw=("s10", "mean"), fair=("fair", "mean"))
+    g = g[g.rushes >= 100].rank()
+    return {"men with 100 rushes": len(g), "rank correlation": round(float(g.raw.corr(g.fair)), 2), "largest move, places": int((g.raw - g.fair).abs().max())}
+
+
 def main() -> None:
     con = duckdb.connect()
     con.execute("set threads = 2; set memory_limit = '900MB'")
     d = F.table()
     line, spots = look(con)
-    odds = pd.read_parquet("data/pq/own_odds.parquet")[["game_id", "play_id", "down", "ytg", "nh"]]
+    odds = pd.read_parquet("data/pq/own_odds.parquet")[["game_id", "play_id", "down", "ytg", "nh", "form", "p_form", "p_seen"]]
+    odds = odds.assign(B_form=own_games.with_odds(odds, odds.p_form).B, B_seen=own_games.with_odds(odds, odds.p_seen).B).drop(columns=["p_form", "p_seen"])
     off = con.execute("select game_id, play_id, nfl_id m, player_get_off from 'data/pq/player_play.parquet'").df()
     e = d[(d.grp == "edge") & (d["al"] == "EDGE")].merge(odds, on=["game_id", "play_id"]).merge(line, on=["game_id", "play_id"], how="left").merge(spots, on=["game_id", "play_id", "m"], how="left").merge(off, on=["game_id", "play_id", "m"], how="left")
     e = e.assign(situation=e.down.astype(str) + "_" + pd.cut(e.ytg, [0, 3, 6, 9, 99]).astype(str)).sort_values(["m", "game_id", "play_id"], ignore_index=True)
@@ -88,6 +98,9 @@ def main() -> None:
     for name, kinds in KINDS.items():
         q = e[e.season_type.isin(kinds)]
         out[name] = {"real passes": passes(q[(q.y == 1) & (q.fake == 0)]), "runs": runs(q[q.y == 0])}
+    same = F.men_side_by_side(e[e.form == "shotgun"])
+    out["the race on shotgun snaps only"] = {"men": len(same), "quicker": int((same.gain > 0).sum()), "mean gain": round(float(same.gain.mean()), 2)}
+    out["a season of rushes after the scout's correction"] = scout_table(d, out["regular season"]["real passes"]["all"]["est"])
     out["Combine numbers against game starts"] = combine_links(d)
     out["price, leaving out one man at a time"] = one_man_out(d)
     with open("results/checks.json", "w") as f:

@@ -44,12 +44,13 @@ def test_shared_slope_matches_the_first_locked_code():
 def test_other_games_never_train_the_odds(monkeypatch):
     rng = np.random.default_rng(1); n = 400; seen = []
     d = pd.DataFrame(rng.normal(size=(n, len(own_games.FEATURES))), columns=own_games.FEATURES).assign(
-        game_id=np.arange(n) // 10, y=rng.integers(0, 2, n), season_type=["REG"] * 300 + ["PRE"] * 100)
+        game_id=np.arange(n) // 10, y=rng.integers(0, 2, n), season_type=["REG"] * 300 + ["PRE"] * 100, form=rng.choice(["shotgun", "pistol"], n), receivers=rng.choice(["2x2", "3x1"], n))
     d["down"] = d.game_id
     class Spy:
         def fit(self, x, y): seen.append(set(x[:, 0].astype(int))); return self
         def predict_proba(self, x): seen.append(set(x[:, 0].astype(int))); return np.full((len(x), 2), .5)
     monkeypatch.setattr(own_games, "model", Spy)
     own_games.odds(d)
+    assert len(seen) == 30       # three recipes, each trained and used five times
     for trained, scored in zip(seen[::2], seen[1::2]):
         assert not trained & scored and max(trained) < 30

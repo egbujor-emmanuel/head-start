@@ -3,10 +3,10 @@
   "next game": {
    "snaps": 67494,
    "offenses": 96,
-   "est": 1.09,
+   "est": 1.11,
    "range90": [
-    0.99,
-    1.19
+    1.01,
+    1.21
    ]
   },
   "by season": {
@@ -15,178 +15,228 @@
     "offenses": 32,
     "est": 1.06,
     "range90": [
-     0.83,
-     1.26
+     0.84,
+     1.27
     ]
    },
    "2024": {
     "snaps": 23727,
     "offenses": 32,
-    "est": 1.13,
+    "est": 1.2,
     "range90": [
-     0.94,
-     1.3
+     1.01,
+     1.38
     ]
    },
    "2025": {
     "snaps": 24895,
     "offenses": 32,
-    "est": 1.09,
+    "est": 1.08,
     "range90": [
      0.95,
-     1.21
+     1.19
     ]
    }
   },
   "ahead": {
    "snaps": 21849,
    "offenses": 96,
-   "est": 1.19,
+   "est": 1.14,
    "range90": [
-    1.06,
-    1.32
+    1.01,
+    1.27
    ]
   },
   "behind": {
    "snaps": 32756,
    "offenses": 96,
-   "est": 0.96,
+   "est": 1.03,
    "range90": [
-    0.84,
-    1.07
+    0.91,
+    1.15
    ]
   },
   "game still open (win chance 20 to 80%, first three quarters)": {
    "snaps": 32049,
    "offenses": 96,
-   "est": 1.2,
+   "est": 1.22,
    "range90": [
-    1.06,
-    1.33
+    1.07,
+    1.36
    ]
   },
   "past average margin held fixed": 1.09,
   "playoffs, from the regular season": {
    "snaps": 4283,
    "offenses": 42,
-   "est": 1.21,
+   "est": 1.02,
    "range90": [
-    0.85,
-    1.55
+    0.62,
+    1.41
    ]
   },
-  "share of snaps where the habit moves the chance by 5 points": 0.24,
-  "by 10 points": 0.04
+  "share of snaps where the habit moves the chance by 5 points": 0.19,
+  "by 10 points": 0.02
  },
  "page against the situation alone": {
-  "pages with a clear habit used that week": 988,
-  "page closer": 623,
-  "%": 63,
+  "pages with a clear habit used that week": 950,
+  "page closer": 574,
+  "%": 60,
+  "range90, offenses resampled": [
+   57,
+   64
+  ],
   "by season": {
    "2023": {
-    "pages with a clear habit used that week": 298,
-    "page closer": 183,
+    "weeks": 289,
     "%": 61
    },
    "2024": {
-    "pages with a clear habit used that week": 346,
-    "page closer": 218,
-    "%": 63
+    "weeks": 316,
+    "%": 61
    },
    "2025": {
-    "pages with a clear habit used that week": 344,
-    "page closer": 222,
-    "%": 65
+    "weeks": 345,
+    "%": 59
    }
+  },
+  "snaps a week": 13.2,
+  "average miss, passes": {
+   "situation": 1.6,
+   "page": 1.43,
+   "tendency sheet": 1.71
+  },
+  "if habits were only noise, %": 41,
+  "if every habit were exactly true, %": 59,
+  "closer than the tendency sheet, %": 58,
+  "the same on every look seen 15 times": {
+   "weeks": 1212,
+   "%": 59,
+   "range90": [
+    56,
+    61
+   ],
+   "average miss, passes": {
+    "page": 2.65,
+    "tendency sheet": 3.09
+   }
+  }
+ },
+ "odds from earlier seasons only": {
+  "2024": {
+   "lasts": {
+    "snaps": 23727,
+    "offenses": 32,
+    "est": 1.25,
+    "range90": [
+     1.07,
+     1.41
+    ]
+   },
+   "weeks": 345,
+   "page closer, %": 61
+  },
+  "2025": {
+   "lasts": {
+    "snaps": 24895,
+    "offenses": 32,
+    "est": 1.12,
+    "range90": [
+     0.99,
+     1.23
+    ]
+   },
+   "weeks": 343,
+   "page closer, %": 57
   }
  },
  "steps": {
   "next game": [
    {
-    "snaps": 116,
-    "predicted": -0.1654480006251399,
-    "came": -0.18409068132235254,
-    "situation": 0.6409872330464904,
-    "passed": 0.45689655172413796
+    "snaps": 51,
+    "predicted": -0.16043388426672034,
+    "came": -0.12945608710351303,
+    "situation": 0.737299224358415,
+    "passed": 0.6078431372549019
    },
    {
-    "snaps": 1637,
-    "predicted": -0.12209383661371236,
-    "came": -0.12644469335766775,
-    "situation": 0.6151435326979244,
-    "passed": 0.48869883934025654
+    "snaps": 727,
+    "predicted": -0.11626029381130026,
+    "came": -0.11502736752608601,
+    "situation": 0.6212171887090296,
+    "passed": 0.5061898211829436
    },
    {
-    "snaps": 5905,
-    "predicted": -0.06873001692555882,
-    "came": -0.07334353104196367,
-    "situation": 0.5832503896363752,
-    "passed": 0.5099068585944115
+    "snaps": 5795,
+    "predicted": -0.06777562716790211,
+    "came": -0.06748318049302406,
+    "situation": 0.5634279604757678,
+    "passed": 0.4959447799827437
    },
    {
-    "snaps": 51323,
-    "predicted": 0.0007116364774190436,
-    "came": 0.0003108983774385306,
-    "situation": 0.6271076079452628,
-    "passed": 0.6274185063227014
+    "snaps": 54352,
+    "predicted": 0.00020766336354781134,
+    "came": 0.00017921797189054446,
+    "situation": 0.6317570493227812,
+    "passed": 0.6319362672946718
    },
    {
-    "snaps": 7459,
-    "predicted": 0.06805661536535852,
-    "came": 0.0721396428507866,
-    "situation": 0.6130728521217298,
-    "passed": 0.6852124949725165
+    "snaps": 5757,
+    "predicted": 0.06717802139525084,
+    "came": 0.06861473016694679,
+    "situation": 0.5827661973994941,
+    "passed": 0.6513809275664408
    },
    {
-    "snaps": 927,
-    "predicted": 0.11679913152706603,
-    "came": 0.13013296295610627,
-    "situation": 0.5613449226965367,
-    "passed": 0.6914778856526429
+    "snaps": 685,
+    "predicted": 0.11330121807408702,
+    "came": 0.1283374154126602,
+    "situation": 0.5242173291128872,
+    "passed": 0.6525547445255474
    },
    {
     "snaps": 127,
-    "predicted": 0.19482411625124924,
-    "came": 0.205908297016952,
-    "situation": 0.35314682109328416,
+    "predicted": 0.19509722266521445,
+    "came": 0.21141742181996584,
+    "situation": 0.3476376962902704,
     "passed": 0.5590551181102362
    }
   ],
   "playoffs": [
    {
-    "snaps": 120,
-    "predicted": -0.12737485311847438,
-    "came": -0.158931177302419,
-    "situation": 0.5005978439690857,
-    "passed": 0.3416666666666667
+    "snaps": 95,
+    "predicted": -0.11347295623819004,
+    "came": -0.11306861138511634,
+    "situation": 0.52359492717459,
+    "passed": 0.4105263157894737
    },
    {
-    "snaps": 383,
-    "predicted": -0.06970580137523107,
-    "came": -0.08149310193865332,
-    "situation": 0.6271850079438752,
-    "passed": 0.5456919060052219
+    "snaps": 349,
+    "predicted": -0.06756993217521677,
+    "came": -0.04498643020046569,
+    "situation": 0.5836683786245345,
+    "passed": 0.5386819484240688
    },
    {
-    "snaps": 3053,
-    "predicted": 0.00210617828536568,
-    "came": 0.015061219826502234,
-    "situation": 0.6266027172845361,
-    "passed": 0.6416639371110383
+    "snaps": 3223,
+    "predicted": 1.0087459368150137e-05,
+    "came": 0.007357846336668458,
+    "situation": 0.6373830782677374,
+    "passed": 0.6447409246044058
    },
    {
-    "snaps": 520,
-    "predicted": 0.07256199420070523,
-    "came": 0.08756523254763299,
-    "situation": 0.5951270751446747,
-    "passed": 0.6826923076923077
+    "snaps": 500,
+    "predicted": 0.07164874842408411,
+    "came": 0.10799336975801449,
+    "situation": 0.5760066302419855,
+    "passed": 0.684
    },
    {
-    "snaps": 207,
-    "predicted": 0.11550952624696782,
-    "came": 0.14773352967999906,
-    "situation": 0.6831843447161362,
-    "passed": 0.8309178743961353
+    "snaps": 116,
+    "predicted": 0.11639156224431481,
+    "came": 0.0852020836942199,
+    "situation": 0.6820392956161249,
+    "passed": 0.7672413793103449
    }
   ]
  },
@@ -195,24 +245,24 @@
    "rushes": 7863,
    "men": 55,
    "situation": {
-    "est": 0.151,
+    "est": 0.128,
     "range90": [
-     0.125,
-     0.177
+     0.097,
+     0.16
     ]
    },
    "opponent": {
-    "est": 0.032,
+    "est": -0.002,
     "range90": [
-     -0.023,
-     0.097
+     -0.063,
+     0.068
     ]
    },
    "difference": {
-    "est": 0.119,
+    "est": 0.131,
     "range90": [
-     0.054,
-     0.175
+     0.053,
+     0.197
     ]
    }
   },
@@ -220,24 +270,24 @@
    "rushes": 7863,
    "offenses": 96,
    "situation": {
-    "est": 0.151,
+    "est": 0.128,
     "range90": [
-     0.136,
-     0.167
+     0.11,
+     0.148
     ]
    },
    "opponent": {
-    "est": 0.032,
+    "est": -0.002,
     "range90": [
-     -0.035,
-     0.097
+     -0.076,
+     0.069
     ]
    },
    "difference": {
-    "est": 0.119,
+    "est": 0.131,
     "range90": [
-     0.051,
-     0.189
+     0.056,
+     0.209
     ]
    }
   },
@@ -245,24 +295,24 @@
    "rushes": 10443,
    "men": 55,
    "situation": {
-    "est": 0.258,
+    "est": 0.203,
     "range90": [
-     0.24,
-     0.275
+     0.173,
+     0.231
     ]
    },
    "opponent": {
-    "est": 0.042,
+    "est": 0.006,
     "range90": [
-     0.006,
-     0.085
+     -0.038,
+     0.057
     ]
    },
    "difference": {
-    "est": 0.216,
+    "est": 0.197,
     "range90": [
-     0.167,
-     0.258
+     0.143,
+     0.247
     ]
    }
   },
@@ -270,24 +320,24 @@
    "rushes": 7863,
    "men": 55,
    "situation": {
-    "est": 0.089,
+    "est": 0.085,
     "range90": [
-     0.076,
-     0.102
+     0.07,
+     0.1
     ]
    },
    "opponent": {
-    "est": 0.005,
+    "est": -0.015,
     "range90": [
-     -0.038,
-     0.049
+     -0.053,
+     0.027
     ]
    },
    "difference": {
-    "est": 0.084,
+    "est": 0.1,
     "range90": [
-     0.037,
-     0.128
+     0.052,
+     0.143
     ]
    }
   },
@@ -295,24 +345,24 @@
    "rushes": 1302,
    "men": 18,
    "situation": {
-    "est": 0.136,
+    "est": 0.11,
     "range90": [
-     0.104,
-     0.183
+     0.068,
+     0.168
     ]
    },
    "opponent": {
-    "est": 0.093,
+    "est": 0.017,
     "range90": [
-     -0.011,
-     0.23
+     -0.083,
+     0.145
     ]
    },
    "difference": {
-    "est": 0.042,
+    "est": 0.093,
     "range90": [
-     -0.062,
-     0.138
+     -0.005,
+     0.166
     ]
    }
   },
@@ -320,24 +370,24 @@
    "rushes": 2867,
    "men": 39,
    "situation": {
-    "est": 0.167,
+    "est": 0.146,
     "range90": [
-     0.124,
-     0.21
+     0.092,
+     0.201
     ]
    },
    "opponent": {
-    "est": 0.059,
+    "est": 0.065,
     "range90": [
-     -0.054,
-     0.186
+     -0.048,
+     0.174
     ]
    },
    "difference": {
-    "est": 0.108,
+    "est": 0.081,
     "range90": [
-     -0.029,
-     0.23
+     -0.046,
+     0.209
     ]
    }
   },
@@ -345,24 +395,24 @@
    "rushes": 3694,
    "men": 50,
    "situation": {
-    "est": 0.145,
+    "est": 0.12,
     "range90": [
-     0.121,
-     0.168
+     0.092,
+     0.149
     ]
    },
    "opponent": {
-    "est": -0.009,
+    "est": -0.077,
     "range90": [
-     -0.074,
-     0.06
+     -0.15,
+     0.01
     ]
    },
    "difference": {
-    "est": 0.153,
+    "est": 0.198,
     "range90": [
-     0.076,
-     0.223
+     0.104,
+     0.278
     ]
    }
   },
@@ -370,24 +420,24 @@
    "rushes": 11648,
    "men": 34,
    "situation": {
-    "est": 0.086,
+    "est": 0.094,
     "range90": [
-     0.073,
-     0.099
+     0.079,
+     0.109
     ]
    },
    "opponent": {
-    "est": 0.033,
+    "est": 0.061,
     "range90": [
-     0.001,
-     0.062
+     0.02,
+     0.096
     ]
    },
    "difference": {
-    "est": 0.053,
+    "est": 0.033,
     "range90": [
-     0.021,
-     0.089
+     -0.004,
+     0.075
     ]
    }
   },
@@ -395,29 +445,54 @@
    "rushes": 720,
    "men": 22,
    "situation": {
-    "est": 0.171,
+    "est": 0.113,
     "range90": [
-     0.103,
-     0.223
+     0.062,
+     0.159
     ]
    },
    "opponent": {
-    "est": 0.138,
+    "est": 0.048,
     "range90": [
-     -0.054,
-     0.338
+     -0.145,
+     0.266
     ]
    },
    "difference": {
-    "est": 0.033,
+    "est": 0.065,
     "range90": [
-     -0.201,
-     0.246
+     -0.182,
+     0.277
+    ]
+   }
+  },
+  "shotgun only": {
+   "rushes": 6316,
+   "men": 55,
+   "situation": {
+    "est": 0.126,
+    "range90": [
+     0.095,
+     0.158
+    ]
+   },
+   "opponent": {
+    "est": -0.036,
+    "range90": [
+     -0.1,
+     0.038
+    ]
+   },
+   "difference": {
+    "est": 0.162,
+    "range90": [
+     0.078,
+     0.238
     ]
    }
   }
  },
- "under-center first-down passes that were play fakes, %": 85,
+ "under-center first-down passes that were play fakes, %": 86,
  "example": {
   "season": 2025,
   "off": "CAR",
@@ -427,851 +502,1110 @@
    {
     "down": 1,
     "togo": "10+",
-    "gun": 1,
-    "snaps": 202,
-    "others": 0.69416,
-    "passes": 136,
-    "passed": 0.67327,
-    "habit": -0.01674,
-    "plan": 0.67741,
-    "snaps_then": 11.0,
-    "passes_then": 9.0,
-    "inches": 4.41373
-   },
-   {
-    "down": 1,
-    "togo": "10+",
-    "gun": 0,
+    "form": "under center",
     "snaps": 146,
-    "others": 0.3373,
+    "others": 0.33079,
     "passes": 27,
     "passed": 0.18493,
-    "habit": -0.1135,
-    "plan": 0.2238,
+    "habit": -0.10865,
+    "plan": 0.22214,
     "snaps_then": 9.0,
-    "passes_then": 2.0,
-    "inches": -13.01461
+    "passes_then": 2.0
    },
    {
-    "down": 2,
+    "down": 1,
     "togo": "10+",
-    "gun": 1,
-    "snaps": 82,
-    "others": 0.82002,
-    "passes": 67,
-    "passed": 0.81707,
-    "habit": -0.00183,
-    "plan": 0.81819,
-    "snaps_then": 6.0,
-    "passes_then": 5.0,
-    "inches": 7.07716
-   },
-   {
-    "down": 2,
-    "togo": "7 to 9",
-    "gun": 1,
-    "snaps": 60,
-    "others": 0.80308,
-    "passes": 51,
-    "passed": 0.85,
-    "habit": 0.02559,
-    "plan": 0.82867,
-    "snaps_then": 3.0,
-    "passes_then": 3.0,
-    "inches": 5.36151
+    "form": "shotgun",
+    "snaps": 144,
+    "others": 0.73257,
+    "passes": 99,
+    "passed": 0.6875,
+    "habit": -0.03346,
+    "plan": 0.69912,
+    "snaps_then": 8.0,
+    "passes_then": 7.0
    },
    {
     "down": 3,
     "togo": "4 to 6",
-    "gun": 1,
-    "snaps": 59,
-    "others": 0.9292,
-    "passes": 50,
-    "passed": 0.84746,
-    "habit": -0.04425,
-    "plan": 0.88495,
+    "form": "shotgun",
+    "snaps": 52,
+    "others": 0.93114,
+    "passes": 43,
+    "passed": 0.82692,
+    "habit": -0.05313,
+    "plan": 0.87801,
     "snaps_then": 2.0,
-    "passes_then": 2.0,
-    "inches": 11.67815
+    "passes_then": 2.0
+   },
+   {
+    "down": 2,
+    "togo": "10+",
+    "form": "shotgun",
+    "snaps": 51,
+    "others": 0.81171,
+    "passes": 39,
+    "passed": 0.76471,
+    "habit": -0.02373,
+    "plan": 0.78797,
+    "snaps_then": 4.0,
+    "passes_then": 3.0
+   },
+   {
+    "down": 2,
+    "togo": "7 to 9",
+    "form": "shotgun",
+    "snaps": 35,
+    "others": 0.81118,
+    "passes": 30,
+    "passed": 0.85714,
+    "habit": 0.01892,
+    "plan": 0.83011,
+    "snaps_then": 3.0,
+    "passes_then": 3.0
+   },
+   {
+    "down": 2,
+    "togo": "4 to 6",
+    "form": "under center",
+    "snaps": 33,
+    "others": 0.33242,
+    "passes": 16,
+    "passed": 0.48485,
+    "habit": 0.0606,
+    "plan": 0.39303,
+    "snaps_then": 1.0,
+    "passes_then": 0.0
+   },
+   {
+    "down": 1,
+    "togo": "10+",
+    "form": "pistol",
+    "snaps": 33,
+    "others": 0.38898,
+    "passes": 14,
+    "passed": 0.42424,
+    "habit": 0.01402,
+    "plan": 0.403,
+    "snaps_then": 3.0,
+    "passes_then": 2.0
    },
    {
     "down": 3,
     "togo": "10+",
-    "gun": 1,
-    "snaps": 45,
-    "others": 0.92485,
-    "passes": 39,
-    "passed": 0.86667,
-    "habit": -0.02756,
-    "plan": 0.89729,
-    "snaps_then": 4.0,
-    "passes_then": 4.0,
-    "inches": 7.72861
+    "form": "shotgun",
+    "snaps": 33,
+    "others": 0.92286,
+    "passes": 27,
+    "passed": 0.81818,
+    "habit": -0.04162,
+    "plan": 0.88124,
+    "snaps_then": 3.0,
+    "passes_then": 3.0
    },
    {
     "down": 3,
     "togo": "1 to 3",
-    "gun": 1,
-    "snaps": 40,
-    "others": 0.67496,
-    "passes": 24,
-    "passed": 0.6,
-    "habit": -0.03332,
-    "plan": 0.64165,
+    "form": "shotgun",
+    "snaps": 33,
+    "others": 0.6515,
+    "passes": 18,
+    "passed": 0.54545,
+    "habit": -0.04216,
+    "plan": 0.60934,
     "snaps_then": 1.0,
-    "passes_then": 1.0,
-    "inches": 8.86977
-   },
-   {
-    "down": 2,
-    "togo": "4 to 6",
-    "gun": 1,
-    "snaps": 38,
-    "others": 0.65924,
-    "passes": 28,
-    "passed": 0.73684,
-    "habit": 0.03351,
-    "plan": 0.69275,
-    "snaps_then": 4.0,
-    "passes_then": 4.0,
-    "inches": 4.56444
-   },
-   {
-    "down": 2,
-    "togo": "4 to 6",
-    "gun": 0,
-    "snaps": 34,
-    "others": 0.33603,
-    "passes": 17,
-    "passed": 0.5,
-    "habit": 0.06637,
-    "plan": 0.4024,
-    "snaps_then": 1.0,
-    "passes_then": 0.0,
-    "inches": NaN
+    "passes_then": 1.0
    },
    {
     "down": 3,
     "togo": "7 to 9",
-    "gun": 1,
-    "snaps": 33,
-    "others": 0.9601,
-    "passes": 33,
+    "form": "shotgun",
+    "snaps": 28,
+    "others": 0.9579,
+    "passes": 28,
     "passed": 1.0,
-    "habit": 0.01586,
-    "plan": 0.97596,
+    "habit": 0.01511,
+    "plan": 0.97301,
     "snaps_then": 1.0,
-    "passes_then": 1.0,
-    "inches": 9.09825
+    "passes_then": 1.0
    },
    {
     "down": 2,
     "togo": "1 to 3",
-    "gun": 0,
+    "form": "under center",
     "snaps": 26,
-    "others": 0.22371,
+    "others": 0.21787,
     "passes": 8,
     "passed": 0.30769,
-    "habit": 0.02873,
-    "plan": 0.25244,
+    "habit": 0.03073,
+    "plan": 0.2486,
     "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
+    "passes_then": NaN
+   },
+   {
+    "down": 2,
+    "togo": "10+",
+    "form": "empty",
+    "snaps": 25,
+    "others": 0.96835,
+    "passes": 25,
+    "passed": 1.0,
+    "habit": 0.01055,
+    "plan": 0.9789,
+    "snaps_then": 2.0,
+    "passes_then": 2.0
    },
    {
     "down": 2,
     "togo": "7 to 9",
-    "gun": 0,
+    "form": "under center",
     "snaps": 24,
-    "others": 0.43237,
+    "others": 0.42715,
     "passes": 8,
     "passed": 0.33333,
-    "habit": -0.03212,
-    "plan": 0.40025,
+    "habit": -0.03043,
+    "plan": 0.39672,
     "snaps_then": 1.0,
-    "passes_then": 1.0,
-    "inches": NaN
+    "passes_then": 1.0
+   },
+   {
+    "down": 1,
+    "togo": "10+",
+    "form": "empty",
+    "snaps": 23,
+    "others": 0.94568,
+    "passes": 23,
+    "passed": 1.0,
+    "habit": 0.01712,
+    "plan": 0.96279,
+    "snaps_then": NaN,
+    "passes_then": NaN
    },
    {
     "down": 2,
-    "togo": "1 to 3",
-    "gun": 1,
-    "snaps": 19,
-    "others": 0.61125,
-    "passes": 11,
-    "passed": 0.57895,
-    "habit": -0.0089,
-    "plan": 0.60236,
-    "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": 6.3491
+    "togo": "4 to 6",
+    "form": "shotgun",
+    "snaps": 21,
+    "others": 0.70433,
+    "passes": 17,
+    "passed": 0.80952,
+    "habit": 0.03111,
+    "plan": 0.73544,
+    "snaps_then": 2.0,
+    "passes_then": 2.0
    },
    {
     "down": 3,
     "togo": "1 to 3",
-    "gun": 0,
+    "form": "under center",
     "snaps": 15,
-    "others": 0.23689,
+    "others": 0.23448,
     "passes": 5,
     "passed": 0.33333,
-    "habit": 0.02226,
-    "plan": 0.25914,
+    "habit": 0.02281,
+    "plan": 0.25729,
     "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
+    "passes_then": NaN
    },
    {
-    "down": 4,
-    "togo": "1 to 3",
-    "gun": 1,
+    "down": 2,
+    "togo": "7 to 9",
+    "form": "pistol",
     "snaps": 13,
-    "others": 0.75975,
-    "passes": 11,
-    "passed": 0.84615,
-    "habit": 0.01783,
-    "plan": 0.77758,
-    "snaps_then": 1.0,
-    "passes_then": 0.0,
-    "inches": 6.53691
+    "others": 0.55383,
+    "passes": 9,
+    "passed": 0.69231,
+    "habit": 0.02857,
+    "plan": 0.58241,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 2,
+    "togo": "1 to 3",
+    "form": "shotgun",
+    "snaps": 13,
+    "others": 0.6645,
+    "passes": 8,
+    "passed": 0.61538,
+    "habit": -0.01013,
+    "plan": 0.65436,
+    "snaps_then": NaN,
+    "passes_then": NaN
    },
    {
     "down": 2,
     "togo": "10+",
-    "gun": 0,
+    "form": "under center",
     "snaps": 12,
-    "others": 0.45198,
+    "others": 0.43367,
     "passes": 2,
     "passed": 0.16667,
-    "habit": -0.05522,
-    "plan": 0.39676,
+    "habit": -0.05168,
+    "plan": 0.38199,
     "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
+    "passes_then": NaN
    },
    {
-    "down": 4,
-    "togo": "1 to 3",
-    "gun": 0,
+    "down": 2,
+    "togo": "7 to 9",
+    "form": "empty",
     "snaps": 12,
-    "others": 0.22628,
-    "passes": 4,
-    "passed": 0.33333,
-    "habit": 0.02072,
-    "plan": 0.247,
-    "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
-   },
-   {
-    "down": 4,
-    "togo": "4 to 6",
-    "gun": 1,
-    "snaps": 7,
-    "others": 0.98256,
-    "passes": 7,
+    "others": 0.96971,
+    "passes": 12,
     "passed": 1.0,
-    "habit": 0.00214,
-    "plan": 0.9847,
+    "habit": 0.00586,
+    "plan": 0.97557,
     "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": 15.26014
+    "passes_then": NaN
    },
    {
-    "down": 1,
-    "togo": "4 to 6",
-    "gun": 0,
-    "snaps": 5,
-    "others": 0.24133,
-    "passes": 4,
-    "passed": 0.8,
-    "habit": 0.05079,
-    "plan": 0.29212,
-    "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
-   },
-   {
-    "down": 1,
-    "togo": "7 to 9",
-    "gun": 1,
-    "snaps": 5,
-    "others": 0.47949,
-    "passes": 3,
-    "passed": 0.6,
-    "habit": 0.01096,
-    "plan": 0.49044,
-    "snaps_then": 1.0,
-    "passes_then": 1.0,
-    "inches": NaN
-   },
-   {
-    "down": 4,
+    "down": 3,
     "togo": "10+",
-    "gun": 1,
-    "snaps": 4,
-    "others": 0.98916,
-    "passes": 4,
+    "form": "empty",
+    "snaps": 12,
+    "others": 0.97362,
+    "passes": 12,
     "passed": 1.0,
-    "habit": 0.0008,
-    "plan": 0.98997,
-    "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
-   },
-   {
-    "down": 1,
-    "togo": "1 to 3",
-    "gun": 0,
-    "snaps": 4,
-    "others": 0.20799,
-    "passes": 3,
-    "passed": 0.75,
-    "habit": 0.04015,
-    "plan": 0.24814,
-    "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
-   },
-   {
-    "down": 1,
-    "togo": "7 to 9",
-    "gun": 0,
-    "snaps": 2,
-    "others": 0.31596,
-    "passes": 0,
-    "passed": 0.0,
-    "habit": -0.01215,
-    "plan": 0.3038,
+    "habit": 0.00511,
+    "plan": 0.97872,
     "snaps_then": 1.0,
-    "passes_then": 0.0,
-    "inches": NaN
+    "passes_then": 1.0
    },
    {
-    "down": 1,
+    "down": 2,
     "togo": "4 to 6",
-    "gun": 1,
-    "snaps": 2,
-    "others": 0.55189,
-    "passes": 1,
+    "form": "pistol",
+    "snaps": 12,
+    "others": 0.39198,
+    "passes": 6,
     "passed": 0.5,
-    "habit": -0.002,
-    "plan": 0.5499,
-    "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
+    "habit": 0.02091,
+    "plan": 0.41289,
+    "snaps_then": 2.0,
+    "passes_then": 2.0
    },
    {
-    "down": 1,
+    "down": 4,
     "togo": "1 to 3",
-    "gun": 1,
-    "snaps": 2,
-    "others": 0.71194,
-    "passes": 1,
-    "passed": 0.5,
-    "habit": -0.00815,
-    "plan": 0.70379,
+    "form": "under center",
+    "snaps": 11,
+    "others": 0.21313,
+    "passes": 4,
+    "passed": 0.36364,
+    "habit": 0.02714,
+    "plan": 0.24027,
     "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
+    "passes_then": NaN
+   },
+   {
+    "down": 4,
+    "togo": "1 to 3",
+    "form": "shotgun",
+    "snaps": 10,
+    "others": 0.80047,
+    "passes": 8,
+    "passed": 0.8,
+    "habit": -8e-05,
+    "plan": 0.80039,
+    "snaps_then": 1.0,
+    "passes_then": 0.0
+   },
+   {
+    "down": 2,
+    "togo": "10+",
+    "form": "pistol",
+    "snaps": 6,
+    "others": 0.51534,
+    "passes": 3,
+    "passed": 0.5,
+    "habit": -0.00164,
+    "plan": 0.51369,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 3,
+    "togo": "1 to 3",
+    "form": "empty",
+    "snaps": 6,
+    "others": 0.93325,
+    "passes": 6,
+    "passed": 1.0,
+    "habit": 0.00715,
+    "plan": 0.9404,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 3,
+    "togo": "4 to 6",
+    "form": "empty",
+    "snaps": 6,
+    "others": 0.95683,
+    "passes": 6,
+    "passed": 1.0,
+    "habit": 0.00463,
+    "plan": 0.96146,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 2,
+    "togo": "4 to 6",
+    "form": "empty",
+    "snaps": 6,
+    "others": 0.95543,
+    "passes": 6,
+    "passed": 1.0,
+    "habit": 0.00478,
+    "plan": 0.9602,
+    "snaps_then": NaN,
+    "passes_then": NaN
    },
    {
     "down": 3,
     "togo": "7 to 9",
-    "gun": 0,
+    "form": "empty",
+    "snaps": 5,
+    "others": 0.97353,
+    "passes": 5,
+    "passed": 1.0,
+    "habit": 0.00241,
+    "plan": 0.97593,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 4,
+    "togo": "4 to 6",
+    "form": "shotgun",
+    "snaps": 5,
+    "others": 0.98382,
+    "passes": 5,
+    "passed": 1.0,
+    "habit": 0.00147,
+    "plan": 0.98529,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "4 to 6",
+    "form": "under center",
+    "snaps": 5,
+    "others": 0.22368,
+    "passes": 4,
+    "passed": 0.8,
+    "habit": 0.05239,
+    "plan": 0.27607,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "1 to 3",
+    "form": "under center",
+    "snaps": 4,
+    "others": 0.19397,
+    "passes": 3,
+    "passed": 0.75,
+    "habit": 0.04119,
+    "plan": 0.23515,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 2,
+    "togo": "1 to 3",
+    "form": "pistol",
+    "snaps": 4,
+    "others": 0.29307,
+    "passes": 1,
+    "passed": 0.25,
+    "habit": -0.00319,
+    "plan": 0.28988,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 4,
+    "togo": "10+",
+    "form": "shotgun",
+    "snaps": 4,
+    "others": 0.9898,
+    "passes": 4,
+    "passed": 1.0,
+    "habit": 0.00076,
+    "plan": 0.99055,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "7 to 9",
+    "form": "shotgun",
+    "snaps": 4,
+    "others": 0.4103,
+    "passes": 2,
+    "passed": 0.5,
+    "habit": 0.00664,
+    "plan": 0.41695,
+    "snaps_then": 1.0,
+    "passes_then": 1.0
+   },
+   {
+    "down": 4,
+    "togo": "1 to 3",
+    "form": "empty",
+    "snaps": 3,
+    "others": 0.9112,
+    "passes": 3,
+    "passed": 1.0,
+    "habit": 0.00503,
+    "plan": 0.91623,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "10+",
+    "form": "wildcat",
+    "snaps": 2,
+    "others": 0.116,
+    "passes": 0,
+    "passed": 0.0,
+    "habit": -0.00446,
+    "plan": 0.11154,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "1 to 3",
+    "form": "shotgun",
+    "snaps": 2,
+    "others": 0.74899,
+    "passes": 1,
+    "passed": 0.5,
+    "habit": -0.00958,
+    "plan": 0.73941,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 2,
+    "togo": "1 to 3",
+    "form": "empty",
+    "snaps": 2,
+    "others": 0.93819,
+    "passes": 2,
+    "passed": 1.0,
+    "habit": 0.00238,
+    "plan": 0.94057,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "7 to 9",
+    "form": "under center",
+    "snaps": 2,
+    "others": 0.26564,
+    "passes": 0,
+    "passed": 0.0,
+    "habit": -0.01022,
+    "plan": 0.25542,
+    "snaps_then": 1.0,
+    "passes_then": 0.0
+   },
+   {
+    "down": 4,
+    "togo": "4 to 6",
+    "form": "empty",
+    "snaps": 2,
+    "others": 0.9884,
+    "passes": 2,
+    "passed": 1.0,
+    "habit": 0.00045,
+    "plan": 0.98884,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "4 to 6",
+    "form": "shotgun",
     "snaps": 1,
-    "others": 0.19733,
+    "others": 0.61612,
+    "passes": 0,
+    "passed": 0.0,
+    "habit": -0.01208,
+    "plan": 0.60404,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "4 to 6",
+    "form": "pistol",
+    "snaps": 1,
+    "others": 0.3474,
     "passes": 1,
     "passed": 1.0,
-    "habit": 0.01574,
-    "plan": 0.21307,
+    "habit": 0.0128,
+    "plan": 0.3602,
     "snaps_then": NaN,
-    "passes_then": NaN,
-    "inches": NaN
+    "passes_then": NaN
+   },
+   {
+    "down": 1,
+    "togo": "7 to 9",
+    "form": "empty",
+    "snaps": 1,
+    "others": 0.93193,
+    "passes": 1,
+    "passed": 1.0,
+    "habit": 0.00133,
+    "plan": 0.93326,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 3,
+    "togo": "1 to 3",
+    "form": "pistol",
+    "snaps": 1,
+    "others": 0.35619,
+    "passes": 0,
+    "passed": 0.0,
+    "habit": -0.00698,
+    "plan": 0.34921,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 3,
+    "togo": "4 to 6",
+    "form": "pistol",
+    "snaps": 1,
+    "others": 0.59652,
+    "passes": 1,
+    "passed": 1.0,
+    "habit": 0.00791,
+    "plan": 0.60443,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 3,
+    "togo": "7 to 9",
+    "form": "under center",
+    "snaps": 1,
+    "others": 0.20318,
+    "passes": 1,
+    "passed": 1.0,
+    "habit": 0.01562,
+    "plan": 0.2188,
+    "snaps_then": NaN,
+    "passes_then": NaN
+   },
+   {
+    "down": 4,
+    "togo": "1 to 3",
+    "form": "wildcat",
+    "snaps": 1,
+    "others": 0.04246,
+    "passes": 0,
+    "passed": 0.0,
+    "habit": -0.00083,
+    "plan": 0.04163,
+    "snaps_then": NaN,
+    "passes_then": NaN
    }
   ]
  },
- "loudest habit, 2025": [
+ "the two examples": [
   {
-   "down": 2,
-   "togo": "4 to 6",
-   "gun": 1,
-   "snaps": 55,
-   "others": 0.6823,
-   "passes": 45,
-   "passed": 0.8182,
-   "habit": 0.0712,
-   "plan": 0.7535,
-   "snaps_then": NaN,
-   "passes_then": NaN,
-   "inches": 4.5644,
-   "off": "ARI"
+   "down": 1,
+   "togo": "10+",
+   "form": "under center",
+   "snaps": 146,
+   "others": 0.3308,
+   "passes": 27,
+   "passed": 0.1849,
+   "habit": -0.1086,
+   "plan": 0.2221,
+   "snaps_then": 9.0,
+   "passes_then": 2.0,
+   "off": "CAR"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 316,
-   "others": 0.6354,
-   "passes": 148,
-   "passed": 0.4684,
-   "habit": -0.1442,
-   "plan": 0.4912,
+   "form": "shotgun",
+   "snaps": 187,
+   "others": 0.6646,
+   "passes": 156,
+   "passed": 0.8342,
+   "habit": 0.1338,
+   "plan": 0.7984,
+   "snaps_then": 8.0,
+   "passes_then": 5.0,
+   "off": "DEN"
+  }
+ ],
+ "loudest habit, 2025": [
+  {
+   "down": 2,
+   "togo": "4 to 6",
+   "form": "shotgun",
+   "snaps": 48,
+   "others": 0.7031,
+   "passes": 40,
+   "passed": 0.8333,
+   "habit": 0.0638,
+   "plan": 0.7669,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
+   "off": "ARI"
+  },
+  {
+   "down": 3,
+   "togo": "1 to 3",
+   "form": "shotgun",
+   "snaps": 27,
+   "others": 0.6917,
+   "passes": 24,
+   "passed": 0.8889,
+   "habit": 0.0692,
+   "plan": 0.7608,
+   "snaps_then": NaN,
+   "passes_then": NaN,
    "off": "ATL"
   },
   {
    "down": 2,
    "togo": "4 to 6",
-   "gun": 1,
-   "snaps": 45,
-   "others": 0.6357,
-   "passes": 14,
-   "passed": 0.3111,
-   "habit": -0.1538,
-   "plan": 0.4819,
+   "form": "shotgun",
+   "snaps": 33,
+   "others": 0.6724,
+   "passes": 11,
+   "passed": 0.3333,
+   "habit": -0.1348,
+   "plan": 0.5376,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.5644,
    "off": "BAL"
   },
   {
    "down": 2,
    "togo": "7 to 9",
-   "gun": 0,
+   "form": "under center",
    "snaps": 26,
-   "others": 0.323,
+   "others": 0.3336,
    "passes": 14,
    "passed": 0.5385,
-   "habit": 0.0737,
-   "plan": 0.3967,
+   "habit": 0.0701,
+   "plan": 0.4037,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": NaN,
    "off": "BUF"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 0,
+   "form": "under center",
    "snaps": 155,
-   "others": 0.3395,
+   "others": 0.3329,
    "passes": 29,
    "passed": 0.1871,
-   "habit": -0.1152,
-   "plan": 0.2243,
+   "habit": -0.1102,
+   "plan": 0.2227,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": -13.0146,
    "off": "CAR"
   },
   {
    "down": 2,
    "togo": "1 to 3",
-   "gun": 1,
-   "snaps": 25,
-   "others": 0.5232,
-   "passes": 20,
-   "passed": 0.8,
-   "habit": 0.0923,
-   "plan": 0.6155,
+   "form": "shotgun",
+   "snaps": 18,
+   "others": 0.5434,
+   "passes": 15,
+   "passed": 0.8333,
+   "habit": 0.0767,
+   "plan": 0.6202,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 6.3491,
    "off": "CHI"
   },
   {
    "down": 3,
    "togo": "1 to 3",
-   "gun": 1,
-   "snaps": 54,
-   "others": 0.5934,
-   "passes": 27,
-   "passed": 0.5,
-   "habit": -0.0485,
-   "plan": 0.5449,
+   "form": "shotgun",
+   "snaps": 49,
+   "others": 0.5787,
+   "passes": 22,
+   "passed": 0.449,
+   "habit": -0.0642,
+   "plan": 0.5145,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 8.8698,
    "off": "CIN"
   },
   {
    "down": 2,
    "togo": "4 to 6",
-   "gun": 0,
+   "form": "under center",
    "snaps": 22,
-   "others": 0.3747,
+   "others": 0.3704,
    "passes": 2,
    "passed": 0.0909,
-   "habit": -0.0867,
-   "plan": 0.288,
+   "habit": -0.0854,
+   "plan": 0.285,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": NaN,
    "off": "CLE"
   },
   {
    "down": 2,
    "togo": "7 to 9",
-   "gun": 0,
+   "form": "under center",
    "snaps": 25,
-   "others": 0.4159,
+   "others": 0.4259,
    "passes": 16,
    "passed": 0.64,
-   "habit": 0.0747,
-   "plan": 0.4906,
+   "habit": 0.0714,
+   "plan": 0.4973,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": NaN,
    "off": "DAL"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 238,
-   "others": 0.6389,
-   "passes": 190,
-   "passed": 0.7983,
-   "habit": 0.1317,
-   "plan": 0.7706,
+   "form": "shotgun",
+   "snaps": 195,
+   "others": 0.6609,
+   "passes": 161,
+   "passed": 0.8256,
+   "habit": 0.1312,
+   "plan": 0.792,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "DEN"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 146,
-   "others": 0.702,
-   "passes": 122,
-   "passed": 0.8356,
-   "habit": 0.0995,
-   "plan": 0.8015,
+   "form": "shotgun",
+   "snaps": 133,
+   "others": 0.7319,
+   "passes": 111,
+   "passed": 0.8346,
+   "habit": 0.0747,
+   "plan": 0.8065,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "DET"
   },
   {
    "down": 2,
    "togo": "10+",
-   "gun": 0,
+   "form": "under center",
    "snaps": 17,
-   "others": 0.4496,
+   "others": 0.4425,
    "passes": 13,
    "passed": 0.7647,
-   "habit": 0.08,
-   "plan": 0.5295,
+   "habit": 0.0817,
+   "plan": 0.5243,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": NaN,
    "off": "GB"
   },
   {
    "down": 2,
    "togo": "4 to 6",
-   "gun": 0,
-   "snaps": 41,
-   "others": 0.3438,
+   "form": "under center",
+   "snaps": 42,
+   "others": 0.3429,
    "passes": 23,
-   "passed": 0.561,
-   "habit": 0.0978,
-   "plan": 0.4417,
+   "passed": 0.5476,
+   "habit": 0.0935,
+   "plan": 0.4363,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": NaN,
    "off": "HOU"
   },
   {
-   "down": 2,
+   "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 104,
-   "others": 0.7753,
-   "passes": 93,
-   "passed": 0.8942,
-   "habit": 0.0803,
-   "plan": 0.8556,
+   "form": "under center",
+   "snaps": 156,
+   "others": 0.3382,
+   "passes": 68,
+   "passed": 0.4359,
+   "habit": 0.074,
+   "plan": 0.4122,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 7.0772,
    "off": "IND"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 198,
-   "others": 0.6426,
-   "passes": 153,
-   "passed": 0.7727,
-   "habit": 0.1039,
-   "plan": 0.7465,
+   "form": "shotgun",
+   "snaps": 161,
+   "others": 0.6637,
+   "passes": 130,
+   "passed": 0.8075,
+   "habit": 0.1097,
+   "plan": 0.7734,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "JAX"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 299,
-   "others": 0.6282,
-   "passes": 211,
-   "passed": 0.7057,
-   "habit": 0.0664,
-   "plan": 0.6946,
+   "form": "under center",
+   "snaps": 118,
+   "others": 0.3363,
+   "passes": 28,
+   "passed": 0.2373,
+   "habit": -0.0695,
+   "plan": 0.2667,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "KC"
   },
   {
    "down": 2,
    "togo": "4 to 6",
-   "gun": 1,
-   "snaps": 63,
-   "others": 0.638,
-   "passes": 49,
-   "passed": 0.7778,
-   "habit": 0.0779,
-   "plan": 0.7159,
+   "form": "shotgun",
+   "snaps": 57,
+   "others": 0.661,
+   "passes": 46,
+   "passed": 0.807,
+   "habit": 0.0778,
+   "plan": 0.7388,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.5644,
    "off": "LAC"
   },
   {
    "down": 2,
    "togo": "1 to 3",
-   "gun": 1,
-   "snaps": 19,
-   "others": 0.462,
-   "passes": 16,
-   "passed": 0.8421,
-   "habit": 0.1047,
-   "plan": 0.5667,
+   "form": "shotgun",
+   "snaps": 16,
+   "others": 0.4875,
+   "passes": 14,
+   "passed": 0.875,
+   "habit": 0.0939,
+   "plan": 0.5814,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 6.3491,
    "off": "LAR"
   },
   {
-   "down": 2,
-   "togo": "1 to 3",
-   "gun": 1,
-   "snaps": 26,
-   "others": 0.5194,
-   "passes": 19,
-   "passed": 0.7308,
-   "habit": 0.0723,
-   "plan": 0.5917,
+   "down": 1,
+   "togo": "10+",
+   "form": "pistol",
+   "snaps": 20,
+   "others": 0.4102,
+   "passes": 13,
+   "passed": 0.65,
+   "habit": 0.0685,
+   "plan": 0.4787,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 6.3491,
    "off": "LV"
   },
   {
-   "down": 2,
+   "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 92,
-   "others": 0.798,
-   "passes": 60,
-   "passed": 0.6522,
-   "habit": -0.0944,
-   "plan": 0.7035,
+   "form": "empty",
+   "snaps": 21,
+   "others": 0.9549,
+   "passes": 14,
+   "passed": 0.6667,
+   "habit": -0.0853,
+   "plan": 0.8697,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 7.0772,
    "off": "MIA"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 144,
-   "others": 0.713,
-   "passes": 118,
-   "passed": 0.8194,
-   "habit": 0.079,
-   "plan": 0.792,
+   "form": "shotgun",
+   "snaps": 127,
+   "others": 0.7293,
+   "passes": 104,
+   "passed": 0.8189,
+   "habit": 0.0643,
+   "plan": 0.7936,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "MIN"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 169,
-   "others": 0.6402,
-   "passes": 136,
-   "passed": 0.8047,
-   "habit": 0.1269,
-   "plan": 0.7672,
+   "form": "shotgun",
+   "snaps": 158,
+   "others": 0.6565,
+   "passes": 126,
+   "passed": 0.7975,
+   "habit": 0.1071,
+   "plan": 0.7636,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "NE"
-  },
-  {
-   "down": 3,
-   "togo": "1 to 3",
-   "gun": 1,
-   "snaps": 56,
-   "others": 0.6055,
-   "passes": 26,
-   "passed": 0.4643,
-   "habit": -0.0746,
-   "plan": 0.5309,
-   "snaps_then": NaN,
-   "passes_then": NaN,
-   "inches": 8.8698,
-   "off": "NO"
-  },
-  {
-   "down": 2,
-   "togo": "4 to 6",
-   "gun": 1,
-   "snaps": 66,
-   "others": 0.644,
-   "passes": 30,
-   "passed": 0.4545,
-   "habit": -0.1078,
-   "plan": 0.5362,
-   "snaps_then": NaN,
-   "passes_then": NaN,
-   "inches": 4.5644,
-   "off": "NYG"
-  },
-  {
-   "down": 2,
-   "togo": "4 to 6",
-   "gun": 1,
-   "snaps": 56,
-   "others": 0.6973,
-   "passes": 29,
-   "passed": 0.5179,
-   "habit": -0.0948,
-   "plan": 0.6025,
-   "snaps_then": NaN,
-   "passes_then": NaN,
-   "inches": 4.5644,
-   "off": "NYJ"
-  },
-  {
-   "down": 2,
-   "togo": "1 to 3",
-   "gun": 1,
-   "snaps": 39,
-   "others": 0.4527,
-   "passes": 23,
-   "passed": 0.5897,
-   "habit": 0.0601,
-   "plan": 0.5127,
-   "snaps_then": NaN,
-   "passes_then": NaN,
-   "inches": 6.3491,
-   "off": "PHI"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 201,
-   "others": 0.6582,
-   "passes": 144,
-   "passed": 0.7164,
-   "habit": 0.0466,
-   "plan": 0.7048,
+   "form": "empty",
+   "snaps": 33,
+   "others": 0.937,
+   "passes": 15,
+   "passed": 0.4545,
+   "habit": -0.1918,
+   "plan": 0.7452,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
+   "off": "NO"
+  },
+  {
+   "down": 2,
+   "togo": "1 to 3",
+   "form": "shotgun",
+   "snaps": 32,
+   "others": 0.5094,
+   "passes": 8,
+   "passed": 0.25,
+   "habit": -0.1012,
+   "plan": 0.4082,
+   "snaps_then": NaN,
+   "passes_then": NaN,
+   "off": "NYG"
+  },
+  {
+   "down": 2,
+   "togo": "7 to 9",
+   "form": "shotgun",
+   "snaps": 38,
+   "others": 0.8071,
+   "passes": 22,
+   "passed": 0.5789,
+   "habit": -0.0985,
+   "plan": 0.7086,
+   "snaps_then": NaN,
+   "passes_then": NaN,
+   "off": "NYJ"
+  },
+  {
+   "down": 1,
+   "togo": "10+",
+   "form": "pistol",
+   "snaps": 43,
+   "others": 0.3558,
+   "passes": 10,
+   "passed": 0.2326,
+   "habit": -0.057,
+   "plan": 0.2988,
+   "snaps_then": NaN,
+   "passes_then": NaN,
+   "off": "PHI"
+  },
+  {
+   "down": 4,
+   "togo": "1 to 3",
+   "form": "shotgun",
+   "snaps": 7,
+   "others": 0.4529,
+   "passes": 0,
+   "passed": 0.0,
+   "habit": -0.0556,
+   "plan": 0.3973,
+   "snaps_then": NaN,
+   "passes_then": NaN,
    "off": "PIT"
   },
   {
    "down": 3,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 50,
-   "others": 0.899,
-   "passes": 37,
-   "passed": 0.74,
-   "habit": -0.0795,
-   "plan": 0.8195,
+   "form": "shotgun",
+   "snaps": 34,
+   "others": 0.8736,
+   "passes": 23,
+   "passed": 0.6765,
+   "habit": -0.0798,
+   "plan": 0.7938,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 7.7286,
    "off": "SEA"
   },
   {
    "down": 2,
-   "togo": "7 to 9",
-   "gun": 1,
-   "snaps": 58,
-   "others": 0.7754,
-   "passes": 51,
-   "passed": 0.8793,
-   "habit": 0.0558,
-   "plan": 0.8312,
+   "togo": "1 to 3",
+   "form": "under center",
+   "snaps": 42,
+   "others": 0.2121,
+   "passes": 4,
+   "passed": 0.0952,
+   "habit": -0.0534,
+   "plan": 0.1588,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 5.3615,
    "off": "SF"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 0,
+   "form": "under center",
    "snaps": 216,
-   "others": 0.3544,
+   "others": 0.3483,
    "passes": 53,
    "passed": 0.2454,
-   "habit": -0.0885,
-   "plan": 0.2659,
+   "habit": -0.0836,
+   "plan": 0.2647,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": -13.0146,
    "off": "TB"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 0,
-   "snaps": 148,
-   "others": 0.364,
-   "passes": 42,
-   "passed": 0.2838,
-   "habit": -0.06,
-   "plan": 0.304,
+   "form": "shotgun",
+   "snaps": 210,
+   "others": 0.7514,
+   "passes": 141,
+   "passed": 0.6714,
+   "habit": -0.0646,
+   "plan": 0.6868,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": -13.0146,
    "off": "TEN"
   },
   {
    "down": 1,
    "togo": "10+",
-   "gun": 1,
-   "snaps": 340,
-   "others": 0.6437,
-   "passes": 169,
-   "passed": 0.4971,
-   "habit": -0.1279,
-   "plan": 0.5159,
+   "form": "under center",
+   "snaps": 63,
+   "others": 0.3387,
+   "passes": 8,
+   "passed": 0.127,
+   "habit": -0.118,
+   "plan": 0.2207,
    "snaps_then": NaN,
    "passes_then": NaN,
-   "inches": 4.4137,
    "off": "WAS"
   }
  ],
- "a clear habit moves the odds by, doublings": 0.45,
- "worth, if he started on it as he does on the situation, yd/s": 0.07
+ "a clear habit moves the odds by, doublings": 0.41,
+ "worth, if he started on it as he does on the situation, yd/s": 0.052,
+ "clear habits that lean to the run, % of snaps": 50
 }

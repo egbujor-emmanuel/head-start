@@ -15,6 +15,7 @@ EDGE, TACKLE = ("DE", "OLB"), ("T",)
 MAX_SET_SPEED = 1.0
 NOT_A_PLAY = r"kneel|spiked|punts|kicks|field goal|extra point|two-point|no play"
 FEATURES = ["down", "ytg", "yl", "sd", "gsr", "hsr", "qtr", "wp", "home", "nh", "gun"]
+FORMS = {"SHOTGUN": "shotgun", "PISTOL": "pistol", "EMPTY": "empty", "WILDCAT": "wildcat"}     # every other formation is under center
 TABLE = ["season", "season_type", "game_id", "play_id", "m", "grp", "al", "gun", "y", "fake", "B", "s5", "s10", "forty", "wt"]
 
 
@@ -24,14 +25,15 @@ def plays(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
                case when p.yardline_side = p.possession_team then 100 - p.yardline_number else p.yardline_number end yl,
                p.quarter qtr, date_part('hour', p.game_clock) * 60 + date_part('minute', p.game_clock) secs,
                (g.home_team_abbr = p.possession_team)::int home, p.pre_snap_home_score hs, p.pre_snap_visitor_score vs,
-               p.pre_snap_home_team_win_probability hwp, (p.pass_result is not null)::int y
+               p.pre_snap_home_team_win_probability hwp, (p.pass_result is not null)::int y, p.offense_formation, p.receiver_alignment receivers
         from 'data/pq/player_play.parquet' p join 'data/pq/games.parquet' g using (game_id)
         where p.down between 1 and 4 order by game_id, play_id""").df()
     d = d[~d.txt.str.contains(NOT_A_PLAY, case=False, na=True)]
     sign = np.where(d.home == 1, 1, -1)
     return d.assign(sd=(d.hs - d.vs) * sign, wp=np.where(d.home == 1, d.hwp, 1 - d.hwp),
                     gsr=(4 - d.qtr).clip(lower=0) * 900 + d.secs, hsr=np.where(d.qtr.isin([1, 3]), 900, 0) + d.secs,
-                    gun=d.txt.str.contains("Shotgun").astype(int), nh=d.txt.str.contains("No Huddle").astype(int)).reset_index(drop=True)
+                    gun=d.txt.str.contains("Shotgun").astype(int), nh=d.txt.str.contains("No Huddle").astype(int),
+                    form=d.offense_formation.map(FORMS).fillna("under center"), receivers=d.receivers.fillna("none")).drop(columns="offense_formation").reset_index(drop=True)
 
 
 def model() -> HistGradientBoostingClassifier:
@@ -45,15 +47,22 @@ def with_odds(plays: pd.DataFrame, p: np.ndarray) -> pd.DataFrame:
     return plays.assign(p=p, B=np.log2(p / (1 - p)).clip(-1, 3.2))
 
 
-def odds(d: pd.DataFrame, folds: int = 4) -> pd.DataFrame:
-    """Regular-season games get cross-fitted odds; the other games get odds from a model that saw only the regular season."""
-    x, y, reg = d[FEATURES].to_numpy(float), d.y.to_numpy(), (d.season_type == "REG").to_numpy()
+def chance(d: pd.DataFrame, looks: tuple[str, ...] = (), folds: int = 4) -> np.ndarray:
+    """Regular-season games get a cross-fitted chance of a pass; the other games get it from a model that saw only the regular season.
+    `looks` adds what the plain recipe leaves out: the exact formation and how the receivers line up."""
+    x = np.hstack([d[FEATURES].to_numpy(float), *(pd.get_dummies(d[c], dtype=float).to_numpy() for c in looks)])
+    y, reg = d.y.to_numpy(), (d.season_type == "REG").to_numpy()
     fold, p = pd.factorize(d.game_id)[0] % folds, np.zeros(len(d))
     for i in range(folds):
         use = reg & (fold == i)
         p[use] = model().fit(x[reg & (fold != i)], y[reg & (fold != i)]).predict_proba(x[use])[:, 1]
     p[~reg] = model().fit(x[reg], y[reg]).predict_proba(x[~reg])[:, 1]
-    return with_odds(d, p)
+    return p
+
+
+def odds(d: pd.DataFrame) -> pd.DataFrame:
+    """p and B are the locked recipe, which only knows shotgun or not. p_form also knows the exact formation, p_seen the receivers too."""
+    return with_odds(d, chance(d)).assign(p_form=chance(d, ("form",)).clip(0.005, 0.995), p_seen=chance(d, ("form", "receivers")).clip(0.005, 0.995))
 
 
 def men(con: duckdb.DuckDBPyConnection, play_odds: pd.DataFrame, season_types: tuple[str, ...]) -> pd.DataFrame:
@@ -86,7 +95,7 @@ def men(con: duckdb.DuckDBPyConnection, play_odds: pd.DataFrame, season_types: t
 def main() -> None:
     d = odds(plays(duckdb.connect()))
     for kind, g in d.groupby("season_type"):
-        print(f"{kind}: {len(g):,} plays, {g.y.mean():.0%} passes, AUC {roc_auc_score(g.y, g.p):.3f}")
+        print(f"{kind}: {len(g):,} plays, {g.y.mean():.0%} passes, AUC {roc_auc_score(g.y, g.p):.3f}, with the exact formation {roc_auc_score(g.y, g.p_form):.3f}, and receivers {roc_auc_score(g.y, g.p_seen):.3f}")
     d.drop(columns="txt").to_parquet("data/pq/own_odds.parquet")
 
 

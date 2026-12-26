@@ -1,19 +1,21 @@
 {
  "opening pair": {
-  "pairs": 565,
-  "man": "YaYa Diaby",
-  "game": 2026010300,
+  "pairs": 103,
+  "man": "Tavius Robinson",
+  "game": 2025090712,
   "down": 1,
   "to go": 10,
+  "formation": "shotgun",
+  "receivers": "3x1",
   "coin flip": {
-   "play": 2074,
-   "pass odds": 0.59,
-   "speed after 1.0 s": 3.79
+   "play": 1501,
+   "pass odds": 0.51,
+   "speed after 1.0 s": 3.59
   },
   "near sure": {
-   "play": 3837,
-   "pass odds": 0.9,
-   "speed after 1.0 s": 4.27
+   "play": 3959,
+   "pass odds": 0.92,
+   "speed after 1.0 s": 4.07
   }
  },
  "third and 10+ against shorter": {

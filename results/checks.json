@@ -20,12 +20,30 @@
     ]
    },
    "1st and 10 from shotgun only": {
-    "rows": 2435,
-    "men": 56,
+    "rows": 2037,
+    "men": 55,
     "est": 0.16,
     "range90": [
-     0.121,
-     0.205
+     0.116,
+     0.206
+    ]
+   },
+   "odds know the exact formation, and it is held fixed": {
+    "rows": 10213,
+    "men": 56,
+    "est": 0.128,
+    "range90": [
+     0.103,
+     0.156
+    ]
+   },
+   "odds know formation and receivers": {
+    "rows": 10213,
+    "men": 56,
+    "est": 0.129,
+    "range90": [
+     0.104,
+     0.157
     ]
    },
    "no hurry-up": {
@@ -120,12 +138,30 @@
     ]
    },
    "1st and 10 from shotgun only": {
-    "rows": 707,
-    "men": 61,
-    "est": 0.134,
+    "rows": 630,
+    "men": 60,
+    "est": 0.161,
     "range90": [
-     0.063,
-     0.2
+     0.084,
+     0.236
+    ]
+   },
+   "odds know the exact formation, and it is held fixed": {
+    "rows": 3189,
+    "men": 63,
+    "est": 0.143,
+    "range90": [
+     0.12,
+     0.164
+    ]
+   },
+   "odds know formation and receivers": {
+    "rows": 3189,
+    "men": 63,
+    "est": 0.135,
+    "range90": [
+     0.111,
+     0.157
     ]
    },
    "no hurry-up": {
@@ -198,6 +234,16 @@
     "run likelier than pass": 2.7
    }
   }
+ },
+ "the race on shotgun snaps only": {
+  "men": 19,
+  "quicker": 18,
+  "mean gain": 0.37
+ },
+ "a season of rushes after the scout's correction": {
+  "men with 100 rushes": 23,
+  "rank correlation": 0.99,
+  "largest move, places": 3
  },
  "Combine numbers against game starts": {
   "sensor_top": {

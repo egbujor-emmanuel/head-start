@@ -83,7 +83,7 @@ def fig_knowing() -> None:
         ax.set_yticks(range(4), [l[1] for l in lines][::-1]); ax.tick_params(axis="y", labelcolor=INK)
     fig.supxlabel("Extra speed each time the odds of a pass double (yards per second)", size=11, color=SOFT, y=.015)
     heading(fig, "On passes the head start repeats in new games. On runs it is thin.",
-            "What each man gains every time the odds of a pass double, against himself in the same game. Tackles know the play; rushers do not.\nPasses are measured one second after the snap, runs half a second after. Lines show 90% ranges.")
+            "What each man listed as an end, outside linebacker or tackle gains every time the odds of a pass double, against himself in the\nsame game. Passes one second after the snap, runs half a second after. Lines show 90% ranges.")
     save(fig, "2_knowing")
 
 
@@ -130,17 +130,17 @@ def fig_choices() -> None:
     """Change one choice at a time and see what happens to the headline."""
     r = json.load(open("results/price.json")); one, h = r["one change at a time"], r["headline"]
     rows = [("Our price", h, INK), ("Every man listed as DE or OLB, wherever he lined up", one["listed DE or OLB"], EDGE), ("At equal body weight", one["equal weight"], EDGE), ("All games, not only the regular season", one["all games"], EDGE),
-            ("Men with 100 or more rushes", one["100"], EDGE), ("Fake handoffs kept in", one["all passes"], EDGE), ("What tackles gain is not taken away", one["raw"], EDGE),
+            ("Men with 100 or more rushes", one["100"], EDGE), ("Fake handoffs kept in", one["all passes"], EDGE), ("Odds that know the exact formation", one["exact formation"], EDGE), ("What tackles gain is not taken away", one["raw"], EDGE), ("What tackles gain, as a share of their speed", one["as a share of speed"], EDGE),
             ("Preseason and playoff games only", None, None), ("Combine speed one second into the 40", None, None)]
-    fig, ax = plt.subplots(figsize=(9, 5.2)); fig.subplots_adjust(left=.42, right=.94, top=.8, bottom=.13)
+    fig, ax = plt.subplots(figsize=(9, 5.9)); fig.subplots_adjust(left=.4, right=.95, top=.82, bottom=.115)
     for y, (_, v, colour) in zip(range(len(rows))[::-1], rows):
         if v is None:
             ax.text(.02, y, "No price: no sure link to game starts", va="center", size=10.5, color=SOFT, bbox=dict(facecolor="white", edgecolor="none", pad=1.5)); continue
-        ax.hlines(y, v["lo"], v["hi"], color=colour, lw=2, alpha=.6); ax.scatter(v["price"], y, s=80, color=colour, edgecolor="white", lw=1.5, zorder=3); ax.text(v["hi"] + .02, y, f"{v['price']:.2f}", va="center", size=10.5)
+        ax.hlines(y, v["lo"], v["hi"], color=colour, lw=2, alpha=.6); ax.scatter(v["price"], y, s=80, color=colour, edgecolor="white", lw=1.5, zorder=3); ax.text(v["hi"] + .02, y, f"{v['price']:.2f}", va="center", size=10.5, bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=4)
     ax.axvline(0, color=SOFT, lw=1.2); ax.axvline(h["price"], color=INK, lw=1, ls=(0, (2, 3)), alpha=.5, zorder=0)
-    ax.set_yticks(range(len(rows))[::-1], [x[0] for x in rows]); ax.tick_params(axis="y", labelcolor=INK, labelsize=11); ax.set_ylim(-.6, len(rows) - .4); ax.set_xlim(-.02, 1.55)
+    ax.set_yticks(range(len(rows))[::-1], [x[0] for x in rows]); ax.tick_params(axis="y", labelcolor=INK, labelsize=11); ax.set_ylim(-.6, len(rows) - .4); ax.set_xlim(-.4, 1.55)
     ax.xaxis.grid(True, color=HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False); ax.set_xlabel("Worth of knowing, in yards per second of Combine top speed")
-    heading(fig, "Change one choice and the price moves, mostly up", "Each row changes one thing about how we count. Lines show 90% ranges.")
+    heading(fig, "The price depends on how we count, most of all on the tackles", "Each row changes one thing. Tackles are slower at that moment, so as a share of speed they gain as much as\nrushers do, and nothing is left over. Lines show 90% ranges.")
     save(fig, "4_choices")
 
 

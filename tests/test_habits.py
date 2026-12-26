@@ -21,7 +21,7 @@ def season(shift, late=None, seed=3):
             if late is not None and week >= 10:
                 y[:] = late
             rows.append(pd.DataFrame({"season": 2025, "season_type": "REG", "off": f"T{k:02d}", "team": f"2025T{k:02d}", "week": week, "game_id": 100 * k + week, "play_id": range(12),
-                                      "down": 1, "togo": "10+", "gun": 1, "p": p, "y": y, "gap": y - p}))
+                                      "down": 1, "togo": "10+", "form": "shotgun", "p": p, "y": y, "gap": y - p}))
     return pd.concat(rows, ignore_index=True)
 
 
@@ -47,7 +47,23 @@ def test_the_packed_page_is_whole_and_agrees_with_the_study():
     data = json.loads(re.search(r"const DATA = (\{.*?\}), DOUBT", page).group(1))
     assert len(data) == 32
     for row in r["example"]["rows"]:
-        past = [w for w in data["CAR"]["looks"][f"{row['down']}|{row['togo']}|{row['gun']}"] if w[0] < r["example"]["week"]]
+        past = [w for w in data["CAR"]["looks"][f"{row['down']}|{row['togo']}|{row['form']}"] if w[0] < r["example"]["week"]]
         n, y, p = (sum(w[i] for w in past) for i in (1, 2, 3))
         assert (n, y) == (row["snaps"], row["passes"])
         assert abs(p / n + (y - p) / (n + habits.FULL_TRUST) - row["plan"]) < .001
+
+
+@pytest.mark.skipif(not Path("results/long_third.json").exists(), reason="needs the results")
+def test_the_opening_pair_shares_one_formation():
+    import duckdb
+    o = json.loads(Path("results/long_third.json").read_text())["opening pair"]
+    looks = duckdb.sql(f"""select distinct play_id, offense_formation, receiver_alignment, down, yards_to_go from 'data/pq/player_play.parquet'
+                           where game_id = {o['game']} and play_id in ({o['coin flip']['play']}, {o['near sure']['play']})""").df()
+    assert len(looks) == 2 and len(looks.drop(columns="play_id").drop_duplicates()) == 1
+
+
+def test_pistol_and_shotgun_are_never_one_look():
+    s = season(.1)
+    mixed = pd.concat([s.assign(form="pistol", play_id=s.play_id + 50), s], ignore_index=True)
+    q = habits.from_earlier_weeks(mixed)
+    assert q.groupby(["off", "week", "form"]).seen.first().max() == 17 * 12

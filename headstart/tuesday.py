@@ -70,7 +70,7 @@ def swapped(q: pd.DataFrame, z: pd.DataFrame, real: float, seed: int = 27) -> in
 def under_center(e: pd.DataFrame) -> dict:
     """1st and 10 passes with no fake: is a slower start under center also a safer pass, and is it the formation or the lower chance of a pass?"""
     q = e[(e.season_type == "REG") & (e.down == 1) & (e.ytg == 10)]
-    ways = {"under center": q[q.gun == 0], "shotgun": q[q.gun == 1]}
+    ways = {"under center": q[q.form == "under center"], "shotgun": q[q.form == "shotgun"]}
     flip = {k: v[v.B.between(*F.TOSS)] for k, v in ways.items()}
     say = lambda v: {"rushes": len(v), "start": round(float(v.s10.mean()), 2), "pressure per 100": round(float(v.press.mean()), 1)}
     return {k: say(v) for k, v in ways.items()} | {f"{k}, coin flip both ways": say(v) for k, v in flip.items()}
@@ -81,7 +81,7 @@ def main() -> None:
     z = earlier_weeks(p)
     margin = o[o.season_type == "REG"].groupby(["season", "off", "week"]).sd.mean().groupby(["season", "off"]).transform(lambda v: v.expanding().mean().shift()).rename("margin")
     d = F.table()
-    e = d[(d.grp == "edge") & (d["al"] == "EDGE") & (d.y == 1) & (d.fake == 0)].dropna(subset=["s10"]).merge(o[["game_id", "play_id", "off", "week", "down", "ytg"]], on=["game_id", "play_id"])
+    e = d[(d.grp == "edge") & (d["al"] == "EDGE") & (d.y == 1) & (d.fake == 0)].dropna(subset=["s10"]).merge(o[["game_id", "play_id", "off", "week", "down", "ytg", "form"]], on=["game_id", "play_id"])
     press = duckdb.sql("select game_id, play_id, nfl_id m, (time_to_pressure is not null)::int * 100.0 press from 'data/pq/player_play.parquet'").df()
     e = e.merge(press, on=["game_id", "play_id", "m"], how="left")
     q = e[e.season_type == "REG"].merge(z[["season", "off", "week", "before"]], on=["season", "off", "week"]).join(margin, on=["season", "off", "week"]).sort_values(["m", "game_id", "play_id"], ignore_index=True)

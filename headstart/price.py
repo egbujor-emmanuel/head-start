@@ -19,6 +19,7 @@ MOVING = 1.0        # yd/s; the run starts here
 DRAWS, SEED = 1000, 27
 GAMES = {"regular season": ("REG",), "preseason and playoffs": ("PRE", "POST"), "all games": ("REG", "PRE", "POST")}
 MEASURES = {"sensor top speed": 1, "sensor speed after 1.0 s": 1, "stopwatch 40 time": -1}
+SHARE = "as a share of speed"      # what tackles gain, scaled up to a rusher's speed before it is taken away
 HEADLINE = dict(who="lined up on the edge", blockers="minus tackles", games="regular season", weight="as he is", measure="sensor top speed", fakes="real passes", compare="same game", least=30)
 CHOICES = dict(who=["lined up on the edge", "listed DE or OLB"], blockers=["minus tackles", "raw"], games=list(GAMES), weight=["as he is", "equal weight"], measure=list(MEASURES),
                fakes=["real passes", "all passes"], compare=["same game", "same season"], least=[30, 100])
@@ -96,6 +97,10 @@ class Pricer:
         if blockers == "minus tackles":
             b, bd = self.clue("tackle", games, fakes, compare)
             e, ed = e - b, ed - bd
+        if blockers == SHARE:
+            b, bd = self.clue("tackle", games, fakes, compare)
+            up = self.rows("edge", games, fakes, who)[self.y].mean() / self.rows("tackle", games, fakes, who)[self.y].mean()
+            e, ed = e - up * b, ed - up * bd
         k = self.keep(("link", who, games, weight, measure, fakes, least), lambda: link(
             self.rows("edge", games, fakes, who), self.y, measure, weight, least, self.men["edge"], self.pick["edge"]))
         unit, unit_d = t.CLUE * e / k["slope"], t.CLUE * ed / k["draws"]
@@ -124,6 +129,11 @@ def main() -> None:
         for o in options:
             if o != HEADLINE[name]:
                 out["one change at a time"][str(o)] = p.price(**{**HEADLINE, name: o})
+    out["one change at a time"][SHARE] = p.price(**{**HEADLINE, "blockers": SHARE})
+    out["one change at a time"][f"{SHARE}, new games"] = p.price(**{**HEADLINE, "blockers": SHARE, "games": "preseason and playoffs"})
+    odds = pd.read_parquet("data/pq/own_odds.parquet")
+    exact = own_games.with_odds(odds, odds.p_form)[["game_id", "play_id", "B"]]
+    out["one change at a time"]["exact formation"] = Pricer(d.drop(columns="B").merge(exact, on=["game_id", "play_id"])).price(**HEADLINE)
     for season in own_games.SEASONS:
         out["leave one season out"][str(season)] = Pricer(d[d.season != season]).price(**HEADLINE)
     every = curve(p)

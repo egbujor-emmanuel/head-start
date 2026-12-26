@@ -37,6 +37,7 @@ h1{margin:0;font-weight:700;font-size:clamp(26px,4.4vw,40px);line-height:1.12;le
 .look{line-height:1.2}
 .look b{font-weight:700;display:block}
 .look span{color:var(--quiet);font-size:15px}
+.thin .look b,.thin .said b{font-weight:500}.thin .team{border-style:dotted}
 .lane{position:relative;height:58px;display:grid;grid-template-columns:var(--end) 1fr var(--end);background:var(--turf)}
 .zone{background:var(--zone);display:flex;flex-wrap:wrap;gap:4px;align-content:center;justify-content:center;padding:4px 6px}
 .zone i{width:10px;height:10px;border-radius:50%;background:var(--team)}
@@ -89,28 +90,29 @@ h1{margin:0;font-weight:700;font-size:clamp(26px,4.4vw,40px);line-height:1.12;le
   </div>
   <div class="key"><span>Any other offense in the same spots</span><span id="mine"></span></div>
   <div class="then"><button id="reveal"></button><p id="truth" aria-live="polite"></p></div>
-  <p class="how">Built only from games before the week you pick. The open dot comes from down, distance, field position, score, clock and formation. The yellow dot moves away from it as the evidence grows: a habit seen on 50 snaps counts for half. Over three regular seasons these habits came through at full size in the next game ({{EST}} times what the page predicted, 90% range {{LO}} to {{HI}}). In weeks with a clear habit, the page landed closer than the situation alone {{BEAT}}% of the time.<span id="fakes"> Most first-down passes from under center are play fakes ({{FAKES}}%).</span></p>
+  <p class="how">The open dot is what other offenses call at the same down, distance, field position, score, clock and formation, learned from three seasons. The yellow dot moves away from it on this offense's own games before the week you pick, and only those. It moves further as the evidence grows: a habit seen on 50 snaps counts for half. A pass means a pass was called, so sacks and scrambles count. Over three regular seasons these habits came through at full size in the next game ({{EST}} times what the page predicted, 90% range {{LO}} to {{HI}}). In weeks with a clear habit, the page landed closer than the situation alone {{BEAT}}% of the time. Over all looks it landed closer than a plain tendency sheet, the offense's own pass rate so far, in {{SHEET}}% of weeks.<span id="fakes"> Most first-down passes from under center are play fakes ({{FAKES}}%).</span></p>
 </main>
 <script>{{GSAP}}</script>
 <script>
 (() => {
 "use strict";
-const DATA = {{DATA}}, DOUBT = {{DOUBT}}, CLEAR = .05, LEAST = 15, SHOW = 8;
+const DATA = {{DATA}}, DOUBT = {{DOUBT}}, CLEAR = .05, LEAST = 15, THIN = 30, SHOW = 8;
 const NAMES = {ARI:"Arizona",ATL:"Atlanta",BAL:"Baltimore",BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",CIN:"Cincinnati",CLE:"Cleveland",DAL:"Dallas",DEN:"Denver",DET:"Detroit",GB:"Green Bay",HOU:"Houston",IND:"Indianapolis",JAX:"Jacksonville",KC:"Kansas City",LAC:"The Chargers",LAR:"The Rams",LV:"Las Vegas",MIA:"Miami",MIN:"Minnesota",NE:"New England",NO:"New Orleans",NYG:"The Giants",NYJ:"The Jets",PHI:"Philadelphia",PIT:"Pittsburgh",SEA:"Seattle",SF:"San Francisco",TB:"Tampa Bay",TEN:"Tennessee",WAS:"Washington"};
 const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pct = v => `${Math.round(100 * v)}%`, inside = n => NAMES[n].replace(/^The /, "the "), plural = n => /^The /.test(NAMES[n]);
-const look = k => { const [d, t, g] = k.split("|"); return {spot: `${["", "1st", "2nd", "3rd", "4th"][d]} and ${t}`, from: g === "1" ? "shotgun" : "under center"}; };
+const look = k => { const [d, t, form] = k.split("|"); return {spot: `${["", "1st", "2nd", "3rd", "4th"][d]} and ${t !== "10+" ? t : d === "1" ? "10" : "10 or more"}`, from: form === "empty" ? "an empty backfield" : form, first: d === "1" && t === "10+"}; };
 let off = "{{TEAM}}", at = Infinity, shown = false;
 const seen = new Map();
 
 function read() {
   const t = DATA[off], week = t.weeks[at][0];
-  const rows = Object.entries(t.looks).map(([key, by]) => {
+  const every = Object.entries(t.looks).map(([key, by]) => {
     let n = 0, passes = 0, sum = 0;
     for (const [w, a, b, c] of by) if (w < week) { n += a; passes += b; sum += c; }
     const now = by.find(r => r[0] === week) || [week, 0, 0, 0], others = sum / n, habit = (passes - sum) / (n + DOUBT);
     return {key, n, passes, others, habit, plan: others + habit, then: now};
-  }).filter(r => r.n >= LEAST).sort((a, b) => Math.abs(b.habit) - Math.abs(a.habit)).slice(0, SHOW);
+  }).filter(r => r.n >= LEAST).sort((a, b) => (a.n < THIN) - (b.n < THIN) || Math.abs(b.habit) - Math.abs(a.habit));
+  const first = every.filter(r => look(r.key).first), rows = every.filter(r => first.includes(r) || every.filter(e => !first.includes(e)).indexOf(r) < SHOW - first.length);
   return {week, rows, foe: t.weeks[at][1], away: t.weeks[at][2]};
 }
 function slide(el, to) {
@@ -125,7 +127,7 @@ function row(r) {
     seen.set(r.key, li);
   }
   const q = s => li.querySelector(s), {spot, from} = look(r.key), a = 100 * r.others, b = 100 * r.plan;
-  q(".look b").textContent = spot; q(".look span").textContent = `${from}, threw ${r.passes} of ${r.n}`;
+  q(".look b").textContent = spot; q(".look span").textContent = `${from}: ${r.passes} passes in ${r.n}`; li.classList.toggle("thin", r.n < THIN);
   q(".said b").textContent = pct(r.plan); q(".said span").textContent = pct(r.plan) === pct(r.others) ? "as others" : `others ${pct(r.others)}`;
   q("u").style.left = `${Math.min(a, b)}%`; q("u").style.width = `${Math.abs(a - b)}%`;
   li.next = [q(".rest"), a, q(".team"), b];
@@ -137,11 +139,11 @@ function draw() {
   const {week, rows, foe, away} = read(), top = rows[0], name = NAMES[off];
   $("week").max = t.weeks.length - 1; $("week").value = at; $("week").setAttribute("aria-valuetext", `Week ${week}`);
   $("game").textContent = `Before week ${week} of 2025, ${away ? "at" : "against"} ${inside(foe)}`; $("mine").textContent = `${name}, from earlier weeks`;
-  const {spot, from} = look(top.key), strong = Math.abs(top.habit) >= CLEAR, verb = top.habit < 0 ? (plural(off) ? "run" : "runs") : (plural(off) ? "throw" : "throws");
-  $("say").textContent = strong ? `${name} ${verb} more than others on ${spot.replace("+", "")} from ${from}` : `${name} ${plural(off) ? "call" : "calls"} it like everyone else so far`;
-  $("plan").innerHTML = strong ? `Plan for a pass <b>${pct(top.plan)}</b> of the time, not ${pct(top.others)}. That rests on ${top.n} snaps.` : `The largest gap is on ${spot} from ${from}: ${pct(top.plan)}, against ${pct(top.others)} for others.`;
+  const {spot, from} = look(top.key), strong = Math.abs(top.habit) >= CLEAR, verb = top.habit < 0 ? (plural(off) ? "run" : "runs") : (plural(off) ? "pass" : "passes");
+  $("say").textContent = strong ? `${name} ${verb} more than others on ${spot} from ${from}` : `${name} ${plural(off) ? "call" : "calls"} it like everyone else so far`;
+  $("plan").innerHTML = strong ? `Plan for a pass <b>${pct(top.plan)}</b> of the time, not ${pct(top.others)}. That rests on ${top.n} snaps${top.n < THIN ? ", so hold it loosely" : ""}.` : `The largest gap is on ${spot} from ${from}: ${pct(top.plan)}, against ${pct(top.others)} for others.`;
   $("reveal").textContent = `Show what they called in week ${week}`; $("reveal").hidden = false; $("truth").textContent = "";
-  $("fakes").hidden = !rows.some(r => r.key === "1|10+|0");
+  $("fakes").hidden = !rows.some(r => r.key === "1|10+|under center");
   const list = $("rows"), old = new Map([...list.children].map(li => [li, li.offsetTop]));
   list.replaceChildren(...rows.map(row));
   for (const li of list.children) {
@@ -157,7 +159,7 @@ function reveal() {
   rows.forEach(r => {
     const li = seen.get(r.key), [, n, p] = r.then, mark = li.querySelector(".team").getBoundingClientRect();
     [["run", n - p], ["pass", p]].forEach(([zone, count]) => { const z = li.querySelector(`.zone.${zone}`); for (let i = 0; i < count; i++) { const d = document.createElement("i"); z.append(d); dots.push([d, mark]); } });
-    li.querySelector(".look span").textContent = n ? `${look(r.key).from}, threw ${p} of ${n}` : `${look(r.key).from}, not used`;
+    li.querySelector(".look span").textContent = n ? `${look(r.key).from}: ${p} ${p === 1 ? "pass" : "passes"} in ${n}` : `${look(r.key).from}: not used`;
   });
   if (!calm) dots.forEach(([d, m], i) => { const b = d.getBoundingClientRect(); gsap.from(d, {x: m.left + m.width / 2 - b.left - b.width / 2, y: m.top + m.height / 2 - b.top - b.height / 2, duration: .55, delay: i * .018, ease: "power2.inOut"}); });
   const clear = rows.filter(r => Math.abs(r.habit) >= CLEAR && r.then[1]), sum = f => clear.reduce((s, r) => s + f(r), 0);
@@ -165,7 +167,7 @@ function reveal() {
   $("reveal").hidden = true;
   if (!clear.length) { $("truth").innerHTML = `Each dot is one snap from week ${week}. There was no clear habit to test that week.`; return; }
   const near = Math.abs(got - said) - Math.abs(got - rest), end = Math.abs(near) < .05 ? "No difference this time." : near < 0 ? "The page was closer." : "The situation alone was closer this time.";
-  $("truth").innerHTML = `Each dot is one snap. On the looks with a clear habit they threw <b>${got} of ${n}</b>. The page said ${said.toFixed(1)}, and any other offense would have thrown ${rest.toFixed(1)}. <b>${end}</b>`;
+  $("truth").innerHTML = `Each dot is one snap. On the looks with a clear habit they called <b>${got} ${got === 1 ? "pass" : "passes"} in ${n}</b>. The page said ${said.toFixed(1)}, and any other offense would have called ${rest.toFixed(1)}. <b>${end}</b>`;
 }
 $("teams").append(...Object.keys(NAMES).map(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.off = k; b.textContent = k; b.title = NAMES[k]; b.setAttribute("aria-label", NAMES[k]); b.addEventListener("click", () => { off = k; at = Infinity; draw(); }); return b; }));
 $("week").addEventListener("input", e => { at = +e.target.value; draw(); });

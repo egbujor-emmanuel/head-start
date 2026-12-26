@@ -21,7 +21,7 @@ def packed(o: pd.DataFrame, season: int) -> dict:
     out = {}
     for off, g in w.groupby("off"):
         weeks = [[wk, away if off == home else home, int(off == away)] for wk, home, away in games if off in (home, away)]
-        looks = {f"{int(d)}|{t}|{int(s)}": [[int(r.week), int(r.n), int(r.y), round(float(r.p), 3)] for r in v.itertuples()] for (d, t, s), v in g.groupby(habits.LOOK)}
+        looks = {f"{int(d)}|{t}|{form}": [[int(r.week), int(r.n), int(r.y), round(float(r.p), 3)] for r in v.itertuples()] for (d, t, form), v in g.groupby(habits.LOOK)}
         out[off] = {"weeks": weeks, "looks": looks}
     return out
 
@@ -32,7 +32,7 @@ def build() -> Path:
     font = lambda w: base64.b64encode((GAME / f"vendor/saira-semi-condensed-latin-{w}-normal.woff2").read_bytes()).decode()
     fill = {"FONT500": font(500), "FONT700": font(700), "GSAP": (GAME / "vendor/gsap.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"),
             "EST": f"{last['est']:.2f}", "LO": f"{last['range90'][0]:.2f}", "HI": f"{last['range90'][1]:.2f}", "FAKES": str(r["under-center first-down passes that were play fakes, %"]),
-            "BEAT": str(r["page against the situation alone"]["%"]), "TEAM": habits.EXAMPLE["off"], "DOUBT": str(habits.FULL_TRUST), "DATA": json.dumps(packed(habits.snaps(), habits.EXAMPLE["season"]), separators=(",", ":"))}
+            "BEAT": str(r["page against the situation alone"]["%"]), "SHEET": str(r["page against the situation alone"]["the same on every look seen 15 times"]["%"]), "TEAM": habits.EXAMPLE["off"], "DOUBT": str(habits.FULL_TRUST), "DATA": json.dumps(packed(habits.snaps(), habits.EXAMPLE["season"]), separators=(",", ":"))}
     page = (GAME / "sheet_template.html").read_text(encoding="utf-8")
     for name, value in fill.items():
         if "{{" + name + "}}" not in page:

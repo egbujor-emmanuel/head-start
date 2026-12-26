@@ -25,24 +25,24 @@
  ],
  "1st and 10": {
   "under center": {
-   "rushes": 184,
-   "start": 3.08,
-   "pressure per 100": 11.4
+   "rushes": 172,
+   "start": 3.07,
+   "pressure per 100": 11.6
   },
   "shotgun": {
-   "rushes": 2435,
-   "start": 3.73,
-   "pressure per 100": 8.7
+   "rushes": 2037,
+   "start": 3.75,
+   "pressure per 100": 8.9
   },
   "under center, coin flip both ways": {
-   "rushes": 39,
+   "rushes": 38,
    "start": 3.36,
-   "pressure per 100": 15.4
+   "pressure per 100": 15.8
   },
   "shotgun, coin flip both ways": {
-   "rushes": 898,
+   "rushes": 711,
    "start": 3.56,
-   "pressure per 100": 6.1
+   "pressure per 100": 6.6
   }
  }
 }
