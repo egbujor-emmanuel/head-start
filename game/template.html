@@ -18,6 +18,7 @@ h1,.prompt{font-weight:700;font-size:clamp(27px,5.2vw,40px);line-height:1.12;let
 .head{min-height:calc(2.3*clamp(27px,5.2vw,40px) + 34px);display:flex;flex-direction:column;justify-content:flex-end}
 .field{position:relative;margin:16px 0;height:min(46vh,360px);min-height:240px;background:var(--turf);border-radius:4px;overflow:hidden}
 .field svg{position:absolute;inset:0;width:100%;height:100%}
+#caption{position:absolute;left:0;right:0;bottom:8px;margin:0;padding:0 12px;text-align:center;font-weight:700;font-size:20px}
 #call{font-weight:700;font-size:52px;fill:var(--ink);visibility:hidden}
 .on #call{visibility:visible}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -27,6 +28,8 @@ button:focus-visible{outline:3px solid var(--know);outline-offset:3px}
 button:active{transform:translateY(1px)}
 .keys small{display:block;font-weight:500;font-size:15px;color:var(--quiet)}
 @media (pointer:coarse){.keys small{display:none}}
+#start{margin-top:16px}
+.keys .lit{background:var(--know);border-color:var(--know);color:#fff}.keys .lit small{color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .lanes{display:grid;gap:18px;margin:20px 0 6px;padding:18px 20px 8px;background:var(--turf);border-radius:4px}
 .lane p{margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -47,7 +50,7 @@ button:active{transform:translateY(1px)}
   <section id="play">
     <div class="head">
       <h1 class="prompt" id="prompt" aria-live="polite">How much quicker are you when you know?</h1>
-      <p class="note" id="note">You are the blue dot. Six snaps, about ten seconds. If the orange line drops back it is a pass; if it comes at you it is a run.</p>
+      <p class="note" id="note">You are the blue dot. When the orange line moves, press Pass or Run as fast as you can. Three times we tell you what is coming, three times you guess. At the end you see your own head start beside the NFL's.</p>
     </div>
     <div class="field" id="field">
       <svg viewBox="-500 -180 1000 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -57,12 +60,13 @@ button:active{transform:translateY(1px)}
         <circle id="you" r="17" cx="-34" cy="116" fill="#1f6fce" stroke="#fff" stroke-width="3.5"/>
         <text id="call" x="70" y="-122" text-anchor="middle"></text>
       </svg>
+      <p id="caption" aria-live="polite"></p>
     </div>
-    <div class="row" id="start"><button class="go" id="snap">Start the six snaps</button></div>
-    <div class="keys" id="keys" hidden>
+    <div class="keys" id="keys">
       <button data-key="run">Run<small>left arrow key</small></button>
       <button data-key="pass">Pass<small>right arrow key</small></button>
     </div>
+    <div class="row" id="start"><button class="go" id="snap">Start, about ten seconds</button><button id="demo">Show me again</button></div>
   </section>
   <section id="result" hidden>
     <h1 id="headline" tabindex="-1"></h1>
@@ -106,11 +110,24 @@ function lineUp() {
   gsap.set([...line, passer, runner, $("you")], {x: 0, y: 0});
   $("field").classList.remove("on"); delete document.body.dataset.cue;
 }
+const light = key => document.querySelectorAll("[data-key]").forEach(b => b.classList.toggle("lit", b.dataset.key === key));
+function move(play) {
+  const pass = play === "pass";
+  $("call").textContent = pass ? "Pass" : "Run"; $("field").classList.add("on");
+  gsap.set(line, {x: pass ? 14 : -14});
+  if (!calm) { gsap.to(line, {x: pass ? 44 : -26, duration: .4}); gsap.to(passer, {x: pass ? 90 : 10, duration: .6}); gsap.to(runner, {x: pass ? 0 : -110, y: pass ? 30 : 50, duration: .6}); }
+}
+function demo() {
+  clearTimeout(timer); lineUp(); light();
+  const show = (play, head, after) => { timer = setTimeout(() => { lineUp(); move(play); light(play); $("caption").textContent = head; timer = setTimeout(after, 1700); }, 500); };
+  show("pass", "The line drops back: press Pass", () => { lineUp(); light(); show("run", "The line comes at you: press Run", () => { lineUp(); light(); $("caption").textContent = "Your turn"; }); });
+}
 function begin() {
+  clearTimeout(timer); light(); $("caption").textContent = "";
   queue = [];
   for (const how of ["guess", "know"]) shuffle(["pass", "run", coin()]).forEach(play => queue.push({how, play}));
   do shuffle(queue); while (queue.some((q, i) => i > 1 && q.how === queue[i - 1].how && q.how === queue[i - 2].how));
-  tries = 0; $("result").hidden = true; $("play").hidden = false; $("start").hidden = true; $("keys").hidden = false;
+  tries = 0; $("result").hidden = true; $("play").hidden = false; $("start").hidden = true;
   next();
 }
 function next() {
@@ -123,10 +140,7 @@ function next() {
   timer = setTimeout(() => requestAnimationFrame(snap), 250 + WAIT[0] + Math.random() * (WAIT[1] - WAIT[0]));
 }
 function snap(frame) {
-  const pass = now.play === "pass";
-  $("call").textContent = pass ? "Pass" : "Run"; $("field").classList.add("on");
-  gsap.set(line, {x: pass ? 14 : -14});
-  if (!calm) { gsap.to(line, {x: pass ? 44 : -26, duration: .4}); gsap.to(passer, {x: pass ? 90 : 10, duration: .6}); gsap.to(runner, {x: pass ? 0 : -110, y: pass ? 30 : 50, duration: .6}); }
+  move(now.play);
   now.snapped = frame; document.body.dataset.cue = now.play;
   timer = setTimeout(() => again("Too slow that time", "Press as soon as the line moves."), LATE);
 }
@@ -143,7 +157,7 @@ function press(key, when) {
 }
 function finish() {
   now = null; lineUp();
-  if (!times.guess.length || !times.know.length) { say("Not enough clean snaps to tell", "Press only after the line moves. Try six more."); $("keys").hidden = true; $("start").hidden = false; return; }
+  if (Math.min(times.guess.length, times.know.length) < EACH) { say("Not enough clean snaps to tell", "Press only after the line moves, then try again. Your good snaps are kept."); $("start").hidden = false; return; }
   const gain = median(times.guess) - median(times.know), inches = (at(NFL.guess, 1 + gain) - at(NFL.guess, 1)) * 36, snaps = times.guess.length + times.know.length;
   const flat = Math.abs(gain) < .005, s = Math.abs(gain).toFixed(2);
   $("headline").textContent = flat ? "Knowing made no difference to you this time" : gain > 0 ? `Knowing made you ${s} s quicker` : `You were ${s} s quicker when guessing`;
@@ -162,20 +176,21 @@ function replay(gain) {
   const clock = {t: 0}; draw(0);
   gsap.to(clock, {t: 1, duration: SLOWED, delay: .4, ease: "none", onUpdate: () => draw(clock.t)});
 }
-$("snap").addEventListener("click", begin); $("again").addEventListener("click", begin);
+$("snap").addEventListener("click", begin); $("demo").addEventListener("click", demo); $("again").addEventListener("click", begin);
 document.querySelectorAll("[data-key]").forEach(b => {
   b.addEventListener("pointerdown", e => press(b.dataset.key, e.timeStamp));
   b.addEventListener("click", e => { if (e.detail === 0) press(b.dataset.key, e.timeStamp); });
 });
 addEventListener("keydown", e => {
   const key = {ArrowLeft: "run", ArrowRight: "pass"}[e.key];
-  if (!key || $("keys").hidden || e.repeat) return;
+  if (!key || !now || e.repeat) return;
   e.preventDefault(); press(key, e.timeStamp);
 });
 $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("copy").dataset.text); $("copy").textContent = "Copied"; }
   catch { $("copy").textContent = $("copy").dataset.text; }
 });
+demo();
 })();
 </script>
 </body>
