@@ -88,9 +88,9 @@ h1{margin:0;font-weight:700;font-size:clamp(26px,4.4vw,40px);line-height:1.12;le
     <div class="scale" aria-hidden="true"><span></span><div><span>Run</span><span class="nums"><em style="left:20%">20</em><em style="left:50%">50</em><em style="left:80%">80</em></span><span>Pass</span></div><span>Chance of a pass</span></div>
     <ul class="rows" id="rows"></ul>
   </div>
-  <div class="key"><span>Any other offense in the same spots</span><span id="mine"></span></div>
+  <div class="key"><span>Other offenses in the same spots</span><span id="mine"></span></div>
   <div class="then"><button id="reveal"></button><p id="truth" aria-live="polite"></p></div>
-  <p class="how">The open dot is what other offenses call at the same down, distance, field position, score, clock and formation, learned from three seasons. The yellow dot moves away from it on this offense's own games before the week you pick, and only those. It moves further as the evidence grows: a habit seen on 50 snaps counts for half. A pass means a pass was called, so sacks and scrambles count. Over three regular seasons these habits came through at full size in the next game ({{EST}} times what the page predicted, 90% range {{LO}} to {{HI}}). In weeks with a clear habit, the page landed closer than the situation alone {{BEAT}}% of the time. Over all looks it landed closer than a plain tendency sheet, the offense's own pass rate so far, in {{SHEET}}% of weeks.<span id="fakes"> Most first-down passes from under center are play fakes ({{FAKES}}%).</span></p>
+  <p class="how">The open dot is what offenses usually call at the same down, distance, field position, score, clock and formation, learned from three seasons. The yellow dot moves away from it on this offense's own games before the week you pick, and only those. It moves further as the evidence grows: a habit seen on 50 snaps counts for half. A pass means a pass was called, so sacks and scrambles count. Over three regular seasons these habits came through at full size in the next game ({{EST}} times what the page predicted, 90% range {{LO}} to {{HI}}). In weeks with a clear habit, the page landed closer than the situation alone {{BEAT}}% of the time. Over all looks it landed closer than a plain tendency sheet, the offense's own pass rate so far, in {{SHEET}}% of weeks.<span id="fakes"> Most first-down passes from under center are play fakes ({{FAKES}}%).</span></p>
 </main>
 <script>{{GSAP}}</script>
 <script>
@@ -167,7 +167,7 @@ function reveal() {
   $("reveal").hidden = true;
   if (!clear.length) { $("truth").innerHTML = `Each dot is one snap from week ${week}. There was no clear habit to test that week.`; return; }
   const near = Math.abs(got - said) - Math.abs(got - rest), end = Math.abs(near) < .05 ? "No difference this time." : near < 0 ? "The page was closer." : "The situation alone was closer this time.";
-  $("truth").innerHTML = `Each dot is one snap. On the looks with a clear habit they called <b>${got} ${got === 1 ? "pass" : "passes"} in ${n}</b>. The page said ${said.toFixed(1)}, and any other offense would have called ${rest.toFixed(1)}. <b>${end}</b>`;
+  $("truth").innerHTML = `Each dot is one snap. On the looks with a clear habit they called <b>${got} ${got === 1 ? "pass" : "passes"} in ${n}</b>. The page said ${said.toFixed(1)}, and other offenses would have called ${rest.toFixed(1)}. <b>${end}</b>`;
 }
 $("teams").append(...Object.keys(NAMES).map(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.off = k; b.textContent = k; b.title = NAMES[k]; b.setAttribute("aria-label", NAMES[k]); b.addEventListener("click", () => { off = k; at = Infinity; draw(); }); return b; }));
 $("week").addEventListener("input", e => { at = +e.target.value; draw(); });

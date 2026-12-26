@@ -70,8 +70,8 @@ def fig_men(d: pd.DataFrame) -> dict:
 
 def fig_knowing() -> None:
     reg, new = (json.load(open(f"results/own_{k}.json")) for k in ("regular", "unseen"))
-    lines = [("edge pass", "Edge rushers, real passes", EDGE), ("edge run", "Edge rushers, runs", EDGE),
-             ("tackle pass", "Tackles, real passes", BLOCK), ("tackle run", "Tackles, runs", BLOCK)]
+    lines = [("edge pass", "Edge rushers, real passes", EDGE), ("edge run", "Edge rushers, runs", IDLE),
+             ("tackle pass", "Tackles, real passes", BLOCK), ("tackle run", "Tackles, runs", IDLE)]
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.9), sharex=True, sharey=True); fig.subplots_adjust(left=.215, right=.97, top=.72, bottom=.13, wspace=.07)
     for ax, src, name in zip(axes, (reg, new), ("Regular season: where we found it", "Preseason and playoffs: the test")):
         for i, (key, _, colour) in enumerate(lines):
@@ -102,7 +102,7 @@ def fig_price(d: pd.DataFrame) -> None:
                 ha="right", size=10.5, linespacing=.98, arrowprops=dict(arrowstyle="-", color=SOFT, lw=1))
     ax.set_xlabel("Tracked top speed in the Combine 40-yard dash (yards per second)"); ax.set_ylabel("Speed one second after the snap (yards per second)")
     ax.yaxis.grid(True, color=HAIR); ax.set_axisbelow(True); ax.spines["left"].set_visible(False)
-    heading(fig, f"Knowing a pass is coming is worth {h['price']:.2f} yd/s of Combine speed",
+    heading(fig, f"In the regular season, knowing was worth about {h['price']:.2f} yd/s of Combine speed",
             f"That is {h['gaps']:.1f} of the usual spread among edge rushers (90% range {h['gaps_lo']:.1f} to {h['gaps_hi']:.1f}). Each dot is one man, sized by rushes, and\nthe line gives more weight to men with more rushes. Regular season, r = {h['r']:.2f}, {h['men']} men.")
     save(fig, "3_price")
 
@@ -129,13 +129,10 @@ def fig_curve() -> None:
 def fig_choices() -> None:
     """Change one choice at a time and see what happens to the headline."""
     r = json.load(open("results/price.json")); one, h = r["one change at a time"], r["headline"]
-    rows = [("Our price", h, INK), ("Every man listed as DE or OLB, wherever he lined up", one["listed DE or OLB"], EDGE), ("At equal body weight", one["equal weight"], EDGE), ("All games, not only the regular season", one["all games"], EDGE),
-            ("Men with 100 or more rushes", one["100"], EDGE), ("Fake handoffs kept in", one["all passes"], EDGE), ("Odds that know the exact formation", one["exact formation"], EDGE), ("What tackles gain is not taken away", one["raw"], EDGE), ("What tackles gain, as a share of their speed", one["as a share of speed"], EDGE),
-            ("Preseason and playoff games only", None, None), ("Combine speed one second into the 40", None, None)]
-    fig, ax = plt.subplots(figsize=(9, 5.9)); fig.subplots_adjust(left=.4, right=.95, top=.82, bottom=.115)
+    rows = [("Our price", h, INK), ("Every man listed as DE or OLB, wherever he lined up", one["listed DE or OLB"], EDGE), ("All games, not only the regular season", one["all games"], EDGE),
+            ("What tackles gain is not taken away", one["raw"], EDGE), ("What tackles gain, as a share of their speed", one["as a share of speed"], EDGE)]
+    fig, ax = plt.subplots(figsize=(9, 4)); fig.subplots_adjust(left=.4, right=.95, top=.74, bottom=.165)
     for y, (_, v, colour) in zip(range(len(rows))[::-1], rows):
-        if v is None:
-            ax.text(.02, y, "No price: no sure link to game starts", va="center", size=10.5, color=SOFT, bbox=dict(facecolor="white", edgecolor="none", pad=1.5)); continue
         ax.hlines(y, v["lo"], v["hi"], color=colour, lw=2, alpha=.6); ax.scatter(v["price"], y, s=80, color=colour, edgecolor="white", lw=1.5, zorder=3); ax.text(v["hi"] + .02, y, f"{v['price']:.2f}", va="center", size=10.5, bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=4)
     ax.axvline(0, color=SOFT, lw=1.2); ax.axvline(h["price"], color=INK, lw=1, ls=(0, (2, 3)), alpha=.5, zorder=0)
     ax.set_yticks(range(len(rows))[::-1], [x[0] for x in rows]); ax.tick_params(axis="y", labelcolor=INK, labelsize=11); ax.set_ylim(-.6, len(rows) - .4); ax.set_xlim(-.4, 1.55)

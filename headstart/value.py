@@ -31,7 +31,20 @@ def pressure_per_speed(q: pd.DataFrame, seed: int = 27) -> dict:
     return {"rushes": len(q), "pressure rate": float(q.press.mean()), "points per yd/s": t.row(xy.sum() / xx.sum(), xy[i].sum(1) / xx[i].sum(1), 2)}
 
 
+def pressure_on_the_jump(q: pd.DataFrame, seed: int = 27) -> dict:
+    """Pressure points from a coin flip to 8 to 1 (three doublings), the same man in the same game: everything that comes with the jump."""
+    r = t.within(q, ["press", "B"])
+    b, p = r.B.to_numpy(), r.press.to_numpy()
+    k, men = pd.factorize(q.m)
+    xy, xx = np.bincount(k, b * p), np.bincount(k, b * b)
+    i = np.random.default_rng(seed).integers(0, len(men), (t.DRAWS, len(men)))
+    return t.row(3 * xy.sum() / xx.sum(), 3 * xy[i].sum(1) / xx[i].sum(1), 1)
+
+
 if __name__ == "__main__":
     d = F.table()
-    out = {name: pressure_per_speed(table(d, kinds)) for name, kinds in GAMES.items()}
+    out = {}
+    for name, kinds in GAMES.items():
+        q = table(d, kinds)
+        out[name] = pressure_per_speed(q) | {"points on the full jump": pressure_on_the_jump(q)}
     json.dump(out, open("results/value.json", "w"), indent=1); print(json.dumps(out, indent=1))

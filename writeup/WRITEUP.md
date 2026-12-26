@@ -12,11 +12,11 @@ One pair of plays proves nothing. So we measured it on every edge rush by the yo
 
 ## Every man races himself
 
-![Animated race. 25 lanes, one per edge rusher. An open dot shows his average on coin-flip downs, a yellow dot his average on near-sure passes. After 1.5 seconds yellow leads in 24 of 25 lanes and one is level, by 16 inches on average.](../figures/0_race.gif)
+![Animated race, one lane per edge rusher: an open dot for coin-flip downs, a yellow dot for near-sure passes. After 1.5 seconds yellow leads in 24 of 25 lanes and one is level, by 16 inches on average.](../figures/0_race.gif)
 
 We estimate the chance of a pass from what anyone can see before the snap: down, distance, field position, score, clock, win probability, shotgun and hurry-up. Then we compare each edge rusher with himself. On *coin-flip* downs the chance was 41% to 62%. On *near-sure* downs it was 87% or more. Every play in the race is a real pass with no fake handoff.
 
-All 25 men with 15 or more rushes of each kind were moving faster after one second when a pass was near sure, by 0.37 yards per second on average. They were 10 inches further upfield. Put another way, they reached the same spot 0.07 seconds sooner. (Marshawn Kneeland died in November 2025. We keep his lane here with respect.)
+All 25 men with 15 or more rushes of each kind were moving faster after one second when a pass was near sure, by 0.37 yards per second on average. They were 10 inches further upfield. They reached the same spot 0.07 seconds sooner. (Marshawn Kneeland died in November 2025. We keep his lane here with respect.)
 
 ## Is it really knowing?
 
@@ -30,61 +30,62 @@ Obvious passing downs differ in other ways, so we asked what a line coach would 
 
 We found this in regular-season games. Then we fixed the code and ran it once on preseason and playoff games, with mostly the same men.
 
-![Two panels of four estimates each. Edge rushers gain about 0.12 yards per second per doubling on real passes in both sets of games. On runs they gain 0.043, then 0.025 in the test. Tackles gain less on passes and little or nothing on runs.](../figures/2_knowing.png)
+![Edge rushers gain about 0.12 yards per second per doubling on real passes in both sets of games. On runs they gain 0.043, then 0.025 in the test. Tackles gain less on passes and little or nothing on runs.](../figures/2_knowing.png)
 
 On passes it repeated almost exactly: 0.118, then 0.126.
 
-Runs were meant to be the cleaner test: a man who starts faster on a run must be acting on what he expected. That test came out weak. In the new games the edge rushers' gain over tackles on runs was close to nothing (+0.007, 90% range -0.028 to 0.041), and some of those runs are draws, where the blockers show pass. So we rest nothing on runs.
+Runs were meant to be the cleaner test, since a man who starts faster on a run must be acting on what he expected. It came out weak. In the new games the edge rushers' gain over tackles on runs was close to nothing (+0.007, 90% range -0.028 to 0.041), and some of those runs are draws, where the blockers show pass. So we rest nothing on runs.
 
 What stands: when a pass is easy to see coming, and it comes, he starts faster. Part of that is freedom. On an obvious pass he has no run to stop. We count that as part of what knowing is worth.
 
 ## What is it worth in Combine speed?
 
-Take a down that goes from a coin flip to 8 to 1. That adds 0.36 yards per second to his start. But tackles, who know the play, also move quicker on likely passes. We take away what they gain and count the rest: 0.124. (In the new games tackles gained less, so more was left: 0.073 per doubling, against 0.039.)
+Take a down that goes from a coin flip to 8 to 1. That adds 0.36 yards per second to his start. But tackles, who know the play, also move quicker on likely passes. We take away what they gain and count the rest: 0.124.
 
 How much faster would a man have to be at the Combine to start that well while guessing? Edge rushers with a higher tracked top speed in the 40-yard dash also start faster in regular-season games, and that line gives the answer.
 
-![Scatter plot of 31 edge rushers. Tracked Combine top speed across, speed one second after the snap up, with a rising line. Arrows show that 0.12 yards per second of extra start equals 0.33 of Combine speed.](../figures/3_price.png)
+![Scatter plot of 31 edge rushers, tracked Combine top speed against speed one second after the snap. The line rises: 0.12 of extra start equals 0.33 of Combine speed.](../figures/3_price.png)
 
-**Counted in yards per second, knowing is worth 0.33 yards per second of Combine top speed** (90% range 0.13 to 0.57, from the choice of men alone). On a stopwatch that is about 0.08 seconds of 40 time.
+**Counted in yards per second, knowing is worth 0.33 yards per second of Combine top speed** (90% range 0.13 to 0.57, from the choice of men alone). On a stopwatch that is about 0.08 seconds of 40 time. The link runs through top speed (r = 0.52), the stopwatch 40 (-0.65) and the broad jump (0.61). Sensor speed one second into the 40 shows none (0.06).
 
-![Dot chart of the price when one choice changes. Ours is 0.33. Listed positions give 0.17, exact formation 0.35, equal weight 0.37, all games 0.46, tackles not subtracted 0.96, tackles subtracted as a share of speed -0.08. Two choices give no price.](../figures/4_choices.png)
+![Dot chart of the price when one choice changes. Ours is 0.33. Listed positions give 0.17, all games 0.46, tackles not subtracted 0.96, tackles subtracted as a share of speed -0.08.](../figures/4_choices.png)
 
-This is a price tag, not a law, and the tackles decide it. Take nothing away for them and it is 0.96. But a tackle is slower at that moment, and as a share of his own speed he gains as much as the rusher does. Counted that way, nothing is left. The head start itself does not depend on the tackles. Only its price does. Leaving out any one man moves ours between 0.24 and 0.36.
+This is a price tag, not a law, and the tackles decide it. Take nothing away for them and it is 0.96. But a tackle is slower at that moment, and as a share of his own speed he gains as much as the rusher does. Counted that way, nothing is left. The head start itself does not depend on the tackles. Only its price does.
 
 After the test we changed two choices: the unit, from 40 time to tracked top speed, and the men, from everyone *listed* as an end or outside linebacker to snaps where a man lined up on the edge. The second doubled the price. In the new games Combine speed and game starts did not line up (r = -0.12, 29 men). So the head start is confirmed in new games. The price is a regular-season estimate.
 
 ## Using it on Tuesday
 
-**What he already uses: the situation.** Here is how far each down moves him. The chance of a pass is most of it, not all: on 3rd and 1 to 3 a pass is 74% likely, yet he starts as fast as on 3rd and 7 to 9, at 96%.
+**What he already uses: the situation.** Here is how far each down moves him. The chance of a pass is a large part of it, but third down adds its own. From shotgun, a pass is about as likely on 3rd and 1 to 3 (67%) as on 1st and 10 (71%), yet he gains 9 inches on the first and 5 on the second.
 
 ![Call sheet chart: inches gained one second after the snap in thirteen situations. 4th and 4 to 6 is highest at 15. 1st and 10 gives 5 from shotgun, but is 8 behind from pistol and 13 behind from under center.](../figures/5_call_sheet.png)
 
 **What he leaves behind: the opponent.** Every offense has habits, looks where it passes more or less than others would at the same down, distance, score and formation. We took each habit from an offense's *earlier* games only, then watched its next game.
 
-![Two panels. Left: habits from earlier games against what offenses then did; the dots lie close to the line of perfect prediction. Right: a doubling of the odds from the situation adds 0.13 yards per second to a start, a doubling from the opponent's habit adds 0.01.](../figures/6_habits.png)
+![Left: habits from earlier games against what offenses then did, close to perfect prediction. Right: a doubling of the odds from the situation adds 0.13 yards per second, one from the opponent's habit 0.01.](../figures/6_habits.png)
 
 The habits came through at full size: 1.11 times what we predicted (90% range 1.01 to 1.21). That held in all three seasons, in the playoffs, and whether the offense was ahead or behind. But rushers show no sign of using them. A doubling that comes from the situation adds 0.13 yards per second. A doubling that comes from this opponent's habit adds 0.01 (-0.05 to 0.08). The gap is clear over three seasons together, and on its own only in 2025. We found this after the test, and the playoffs hold too few rushes to settle it (0.06, range -0.14 to 0.27).
 
 So there is a head start left to teach. This page, live in the notebook for any 2025 offense, teaches it.
 
-![Animated capture of the opponent page for Carolina. On 1st and 10 from under center it settles on a 22% chance of a pass, against 33% for others. Then the real snaps land in the run and pass zones.](../figures/7_opponent_page.gif)
+![Opponent page for Carolina. On 1st and 10 from under center it gives a pass 22%, against 33% for others. Then the real snaps land.](../figures/7_opponent_page.gif)
 
 Take the strongest habit each way before the last week of 2025, on 100 snaps or more. From under center on 1st and 10, others would pass 33% of the time. Carolina had called 27 passes in 146. *Plan for 22%.* From shotgun on 1st and 10, others would pass 66%. Denver had called 156 in 187. *Plan for 80%.* That week Carolina passed on 2 of 9, and Denver on 5 of 8: one hit, one miss.
 
-Over three seasons the hits win. In 950 team-weeks with a clear habit (5 points or more), the page landed closer to the real number of passes than the situation alone 59% of the time (56 to 62). If habits were only noise it would be 40%. If every habit were exactly true, 59%. Staffs already print tendency sheets, so we tested one, the offense's own pass rate in each look. The page beat it in 59% of weeks.
+Over three seasons the hits win. In 950 team-weeks with a clear habit (5 points or more), the page landed closer to the real number of passes than the situation alone 59% of the time (56 to 62). Pure noise would give 40%. Its average miss was 1.42 passes, against 1.58 for the situation alone and 1.70 for a plain tendency sheet, the offense's own pass rate in each look.
 
-One snap in five carries a clear habit, and half of those point to the run. In inches the gain is small, about one per snap. The page's job is the plan: which looks to play as run, and which as pass. One warning for the line coach: 86% of first-down passes from under center are play fakes, so he still has to find the ball.
+One snap in five carries a clear habit, and half of those point to the run. In inches the gain is small, about one per snap. The page's job is the plan: which looks to play as run, and which as pass. The files do not list personnel, so a staff should add it. One warning for the line coach: 86% of first-down passes from under center are play fakes, so he still has to find the ball.
 
-**For the scout.** Before crediting a fast start to the man, check the down. On real drop-backs, take this much off his speed one second after the snap:
+**For the scout.** Before crediting a fast start to the man, check the down. On real drop-backs from shotgun, take this much off his speed one second after the snap:
 
 | Chance of a pass | 50% | 67% | 80% | 89% or more |
 |---|---|---|---|---|
 | Take off (yards per second) | 0 | 0.12 | 0.24 | 0.36 |
+| Worth in Combine top speed, less the tackles' gain | 0 | 0.11 | 0.22 | 0.33 |
 
 Use it on single plays and short tapes. Over 100 rushes or more it hardly changes the order of the men.
 
-**How much does it matter?** For the same man in the same game, the full jump from a coin flip to 8 to 1 goes with about 1.5 more pressures per 100 rushes (1.1 to 1.8), on a base of 12.
+**How much does it matter?** For the same man in the same game, the full jump from a coin flip to 8 to 1 comes with 5.5 more pressures per 100 rushes (3.9 to 7.4), on a base of 12. Much of that is the situation itself. At the same odds and down, a start 0.36 faster goes with about 1.5 more (1.1 to 1.8).
 
 ## Where the numbers come from
 
