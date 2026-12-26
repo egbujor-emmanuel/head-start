@@ -64,7 +64,7 @@ The habits came through at full size: 1.11 times what we predicted (90% range 1.
 
 So there is a head start left to teach. This page, live in the notebook for any 2025 offense, teaches it.
 
-![Opponent page for Carolina. On 1st and 10 from under center it gives a pass 22%, against 33% for others. Then the real snaps land.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2F20ae396ee83cd1897b29dcc01c95a959%2F7_opponent_page.gif?generation=1798320820704820&alt=media)
+![Opponent page for Carolina. On 1st and 10 from under center it gives a pass 22%, against 33% for others. Then the real snaps land.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F38923214%2F0616922763e2dec014690e2c8ad9bc1b%2F7_opponent_page.gif?generation=1798321021875301&alt=media)
 
 Take the strongest habit each way before the last week of 2025, on 100 snaps or more. From under center on 1st and 10, others would pass 33% of the time. Carolina had called 27 passes in 146. *Plan for 22%.* From shotgun on 1st and 10, others would pass 66%. Denver had called 156 in 187. *Plan for 80%.* That week Carolina passed on 2 of 9, and Denver on 5 of 8: one hit, one miss.
 
