@@ -23,7 +23,7 @@ EXAMPLE = {"season": 2025, "off": "CAR", "week": 18}
 def snaps() -> pd.DataFrame:
     """Every regular-season and playoff snap: the chance of a pass for anyone in that spot and formation (p), what was called (y), and the gap."""
     o = pd.read_parquet("data/pq/own_odds.parquet"); o = o.assign(p=o.p_form)
-    who = duckdb.sql("select distinct on (game_id, play_id) game_id, play_id, possession_team off from 'data/pq/player_play.parquet' order by all").df()
+    who = duckdb.sql("select distinct on (game_id, play_id) game_id, play_id, possession_team as off from 'data/pq/player_play.parquet' order by all").df()
     week = duckdb.sql("select game_id, week from 'data/pq/games.parquet'").df()
     o = o[o.season_type != "PRE"].merge(who, on=["game_id", "play_id"]).merge(week, on="game_id").dropna(subset=["off"])
     return o.assign(togo=pd.cut(o.ytg, sheet.CUTS, labels=sheet.NAMES).astype(str), gap=o.y - o.p, team=o.season.astype(str) + o.off)

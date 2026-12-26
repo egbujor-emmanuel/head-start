@@ -1,6 +1,6 @@
 {
  "opening pair": {
-  "pairs": 103,
+  "pairs": 108,
   "man": "Tavius Robinson",
   "game": 2025090712,
   "down": 1,
@@ -9,20 +9,20 @@
   "receivers": "3x1",
   "coin flip": {
    "play": 1501,
-   "pass odds": 0.51,
+   "pass odds": 0.5,
    "speed after 1.0 s": 3.59
   },
   "near sure": {
    "play": 3959,
-   "pass odds": 0.92,
+   "pass odds": 0.91,
    "speed after 1.0 s": 4.07
   }
  },
  "third and 10+ against shorter": {
   "regular season": {
    "yards per second": {
-    "long": 932,
-    "shorter": 1732,
+    "long": 934,
+    "shorter": 1740,
     "est": -0.1,
     "range90": [
      -0.17,
@@ -30,92 +30,92 @@
     ]
    },
    "inches": {
-    "long": 932,
-    "shorter": 1732,
-    "est": -2.0,
+    "long": 934,
+    "shorter": 1740,
+    "est": -2.12,
     "range90": [
-     -3.75,
-     -0.25
+     -3.87,
+     -0.34
     ]
    }
   },
   "preseason and playoffs": {
    "yards per second": {
     "long": 321,
-    "shorter": 623,
+    "shorter": 622,
     "est": -0.14,
     "range90": [
-     -0.23,
-     -0.04
+     -0.24,
+     -0.05
     ]
    },
    "inches": {
     "long": 321,
-    "shorter": 623,
-    "est": -2.18,
+    "shorter": 622,
+    "est": -2.2,
     "range90": [
-     -4.81,
-     0.55
+     -4.8,
+     0.53
     ]
    }
   },
   "2023": {
    "yards per second": {
     "long": 151,
-    "shorter": 311,
-    "est": -0.23,
+    "shorter": 310,
+    "est": -0.24,
     "range90": [
-     -0.3,
-     -0.12
+     -0.31,
+     -0.13
     ]
    },
    "inches": {
     "long": 151,
-    "shorter": 311,
-    "est": -6.65,
+    "shorter": 310,
+    "est": -6.91,
     "range90": [
-     -8.76,
-     -4.23
+     -9.06,
+     -4.58
     ]
    }
   },
   "2024": {
    "yards per second": {
-    "long": 302,
-    "shorter": 598,
-    "est": -0.03,
+    "long": 306,
+    "shorter": 602,
+    "est": -0.02,
     "range90": [
-     -0.14,
-     0.07
+     -0.12,
+     0.05
     ]
    },
    "inches": {
-    "long": 302,
-    "shorter": 598,
-    "est": 0.47,
+    "long": 306,
+    "shorter": 602,
+    "est": 0.1,
     "range90": [
-     -2.57,
-     3.02
+     -2.82,
+     2.4
     ]
    }
   },
   "2025": {
    "yards per second": {
-    "long": 479,
-    "shorter": 823,
+    "long": 477,
+    "shorter": 828,
     "est": -0.11,
     "range90": [
      -0.2,
-     -0.02
+     -0.01
     ]
    },
    "inches": {
-    "long": 479,
-    "shorter": 823,
-    "est": -2.1,
+    "long": 477,
+    "shorter": 828,
+    "est": -1.98,
     "range90": [
-     -4.11,
-     -0.16
+     -4.07,
+     0.02
     ]
    }
   }

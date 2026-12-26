@@ -1,4 +1,4 @@
-"""The cover of the entry: the real end of the race, 23 men 1.5 seconds after the snap. Open dot guessing, solid dot knowing."""
+"""The cover of the entry: the real end of the race, 25 men 1.5 seconds after the snap. Open dot guessing, solid dot knowing."""
 from __future__ import annotations
 
 import matplotlib.pyplot as plt

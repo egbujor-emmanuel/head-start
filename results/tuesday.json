@@ -4,23 +4,23 @@
   "team": 96,
   "est": 0.22,
   "range90": [
-   0.05,
-   0.38
+   0.06,
+   0.39
   ]
  },
  "with past score margin held fixed": {
   "est": 0.07,
   "range90": [
-   -0.14,
+   -0.12,
    0.28
   ]
  },
- "whole-season swaps that did as well": "57 of 1000",
- "warning against past margin, r": -0.78,
+ "whole-season swaps that did as well": "56 of 1000",
+ "warning against past margin, r": -0.77,
  "pressure per 100 rushes, least to most warning": [
-  13.2,
-  11.8,
-  12.1,
+  13.1,
+  12.0,
+  12.0,
   12.0
  ],
  "1st and 10": {
@@ -35,14 +35,14 @@
    "pressure per 100": 8.9
   },
   "under center, coin flip both ways": {
-   "rushes": 38,
-   "start": 3.36,
-   "pressure per 100": 15.8
+   "rushes": 35,
+   "start": 3.2,
+   "pressure per 100": 14.3
   },
   "shotgun, coin flip both ways": {
    "rushes": 711,
    "start": 3.56,
-   "pressure per 100": 6.6
+   "pressure per 100": 6.9
   }
  }
 }

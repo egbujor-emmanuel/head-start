@@ -4,28 +4,28 @@
    "all": {
     "rows": 10213,
     "men": 56,
-    "est": 0.122,
+    "est": 0.12,
     "range90": [
-     0.1,
-     0.146
+     0.099,
+     0.144
     ]
    },
    "down and distance held fixed": {
     "rows": 10213,
     "men": 56,
-    "est": 0.112,
+    "est": 0.109,
     "range90": [
-     0.09,
-     0.136
+     0.087,
+     0.133
     ]
    },
    "1st and 10 from shotgun only": {
     "rows": 2037,
     "men": 55,
-    "est": 0.16,
+    "est": 0.155,
     "range90": [
-     0.116,
-     0.206
+     0.113,
+     0.199
     ]
    },
    "odds know the exact formation, and it is held fixed": {
@@ -34,25 +34,25 @@
     "est": 0.128,
     "range90": [
      0.103,
-     0.156
+     0.155
     ]
    },
    "odds know formation and receivers": {
     "rows": 10213,
     "men": 56,
-    "est": 0.129,
+    "est": 0.131,
     "range90": [
-     0.104,
-     0.157
+     0.105,
+     0.159
     ]
    },
    "no hurry-up": {
     "rows": 8763,
     "men": 56,
-    "est": 0.124,
+    "est": 0.122,
     "range90": [
-     0.102,
-     0.148
+     0.101,
+     0.145
     ]
    },
    "ball position known": {
@@ -60,17 +60,17 @@
     "men": 46,
     "est": 0.151,
     "range90": [
-     0.108,
-     0.197
+     0.111,
+     0.195
     ]
    },
    "ball position known, width held fixed": {
     "rows": 1054,
     "men": 46,
-    "est": 0.123,
+    "est": 0.125,
     "range90": [
-     0.081,
-     0.169
+     0.084,
+     0.167
     ]
    },
    "league get-off time, seconds": {
@@ -96,7 +96,7 @@
    "a lineman is tracked": {
     "rows": 6844,
     "men": 56,
-    "est": 0.039,
+    "est": 0.04,
     "range90": [
      0.024,
      0.058
@@ -105,15 +105,15 @@
    "pass sets removed": {
     "rows": 6527,
     "men": 56,
-    "est": 0.022,
+    "est": 0.023,
     "range90": [
      0.005,
      0.044
     ]
    },
    "share showing a pass set, %": {
-    "pass likely (80% or more)": 14.7,
-    "run likelier than pass": 3.2
+    "pass likely (80% or more)": 14.6,
+    "run likelier than pass": 3.1
    }
   }
  },
@@ -122,36 +122,36 @@
    "all": {
     "rows": 3189,
     "men": 63,
-    "est": 0.125,
+    "est": 0.126,
     "range90": [
-     0.101,
-     0.147
+     0.102,
+     0.148
     ]
    },
    "down and distance held fixed": {
     "rows": 3189,
     "men": 63,
-    "est": 0.134,
+    "est": 0.135,
     "range90": [
-     0.094,
-     0.17
+     0.096,
+     0.171
     ]
    },
    "1st and 10 from shotgun only": {
     "rows": 630,
     "men": 60,
-    "est": 0.161,
+    "est": 0.162,
     "range90": [
-     0.084,
-     0.236
+     0.085,
+     0.237
     ]
    },
    "odds know the exact formation, and it is held fixed": {
     "rows": 3189,
     "men": 63,
-    "est": 0.143,
+    "est": 0.141,
     "range90": [
-     0.12,
+     0.117,
      0.164
     ]
    },
@@ -160,35 +160,35 @@
     "men": 63,
     "est": 0.135,
     "range90": [
-     0.111,
+     0.112,
      0.157
     ]
    },
    "no hurry-up": {
     "rows": 2813,
     "men": 63,
-    "est": 0.129,
+    "est": 0.131,
     "range90": [
-     0.105,
-     0.152
+     0.108,
+     0.154
     ]
    },
    "ball position known": {
     "rows": 505,
     "men": 45,
-    "est": 0.107,
+    "est": 0.108,
     "range90": [
-     0.041,
-     0.178
+     0.042,
+     0.18
     ]
    },
    "ball position known, width held fixed": {
     "rows": 505,
     "men": 45,
-    "est": 0.094,
+    "est": 0.095,
     "range90": [
      0.027,
-     0.167
+     0.168
     ]
    },
    "league get-off time, seconds": {
@@ -197,7 +197,7 @@
     "est": -0.02,
     "range90": [
      -0.025,
-     -0.016
+     -0.015
     ]
    }
   },
@@ -205,10 +205,10 @@
    "all": {
     "rows": 2715,
     "men": 62,
-    "est": 0.039,
+    "est": 0.038,
     "range90": [
-     0.015,
-     0.062
+     0.014,
+     0.061
     ]
    },
    "a lineman is tracked": {
@@ -223,22 +223,22 @@
    "pass sets removed": {
     "rows": 1635,
     "men": 61,
-    "est": 0.0,
+    "est": 0.001,
     "range90": [
-     -0.027,
-     0.028
+     -0.026,
+     0.029
     ]
    },
    "share showing a pass set, %": {
-    "pass likely (80% or more)": 15.4,
-    "run likelier than pass": 2.7
+    "pass likely (80% or more)": 15.3,
+    "run likelier than pass": 2.6
    }
   }
  },
  "the race on shotgun snaps only": {
   "men": 19,
-  "quicker": 18,
-  "mean gain": 0.37
+  "quicker": 19,
+  "mean gain": 0.38
  },
  "a season of rushes after the scout's correction": {
   "men with 100 rushes": 23,
@@ -273,7 +273,7 @@
  },
  "price, leaving out one man at a time": {
   "smallest": 0.24,
-  "largest": 0.37,
+  "largest": 0.36,
   "smallest without": "Byron Young from the line"
  }
 }

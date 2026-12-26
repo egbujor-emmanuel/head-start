@@ -1,4 +1,4 @@
-"""The animation: 23 men, each racing himself. Average of all his coin-flip snaps against all his near-sure ones."""
+"""The animation: 25 men, each racing himself. Average of all his coin-flip snaps against all his near-sure ones."""
 from __future__ import annotations
 
 import json
@@ -15,6 +15,7 @@ from headstart.pair import paths
 
 END, SLOW, FPS, HOLD = 1.5, 4, 20, 3.0      # seconds shown, slow-motion factor, frames per second, seconds held at the end
 INCHES = 36
+LEVEL = 1.0      # a lead shorter than this many inches counts as level
 TURF, MOWN, KNOW = "#1d6140", "#236d48", "#ffd23c"      # same field as the game and the opponent page
 
 
@@ -33,7 +34,7 @@ def main() -> None:
     c = curves(F.table())
     lead = (c.loc[True] - c.loc[False]).sort_values(int(END * 10))
     men, n = list(lead.index), len(lead)
-    out = {"men": n, "ahead after 1.0 s": int((lead[10] > 0).sum()), "ahead after 1.5 s": int((lead[15] > 0).sum()),
+    out = {"men": n, "ahead after 1.0 s": int((lead[10] * INCHES >= LEVEL).sum()), "ahead after 1.5 s": int((lead[15] * INCHES >= LEVEL).sum()),
            "lead after 1.0 s, inches": float(lead[10].mean() * INCHES), "lead after 1.5 s, inches": float(lead[15].mean() * INCHES)}
     mean = {name: c.loc[s].mean().to_numpy() for s, name in ((False, "coin flip"), (True, "near sure"))}
     out["yards upfield each tenth"] = {k: [round(float(x), 3) for x in v] for k, v in mean.items()}
@@ -65,7 +66,7 @@ def main() -> None:
         gap.set_segments([[(p, i), (q, i)] for i, (p, q) in enumerate(zip(a, b))])
         for s, v in ((False, a), (True, b)):
             dots[s].set_offsets(np.column_stack([v, y]))
-        clock.set_text(f"{t:.2f} s after the snap" + (f"    {int((b > a).sum())} of {n} ahead, by {np.mean(b - a) * INCHES:.0f} inches" if t >= END else ""))
+        clock.set_text(f"{t:.2f} s after the snap" + (f"    {int(((b - a) * INCHES >= LEVEL).sum())} of {n} ahead, by {np.mean(b - a) * INCHES:.0f} inches" if t >= END else ""))
         fig.canvas.draw()
         return Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3])
 

@@ -16,7 +16,7 @@ SWAPS = 1000
 def passes_by_offense() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Every snap of all 32 offenses with its pass odds. `d` is how many doublings above a coin flip, from 0 to 3."""
     o = pd.read_parquet("data/pq/own_odds.parquet")
-    who = duckdb.sql("select distinct on (game_id, play_id) game_id, play_id, possession_team off from 'data/pq/player_play.parquet' order by all").df()
+    who = duckdb.sql("select distinct on (game_id, play_id) game_id, play_id, possession_team as off from 'data/pq/player_play.parquet' order by all").df()
     week = duckdb.sql("select game_id, week from 'data/pq/games.parquet'").df()
     o = o.merge(who, on=["game_id", "play_id"]).merge(week, on="game_id").dropna(subset=["off"])
     o = o.assign(d=o.B.clip(0, 3))

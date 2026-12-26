@@ -77,7 +77,7 @@ button:active{transform:translateY(1px)}
     <div class="lanes">
       <div class="key"><span>Guessing</span><span class="k">Knowing</span></div>
       <div class="lane"><p><b>You</b><span id="yours"></span></p><div class="track" id="mine"><i class="g"></i><i class="k"></i></div></div>
-      <div class="lane"><p><b>23 NFL edge rushers</b><span>0.07 s sooner, 9 inches</span></p><div class="track" id="theirs"><i class="g"></i><i class="k"></i></div></div>
+      <div class="lane"><p><b>25 NFL edge rushers</b><span>0.07 s sooner, 10 inches</span></p><div class="track" id="theirs"><i class="g"></i><i class="k"></i></div></div>
       <div class="axis"><span style="left:0">Snap</span><span style="left:33.33%">1 yard</span><span style="left:66.67%">2 yards</span></div>
     </div>
     <p class="small">Both lanes stop one second after the snap. Yours puts your head start on an average edge rusher's legs. Theirs is real tracking of real passes, 2023 to 2025: downs where a pass was a coin flip against downs where it was near sure. Your task is pressing a button and theirs is getting past a tackle, so compare the idea and not the men.</p>
@@ -99,7 +99,7 @@ button:active{transform:translateY(1px)}
 <script>
 (() => {
 "use strict";
-const NFL = {"guess": [0.0, 0.045, 0.115, 0.217, 0.358, 0.537, 0.755, 1.009, 1.293, 1.602, 1.931, 2.271, 2.619, 2.969, 3.316, 3.657], "know": [0.0, 0.053, 0.135, 0.253, 0.412, 0.615, 0.863, 1.15, 1.47, 1.818, 2.186, 2.567, 2.954, 3.343, 3.726, 4.102], "seconds": 0.0693};
+const NFL = {"guess": [0.0, 0.046, 0.117, 0.22, 0.361, 0.542, 0.759, 1.012, 1.294, 1.603, 1.93, 2.269, 2.616, 2.964, 3.311, 3.652], "know": [0.0, 0.055, 0.139, 0.258, 0.42, 0.625, 0.874, 1.161, 1.482, 1.828, 2.195, 2.574, 2.96, 3.347, 3.729, 4.103], "seconds": 0.0724};
 const EACH = 3, LATE = 1500, EARLY = 100, MAX_TRIES = 14, WAIT = [500, 1100], SHOWN = 420, SLOWED = 3, YARDS = 3;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
