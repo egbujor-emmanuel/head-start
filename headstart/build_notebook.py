@@ -64,8 +64,8 @@ def cells() -> list[nbf.NotebookNode]:
            "**An edge rusher who can tell a pass is coming starts as if he were 0.33 yards per second faster at the Combine** (90% range 0.13 to 0.59). That is about nine-tenths of the typical gap between two edge rushers.\n\n"
            "- All 23 men with enough rushes of both kinds start quicker on near-sure passes than on coin-flip downs, by 0.36 yards per second on average.\n"
            "- That head start repeated almost exactly in preseason and playoff games. The price itself is a regular-season estimate: in those games the Combine link did not show up.\n"
-           "- An offense's earlier games say how fast the same rusher will start against it next week. Section 7 ranks all 32.\n\n"
-           "Short on time? Go to **section 6** for the race, **section 7** for the weekly sheet, or **section 8** to try it on yourself.\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
+           "- Offenses have habits that last from game to game, and edge rushers make far less use of them than of the situation. Section 7 turns those habits into one page per opponent.\n\n"
+           "Short on time? Go to **section 6** for the race, **section 7** to pick an opponent and test the page, or **section 8** to try it on yourself.\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
            "It writes each step to a small file, runs it, and shows what it found.\n\n"
            "1. Read the contest files\n2. How sure was it a pass?\n3. One row per man and play\n4. The locked test\n5. The price in Combine speed\n6. The figures and the race\n7. The Tuesday job\n8. Try it yourself"),
         code(SETUP), packed(fonts),
@@ -99,16 +99,22 @@ def cells() -> list[nbf.NotebookNode]:
         module("headstart/pair.py"), module("headstart/race.py"), code("run(\"headstart.race\")\nshow(\"0_race.gif\", \"Animated race of 23 edge rushers, each against himself: near-sure passes against coin-flip downs\")"),
         md("## 7. The Tuesday job\nFirst the call sheet: which downs hand an edge rusher a head start, whoever the opponent is."),
         module("headstart/sheet.py"), code("run(\"headstart.sheet\")\nshow(\"5_call_sheet.png\", \"Inches gained or lost after one second in twelve down-and-distance situations\", width=820)"),
-        md("**Who gives the head start away?** Each offense gets a number from its earlier games only. Does it say how fast the same rusher starts against it this week? Then one opponent's page, as it could have been printed before the game."),
-        module("headstart/tuesday.py"), code("run(\"headstart.tuesday\")\nshow(\"6_giveaway.png\", \"All 32 offenses in 2025 by the share of passes on coin-flip and near-sure downs\", width=820)"),
+        md("**What rushers leave behind.** A habit is how much more or less often an offense passes than others would at the same down, distance, score and formation. Each habit comes from that offense's earlier games only, and a habit seen on 50 snaps counts for half. (We looked at 25, 50 and 100; the finding is the same.) "
+           "Two questions follow. Is the habit still there in the next game? And does the same man start on it, the way he starts on the situation?\n\nThis was found after the locked test. The playoffs agree that the habits last. They hold too few rushes (720) to say how much rushers use them there. Season by season the gap between the two is only clear on its own in 2025, so read it as \"far less\", not as \"not at all\"."),
+        module("headstart/habits.py"), code("run(\"headstart.habits\")\nshow(\"6_habits.png\", \"Habits from earlier games against the next game, and what moves a rusher's start\", width=820)"),
+        md("### Pick an opponent\nChoose any 2025 offense and slide to any week from the fifth. The page uses only the games before it. Then press the button to see what they really called."),
+        hidden(module("game/sheet_template.html")), hidden(module("game/vendor/gsap.min.js")), module("headstart/build_page.py"),
+        code("import html\nimport warnings\nwarnings.filterwarnings(\"ignore\", message=\"Consider using IPython\")\n\n\ndef live(path, title, height):\n    \"\"\"Show a finished page inside the notebook.\"\"\"\n    page = html.escape(Path(path).read_text(encoding=\"utf-8\"), quote=True)\n"
+             "    display(HTML(f'<iframe title=\"{title}\" srcdoc=\"{page}\" style=\"width:100%;height:{height}px;border:0\" allow=\"clipboard-write\"></iframe>'))\n\n\nrun(\"headstart.build_page\")\nlive(\"game/opponent_page.html\", \"The opponent page\", 1140)"),
+        md("**Two ideas we tested and do not lean on.** Ranking offenses by how much warning they give looks useful until the score is held fixed: teams that trail must throw. And passing from under center on 1st and 10 slows the rusher's start without a sign of fewer pressures, on 184 rushes."),
+        module("headstart/tuesday.py"), code("run(\"headstart.tuesday\")"),
         md("**Two smaller checks.** The pair of plays that opens the writeup, picked by rule (one game is left out of the search, out of respect), and third-and-10-or-more against shorter third downs that were just as sure to be passes: the same man in the same season, with the odds held fixed. We noticed the second one after looking at the call sheet, so read it as a question for the film room. It is there in 2023, 2025 and the unseen games, and not in 2024."),
         module("headstart/long_third.py"), code("run(\"headstart.long_third\")"),
         md("**What a quicker start is worth.** The same man in the same game, with the odds, down, distance and spot held fixed: how many more pressures per 100 rushes go with each extra yard per second?"),
         module("headstart/value.py"), code("run(\"headstart.value\")"),
         md("## 8. Try it yourself\nSix snaps, about ten seconds. Half the time you know what is coming and half the time you guess. Then race your own head start against the NFL's."),
-        hidden(module("game/template.html")), hidden(module("game/vendor/gsap.min.js")), module("headstart/build_game.py"),
-        code("import html\nimport warnings\nrun(\"headstart.build_game\")\npage = html.escape(Path(\"game/head_start.html\").read_text(encoding=\"utf-8\"), quote=True)\n"
-             "warnings.filterwarnings(\"ignore\", message=\"Consider using IPython\")\ndisplay(HTML(f'<iframe title=\"Head Start, the reaction game\" srcdoc=\"{page}\" style=\"width:100%;height:760px;border:0\" allow=\"clipboard-write\"></iframe>'))"),
+        hidden(module("game/template.html")), module("headstart/build_game.py"),
+        code("run(\"headstart.build_game\")\nlive(\"game/head_start.html\", \"Head Start, the reaction game\", 760)"),
     ]
 
 

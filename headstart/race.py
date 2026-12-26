@@ -15,6 +15,7 @@ from headstart.pair import paths
 
 END, SLOW, FPS, HOLD = 1.5, 4, 20, 3.0      # seconds shown, slow-motion factor, frames per second, seconds held at the end
 INCHES = 36
+TURF, MOWN, KNOW = "#1d6140", "#236d48", "#ffd23c"      # same field as the game and the opponent page
 
 
 def curves(d: pd.DataFrame) -> pd.DataFrame:
@@ -41,16 +42,23 @@ def main() -> None:
     tick = np.arange(int(END * 10) + 1) / 10
     path = {s: PchipInterpolator(tick, c.loc[s].loc[men].to_numpy(), axis=1) for s in (False, True)}
 
-    fig, ax = plt.subplots(figsize=(9, 7.6), dpi=100); fig.subplots_adjust(left=.205, right=.965, top=.83, bottom=.095)
+    fig, ax = plt.subplots(figsize=(9, 7.6), dpi=100); fig.subplots_adjust(left=.205, right=.965, top=.83, bottom=.02)
     y = np.arange(n); far = float(path[True](END).max())
-    ax.set_xlim(-.12, far + .45); ax.set_ylim(-.9, n - .1); ax.set_yticks(y, men); ax.tick_params(axis="y", labelcolor=F.INK, labelsize=10)
-    ax.set_xlabel("Yards gained upfield since the snap"); ax.xaxis.grid(True, color=F.HAIR); ax.set_axisbelow(True); ax.spines[["left", "bottom"]].set_visible(False); ax.axvline(0, color=F.SOFT, lw=1.2)
+    ax.set_xlim(-.12, far + .45); ax.set_ylim(-2.7, n - .1); ax.set_yticks(y, men); ax.tick_params(axis="y", labelcolor=F.INK, labelsize=10)
+    ax.set_facecolor(TURF); ax.spines[["left", "bottom"]].set_visible(False); ax.set_xticks([])
+    for yard in range(int(far) + 1):
+        ax.vlines(yard, -2.7 if yard == 0 else -.75, n - .1, color="white", lw=4 if yard == 0 else 2, zorder=1)
+        if yard % 2:
+            ax.axvspan(yard, yard + 1, color=MOWN, lw=0, zorder=0)
+        if yard:
+            ax.text(yard, -1.75, str(yard), size=30, weight="bold", color="white", ha="center", va="center", zorder=2)
+    ax.text(.12, -1.75, "Yards upfield", size=13, weight="bold", color="white", va="center", zorder=2)
     F.heading(fig, f"{n} edge rushers, each racing himself", "Every lane is one edge rusher racing himself, slowed four times. Averages of all his real passes, 2023 to 2025.")
-    for x, colour, text in ((.03, F.IDLE, "Coin-flip downs"), (.215, F.EDGE, "Near-sure passes")):
-        fig.add_artist(plt.Line2D([x + .008], [.862], marker="o", ms=9, color=colour, lw=0)); fig.text(x + .022, .862, text, size=11, va="center")
+    for x, colour, text in ((.022, "white", "Coin-flip downs"), (.192, KNOW, "Near-sure passes")):
+        fig.add_artist(plt.Line2D([x + .008], [.862], marker="o", ms=9, markerfacecolor=colour, markeredgecolor=F.INK, markeredgewidth=2, lw=0)); fig.text(x + .022, .862, text, size=11, va="center")
     clock = fig.text(.965, .862, "", size=13, weight="bold", ha="right", va="center")
-    gap = ax.hlines(y, 0, 0, color=F.EDGE, lw=2.4, alpha=.45)
-    dots = {s: ax.scatter(np.zeros(n), y, s=78, color=F.EDGE if s else F.IDLE, edgecolor="white", lw=1.4, zorder=3 + s) for s in (False, True)}
+    gap = ax.hlines(y, 0, 0, color=KNOW, lw=2.6, zorder=2)
+    dots = {s: ax.scatter(np.zeros(n), y, s=92 if s else 62, facecolor=KNOW if s else TURF, edgecolor=F.INK if s else "white", lw=1.6 if s else 2.4, zorder=3 + s) for s in (False, True)}
 
     def draw(t: float) -> Image.Image:
         a, b = path[False](t), path[True](t)

@@ -5,42 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Head Start: what is knowing worth to you?</title>
 <meta name="description" content="Six snaps, about ten seconds. Measure how much quicker you are when you know what is coming, then race NFL edge rushers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dfeafa'/%3E%3Cpath d='M6 4v24' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='12' cy='16' r='5' fill='%238b98ab'/%3E%3Ccircle cx='22' cy='16' r='6' fill='%231f6fce' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d6140'/%3E%3Cpath d='M6 4v24' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='13' cy='16' r='4.5' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='23' cy='16' r='6' fill='%23ffd23c'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Saira;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,{{FONT500}}) format("woff2")}
 @font-face{font-family:Saira;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{FONT700}}) format("woff2")}
-:root{--turf:#dfeafa;--paint:#fff;--ink:#12233f;--quiet:#4d5f7c;--know:#1f6fce;--guess:#8b98ab;--block:#f47230}
+:root{--turf:#1d6140;--mown:#236d48;--paint:#fff;--ink:#14231b;--quiet:#4f6057;--know:#ffd23c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paint);color:var(--ink);font:500 18px/1.4 Saira,"Arial Narrow",sans-serif}
 main{max-width:880px;margin:0 auto;padding:20px 20px 28px}
 h1,.prompt{font-weight:700;font-size:clamp(27px,5.2vw,40px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .note{color:var(--quiet);margin:6px 0 0;min-height:1.4em;max-width:62ch}
 .head{min-height:calc(2.3*clamp(27px,5.2vw,40px) + 34px);display:flex;flex-direction:column;justify-content:flex-end}
-.field{position:relative;margin:16px 0;height:min(46vh,360px);min-height:240px;background:var(--turf);border-radius:4px;overflow:hidden}
+.field{position:relative;margin:16px 0;height:min(46vh,360px);min-height:252px;background:var(--turf);border-radius:4px;overflow:hidden}
 .field svg{position:absolute;inset:0;width:100%;height:100%}
-#caption{position:absolute;left:0;right:0;bottom:8px;margin:0;padding:0 12px;text-align:center;font-weight:700;font-size:20px}
-#call{font-weight:700;font-size:52px;fill:var(--ink);visibility:hidden}
+#caption{position:absolute;left:0;right:0;bottom:8px;margin:0;padding:0 12px;text-align:center;font-weight:700;font-size:20px;color:var(--paint)}
+#caption:not(:empty){background:#144a30;bottom:0;padding:3px 12px 4px}
+#call{font-weight:700;font-size:58px;fill:var(--know);visibility:hidden}
 .on #call{visibility:visible}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{font:700 22px/1.2 Saira,"Arial Narrow",sans-serif;color:var(--ink);background:var(--paint);border:2px solid var(--ink);border-radius:4px;padding:15px 18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button.go{background:var(--know);border-color:var(--know);color:#fff}
-button:focus-visible{outline:3px solid var(--know);outline-offset:3px}
+button.go{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--turf);outline-offset:3px}
 #headline:focus{outline:none}
 button:active{transform:translateY(1px)}
 .keys small{display:block;font-weight:500;font-size:15px;color:var(--quiet)}
 @media (pointer:coarse){.keys small{display:none}}
 #start{margin-top:16px}
-.keys .lit{background:var(--know);border-color:var(--know);color:#fff}.keys .lit small{color:#fff}
+.keys .lit{background:var(--know)}.keys .lit small{color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.lanes{display:grid;gap:18px;margin:20px 0 6px;padding:18px 20px 8px;background:var(--turf);border-radius:4px}
+.lanes{color:var(--paint);display:grid;gap:18px;margin:20px 0 6px;padding:18px 20px 8px;background:var(--turf);border-radius:4px}
 .lane p{margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lane b{font-weight:700}
-.track{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--paint) 0 3px,transparent 3px calc(100%/3))}
-.track i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--paint)}
-.track .g{background:var(--guess)}.track .k{background:var(--know)}
-.axis{position:relative;height:1.5em;color:var(--quiet);font-size:15px}.axis span{position:absolute;transform:translateX(-50%)}.axis span:first-child{transform:none}
-.key{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--ink);font-size:16px}
-.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;background:var(--c)}
+.track{position:relative;height:34px;background:linear-gradient(var(--paint),var(--paint)) 0 0/4px 100% no-repeat,linear-gradient(var(--paint),var(--paint)) 33.33% 0/3px 100% no-repeat,linear-gradient(var(--paint),var(--paint)) 66.67% 0/3px 100% no-repeat,linear-gradient(var(--mown),var(--mown)) 50% 0/33.33% 100% no-repeat}
+.track i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%}
+.track .g{border:3px solid var(--paint);background:var(--turf)}.track .k{background:var(--know);border:3px solid var(--ink)}
+.axis{position:relative;height:1.5em;font-size:15px}.axis span{position:absolute;transform:translateX(-50%)}.axis span:first-child{transform:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:3px solid var(--paint)}
+.key .k::before{background:var(--know);border-color:var(--know)}
 .small{color:var(--quiet);font-size:16px;max-width:66ch;margin:14px 0 18px}
 @media (max-width:480px){.lane p{font-size:16px}}
 [hidden]{display:none!important}
@@ -51,14 +53,14 @@ button:active{transform:translateY(1px)}
   <section id="play">
     <div class="head">
       <h1 class="prompt" id="prompt" aria-live="polite">How much quicker are you when you know?</h1>
-      <p class="note" id="note">You are the blue dot. When the orange line moves, press Pass or Run as fast as you can. Three times we tell you what is coming, three times you guess. At the end you see your own head start beside the NFL's.</p>
+      <p class="note" id="note">You are the yellow dot. When the white line moves, press Pass or Run as fast as you can. Three times we tell you what is coming, three times you guess. At the end you see your own head start beside the NFL's.</p>
     </div>
     <div class="field" id="field">
       <svg viewBox="-500 -180 1000 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g id="paint"></g>
-        <g id="offense" fill="#f47230" stroke="#fff" stroke-width="3"></g>
-        <g id="defense" fill="#8b98ab" stroke="#fff" stroke-width="3"></g>
-        <circle id="you" r="17" cx="-34" cy="116" fill="#1f6fce" stroke="#fff" stroke-width="3.5"/>
+        <g id="offense" fill="#fff" stroke="#14231b" stroke-width="3"></g>
+        <g id="defense" fill="#1d6140" stroke="#fff" stroke-width="4"></g>
+        <circle id="you" r="17" cx="-34" cy="116" fill="#ffd23c" stroke="#14231b" stroke-width="3.5"/>
         <text id="call" x="70" y="-122" text-anchor="middle"></text>
       </svg>
       <p id="caption" aria-live="polite"></p>
@@ -73,7 +75,7 @@ button:active{transform:translateY(1px)}
     <h1 id="headline" tabindex="-1"></h1>
     <p class="note" id="meaning"></p>
     <div class="lanes">
-      <div class="key"><span style="--c:var(--guess)">Guessing</span><span style="--c:var(--know)">Knowing</span></div>
+      <div class="key"><span>Guessing</span><span class="k">Knowing</span></div>
       <div class="lane"><p><b>You</b><span id="yours"></span></p><div class="track" id="mine"><i class="g"></i><i class="k"></i></div></div>
       <div class="lane"><p><b>{{MEN}} NFL edge rushers</b><span>{{NFL_S}} s sooner, {{NFL_IN}} inches</span></p><div class="track" id="theirs"><i class="g"></i><i class="k"></i></div></div>
       <div class="axis"><span style="left:0">Snap</span><span style="left:33.33%">1 yard</span><span style="left:66.67%">2 yards</span></div>
@@ -94,8 +96,9 @@ const times = {guess: [], know: []};
 let queue = [], now = null, tries = 0, timer = 0;
 
 const make = (parent, tag, attrs, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; $(parent).append(e); return e; };
+for (let i = -4; i <= 4; i += 2) make("paint", "rect", {x: i * 100, y: -180, width: 100, height: 360, fill: "#236d48"});
 for (let i = -5; i <= 5; i++) make("paint", "line", {x1: i * 100, x2: i * 100, y1: -180, y2: 180, stroke: "#fff", "stroke-width": i ? 4 : 7});
-[[-400, "30"], [-200, "40"], [200, "40"], [400, "30"]].forEach(([x, t]) => [...t].forEach((digit, i) => make("paint", "text", {x: x + (i ? 14 : -14), y: 164, "text-anchor": i ? "start" : "end", fill: "#fff", "font-size": 104, "font-weight": 700, "font-family": "Saira, Arial Narrow, sans-serif"}, digit)));
+[[-400, "30"], [-200, "40"], [200, "40"], [400, "30"]].forEach(([x, t]) => [...t].forEach((digit, i) => make("paint", "text", {x: x + (i ? 14 : -14), y: -88, "text-anchor": i ? "start" : "end", fill: "#fff", "font-size": 104, "font-weight": 700, "font-family": "Saira, Arial Narrow, sans-serif"}, digit)));
 const line = [-84, -34, 16, 66, 116].map(y => make("offense", "circle", {r: 15, cx: 34, cy: y}));
 const passer = make("offense", "circle", {r: 15, cx: 110, cy: 16}), runner = make("offense", "circle", {r: 15, cx: 156, cy: 60});
 [-84, -20, 48].forEach(y => make("defense", "circle", {r: 15, cx: -34, cy: y}));
@@ -137,7 +140,7 @@ function next() {
   now = {...queue.shift(), snapped: 0, done: false};
   document.body.dataset.how = now.how;
   if (now.how === "know") say(`You know this one: ${now.play}`, `Press ${now.play === "pass" ? "Pass" : "Run"} the moment the ball is snapped.`);
-  else say("Coin flip: run or pass?", "Watch the orange line, then press.");
+  else say("Coin flip: run or pass?", "Watch the white line, then press.");
   timer = setTimeout(() => requestAnimationFrame(snap), 250 + WAIT[0] + Math.random() * (WAIT[1] - WAIT[0]));
 }
 function snap(frame) {

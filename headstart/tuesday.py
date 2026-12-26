@@ -1,18 +1,16 @@
-"""The Tuesday job: how much of a head start does each offense hand over, and does last month's answer say anything about Sunday?"""
+"""Two weekly ideas we tested and do not lean on: ranking offenses by how much warning they give, and passing from under center."""
 from __future__ import annotations
 
 import json
 
 import duckdb
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from headstart import figures as F, sheet, test_price as t
+from headstart import figures as F, test_price as t
 
 FIRST_WEEKS = 4                       # an offense needs this many earlier games before it gets a number
-EXAMPLE = {"season": 2025, "week": 18, "offense": "CAR"}
-SHUFFLES = 500
+SWAPS = 1000
 
 
 def passes_by_offense() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -43,15 +41,28 @@ def forecast(q: pd.DataFrame, x: str, by: list[str], units: str = "m", seed: int
     return {"rushes": len(q), units: len(u), "est": r["est"], "range90": r["range90"]}
 
 
-def shuffled(q: pd.DataFrame, real: float, seed: int = 27) -> int:
-    """How often does a number that belongs to another offense do as well?"""
-    rng, by = np.random.default_rng(seed), [q.m.to_numpy(), q.season.to_numpy()]
+def with_margin(q: pd.DataFrame, by: list[str], seed: int = 27) -> dict:
+    """The same forecast with the offense's average score margin in the same earlier games held fixed. Offenses resampled."""
+    a = q[["s10", "before", "margin"]] - q.groupby(by)[["s10", "before", "margin"]].transform("mean")
+    k, u = pd.factorize(q.team, sort=True)
+    x, xx, xy = a[["before", "margin"]].to_numpy(), np.zeros((len(u), 2, 2)), np.zeros((len(u), 2))
+    np.add.at(xx, k, x[:, :, None] * x[:, None, :]); np.add.at(xy, k, x * a.s10.to_numpy()[:, None])
+    rng, fit = np.random.default_rng(seed), lambda i: np.linalg.solve(xx[i].sum(0), xy[i].sum(0))[0]
+    r = t.row(fit(np.arange(len(u))), np.array([fit(rng.integers(0, len(u), len(u))) for _ in range(t.DRAWS)]), 2)
+    return {"est": r["est"], "range90": r["range90"]}
+
+
+def swapped(q: pd.DataFrame, z: pd.DataFrame, real: float, seed: int = 27) -> int:
+    """How often does another offense's whole season of numbers do as well?"""
+    rng, by, beat = np.random.default_rng(seed), [q.m.to_numpy(), q.season.to_numpy()], 0
     y = (q.s10 - q.groupby(["m", "season"]).s10.transform("mean")).to_numpy()
-    keys, beat = q[["season", "week", "off", "before"]].drop_duplicates(), 0
-    for _ in range(SHUFFLES):
-        s = keys.assign(other=keys.groupby(["season", "week"]).before.transform(lambda v: rng.permutation(v.to_numpy())))
-        x = q[["season", "week", "off"]].merge(s, on=["season", "week", "off"], how="left").other
-        x = (x - x.groupby(by).transform("mean")).to_numpy()
+    grid = {s: g.pivot(index="off", columns="week", values="before").ffill(axis=1).bfill(axis=1) for s, g in z.groupby("season")}
+    spot = {s: (np.flatnonzero(q.season == s), g.index.get_indexer(q.off[q.season == s]), g.columns.get_indexer(q.week[q.season == s])) for s, g in grid.items()}
+    for _ in range(SWAPS):
+        x = np.empty(len(q))
+        for s, (rows, off, week) in spot.items():
+            x[rows] = grid[s].to_numpy()[rng.permutation(len(grid[s]))[off], week]
+        x = x - pd.Series(x).groupby(by).transform("mean").to_numpy()
         beat += (x @ y) / (x @ x) >= real
     return int(beat)
 
@@ -65,57 +76,24 @@ def under_center(e: pd.DataFrame) -> dict:
     return {k: say(v) for k, v in ways.items()} | {f"{k}, coin flip both ways": say(v) for k, v in flip.items()}
 
 
-def one_week(o: pd.DataFrame) -> pd.DataFrame:
-    """The sheet a staff would print for one opponent, from the weeks before the game."""
-    q = o[(o.season_type == "REG") & (o.season == EXAMPLE["season"]) & (o.off == EXAMPLE["offense"]) & (o.week < EXAMPLE["week"])]
-    q = q.assign(togo=pd.cut(q.ytg, sheet.CUTS, labels=sheet.NAMES).astype(str))
-    a = q.groupby(["down", "togo", "gun"]).agg(snaps=("y", "size"), chance=("p", "mean"), passed=("y", "mean")).reset_index()
-    start = pd.read_json("results/call_sheet.json").rename(columns={"to go": "togo", "shotgun": "gun"})[["down", "togo", "gun", "inches"]]
-    return a.merge(start, on=["down", "togo", "gun"], how="left").sort_values("snaps", ascending=False)
-
-
-def draw(s: pd.DataFrame) -> None:
-    s = s.sort_values("give", ascending=False).reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(9, 8.2)); fig.subplots_adjust(left=.08, right=.96, top=.87, bottom=.02)
-    y = np.arange(len(s))
-    ax.barh(y, 100 * s.flip, color=F.IDLE, height=.68); ax.barh(y, 100 * s.sure, left=100 - 100 * s.sure, color=F.EDGE, height=.68)
-    ax.set_yticks(y, s.off); ax.tick_params(axis="y", labelcolor=F.INK, labelsize=10.5); ax.set_ylim(-.7, len(s) + .6); ax.set_xlim(0, 100)
-    ax.text(0, len(s) - .15, "Passes on coin-flip downs: he has to guess", size=10.5, color=F.INK); ax.text(100, len(s) - .15, "Passes on near-sure downs: he knows", size=10.5, color=F.INK, ha="right")
-    for i, r in s.iterrows():
-        if i in (0, len(s) - 1):
-            ax.text(100 * r.flip - 1, i, f"{r.flip:.0%}", ha="right", va="center", color=F.INK, size=10, weight="bold"); ax.text(101 - 100 * r.sure, i, f"{r.sure:.0%}", ha="left", va="center", color="white", size=10, weight="bold")
-    ax.set_xticks([]); ax.spines[["left", "bottom"]].set_visible(False)
-    F.heading(fig, "Who gives the head start away: every offense in 2025", "Share of each team's regular-season passes. Ordered by average warning, least at the top. The white gap\nis everything in between.")
-    F.save(fig, "6_giveaway")
-
-
 def main() -> None:
     o, p = passes_by_offense()
-    teams = p.groupby(["season", "off"]).agg(give=("d", "mean"), sure=("p", lambda v: (v >= .87).mean()), flip=("p", lambda v: (v <= .62).mean()), passes=("d", "size")).reset_index()
     z = earlier_weeks(p)
+    margin = o[o.season_type == "REG"].groupby(["season", "off", "week"]).sd.mean().groupby(["season", "off"]).transform(lambda v: v.expanding().mean().shift()).rename("margin")
     d = F.table()
     e = d[(d.grp == "edge") & (d["al"] == "EDGE") & (d.y == 1) & (d.fake == 0)].dropna(subset=["s10"]).merge(o[["game_id", "play_id", "off", "week", "down", "ytg"]], on=["game_id", "play_id"])
-    q = e[e.season_type == "REG"].merge(z[["season", "off", "week", "before", "now"]], on=["season", "off", "week"]).sort_values(["m", "game_id", "play_id"], ignore_index=True)
-    q = q.assign(team=q.season.astype(str) + q.off)
     press = duckdb.sql("select game_id, play_id, nfl_id m, (time_to_pressure is not null)::int * 100.0 press from 'data/pq/player_play.parquet'").df()
-    q, e = (x.merge(press, on=["game_id", "play_id", "m"], how="left") for x in (q, e))
-    main_ = forecast(q, "before", ["m", "season"])
-    post = e[e.season_type == "POST"].merge(teams[["season", "off", "give"]], on=["season", "off"]).sort_values(["m", "game_id", "play_id"], ignore_index=True)
+    e = e.merge(press, on=["game_id", "play_id", "m"], how="left")
+    q = e[e.season_type == "REG"].merge(z[["season", "off", "week", "before"]], on=["season", "off", "week"]).join(margin, on=["season", "off", "week"]).sort_values(["m", "game_id", "play_id"], ignore_index=True)
+    q = q.assign(team=q.season.astype(str) + q.off)
+    alone = forecast(q, "before", ["m", "season"], "team")
     quarter = pd.qcut(q.before, 4, labels=False)
-    odd = p.assign(k=p.week % 2).groupby(["season", "off", "k"]).d.mean().unstack(); odd = odd - odd.groupby("season").transform("mean")
-    week = one_week(o)
-    out = {"earlier weeks, same rusher": main_, "offenses resampled": forecast(q, "before", ["m", "season"], "team"), "shuffles that did as well": f"{shuffled(q, main_['est'])} of {SHUFFLES}",
-           "by season": {str(y): forecast(g, "before", ["m"]) for y, g in q.groupby("season")}, "playoffs, from the regular season": forecast(post, "give", ["m", "season"]),
-           "average start, least to most warning": q.groupby(quarter).s10.mean().round(2).tolist(), "pressure per 100 rushes, least to most warning": q.groupby(quarter).press.mean().round(1).tolist(),
-           "1st and 10": under_center(e), "odd weeks against even weeks, r": round(float(odd[0].corr(odd[1])), 2), "earlier weeks against this week, r": round(float(z.before.corr(z.now)), 2),
-           "teams 2025": teams[teams.season == 2025].drop(columns="season").sort_values("give").round(3).to_dict("records"), "example": EXAMPLE | {"rows": week.round(5).head(9).to_dict("records"), "snaps": int(week.snaps.sum())}}
-    draw(teams[teams.season == 2025])
+    out = {"warning in earlier weeks, same rusher": alone, "with past score margin held fixed": with_margin(q, ["m", "season"]), "whole-season swaps that did as well": f"{swapped(q, z, alone['est'])} of {SWAPS}",
+           "warning against past margin, r": round(float(q.before.corr(q.margin)), 2), "pressure per 100 rushes, least to most warning": q.groupby(quarter).press.mean().round(1).tolist(), "1st and 10": under_center(e)}
     with open("results/tuesday.json", "w") as f:
         json.dump(out, f, indent=1)
     for k, v in out.items():
-        if k not in ("teams 2025", "example"):
-            print(k, v)
-    print(teams[teams.season == 2025].sort_values("give").round(2).to_string(index=False)); print(f"\n{EXAMPLE}\n", week.round(2).head(12).to_string(index=False))
+        print(k, v)
 
 
 if __name__ == "__main__":

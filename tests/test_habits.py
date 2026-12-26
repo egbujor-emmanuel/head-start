@@ -1,0 +1,53 @@
+"""A page may only use games already played, must find a planted habit, and must print the same numbers in the browser as in the study."""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from headstart import habits
+
+
+def season(shift, late=None, seed=3):
+    """Made-up offenses that pass `shift` more than others in one look; `late` replaces the calls from week 10 on."""
+    rng, rows = np.random.default_rng(seed), []
+    for k in range(24):
+        lean = shift if k % 2 else -shift
+        for week in range(1, 19):
+            p = rng.uniform(.35, .65, 12)
+            y = (rng.random(12) < p + lean).astype(int)
+            if late is not None and week >= 10:
+                y[:] = late
+            rows.append(pd.DataFrame({"season": 2025, "season_type": "REG", "off": f"T{k:02d}", "team": f"2025T{k:02d}", "week": week, "game_id": 100 * k + week, "play_id": range(12),
+                                      "down": 1, "togo": "10+", "gun": 1, "p": p, "y": y, "gap": y - p}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def test_a_page_never_sees_this_week_or_later():
+    a, b = (habits.from_earlier_weeks(season(.1, late=v)) for v in (0, 1))
+    upto = lambda q: q[q.week <= 10].drop_duplicates(["off", "week"]).set_index(["off", "week"]).habit
+    pd.testing.assert_series_equal(upto(a), upto(b))
+    assert (a[a.week == 11].habit < b[b.week == 11].habit).all()
+
+
+def test_planted_habits_last_and_chance_does_not():
+    real, none = (habits.slope(q.habit, q.gap, q.team) for q in (habits.from_earlier_weeks(season(s)) for s in (.12, 0)))
+    assert real["range90"][0] > .8
+    assert none["range90"][0] < 0 < none["range90"][1]
+
+
+@pytest.mark.skipif(not Path("data/pq/own_odds.parquet").exists(), reason="needs the contest files")
+def test_the_packed_page_is_whole_and_agrees_with_the_study():
+    from headstart.build_page import build
+    page = build().read_text(encoding="utf-8"); r = json.loads(Path("results/habits.json").read_text())
+    assert not re.search(r"\{\{[A-Z0-9_]+\}\}", page)
+    assert not re.search(r"""(?:src|href)=["']?https?:|url\(\s*["']?https?:|fetch\(|XMLHttpRequest|sendBeacon""", page)
+    data = json.loads(re.search(r"const DATA = (\{.*?\}), DOUBT", page).group(1))
+    assert len(data) == 32
+    for row in r["example"]["rows"]:
+        past = [w for w in data["CAR"]["looks"][f"{row['down']}|{row['togo']}|{row['gun']}"] if w[0] < r["example"]["week"]]
+        n, y, p = (sum(w[i] for w in past) for i in (1, 2, 3))
+        assert (n, y) == (row["snaps"], row["passes"])
+        assert abs(p / n + (y - p) / (n + habits.FULL_TRUST) - row["plan"]) < .001

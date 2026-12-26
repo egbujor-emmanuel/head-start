@@ -1,17 +1,17 @@
-# Head Start game: design rules
-**Subject:** a practice field from above, one edge rusher, one snap. **Job:** let a visitor feel in ten seconds what knowing is worth.
+# Head Start: design rules
+**Subject:** a broadcast view of a mown field from above. **Two pages:** the ten-second game (`template.html`) and the opponent page (`sheet_template.html`). The race animation shares the look. Printed charts stay on white paper.
 
 | Token | Value | Use |
 |---|---|---|
-| Turf | #dfeafa | the field, pale blue so the chart colours stay true |
-| Paint | #ffffff | yard lines, painted numbers, ring around every dot |
-| Ink | #12233f | text |
-| Quiet | #4d5f7c | secondary text, 5:1 or better on turf and white |
-| Knowing | #1f6fce | you, near-sure passes |
-| Guessing | #8b98ab | your guessing ghost |
-| Blockers | #f47230 | offense dots |
+| Turf, mown | #1d6140, #236d48 | the field, in ten-yard mowing bands |
+| End zone | #144a30 | Run and Pass zones |
+| Paint | #ffffff | yard lines, painted numbers, open dots, the offense |
+| First-down yellow | #ffd23c | what he knows: near-sure passes, this opponent, you. Nothing else |
+| Ink | #14231b | text on paper, main buttons, ring around yellow dots |
+| Quiet | #4f6057 | secondary text on paper, 6.7:1 |
 
+**Meaning is never colour alone:** guessing is an open dot, knowing is a solid one.
 **Type:** Saira Semi Condensed, 500 and 700 only. Sentence case. No small caps, no labels above headings.
-**Layout:** one column, left aligned. Prompt, field, two big buttons. The result reuses the lanes of the race figure.
-**Motion:** only what the player causes: the snap, the burst, the replay. Reduced motion shows the end of the replay at once.
-**Boldness is spent on** the painted yard numbers. Everything else is quiet.
+**Layout:** left aligned, no cards. The headline is the finding itself, written from the data. The pass chance is a place on the field, from Run to Pass.
+**Motion:** only what the visitor causes: the snap, the burst, a habit shifting as weeks go by, real snaps landing in the end zones. Reduced motion shows the end state at once.
+**Boldness is spent on** the field. Everything around it is paper and text.

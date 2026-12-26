@@ -9,3 +9,4 @@ work/RECON.bak.md
 .playwright-mcp/
 __pycache__/
 .env*
+game/opponent_page.html

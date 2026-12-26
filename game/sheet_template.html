@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head Start: the opponent page</title>
+<meta name="description" content="Pick any 2025 opponent and week. See where it passes more or less than the situation says, then what it did next.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d6140'/%3E%3Cpath d='M6 4v24' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='13' cy='16' r='4.5' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='23' cy='16' r='6' fill='%23ffd23c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Saira;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,{{FONT500}}) format("woff2")}
+@font-face{font-family:Saira;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{FONT700}}) format("woff2")}
+:root{--turf:#1d6140;--zone:#144a30;--paint:#fff;--ink:#14231b;--quiet:#4f6057;--team:#ffd23c;--wash:#e6eee9;--label:196px;--said:104px;--end:92px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paint);color:var(--ink);font:500 17px/1.4 Saira,"Arial Narrow",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 20px 32px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--turf);outline-offset:2px}
+.teams{display:grid;grid-template-columns:repeat(16,1fr);border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--ink);gap:1px;margin:0;padding:0}
+.teams button{border:0;background:var(--paint);padding:9px 0;font-weight:700;font-size:16px;cursor:pointer;touch-action:manipulation}
+.teams button:hover{background:var(--wash)}
+.teams button[aria-pressed=true]{background:var(--team)}
+.teams button:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
+.head{min-height:150px;padding:26px 0 18px}
+h1{margin:0;font-weight:700;font-size:clamp(26px,4.4vw,40px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;max-width:34ch}
+.head p{margin:8px 0 0;font-size:19px;max-width:68ch}
+.head b{font-weight:700}
+.when{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 18px;margin-bottom:14px}
+.when label{font-weight:700;min-width:318px}
+.when input{width:100%;height:32px;margin:0;appearance:none;background:none;cursor:pointer}
+.when input::-webkit-slider-runnable-track{height:4px;background:var(--turf);border-radius:2px}
+.when input::-moz-range-track{height:4px;background:var(--turf);border-radius:2px}
+.when input::-webkit-slider-thumb{appearance:none;width:22px;height:26px;margin-top:-11px;border-radius:4px;border:0;background:var(--ink)}
+.when input::-moz-range-thumb{width:22px;height:26px;border-radius:4px;border:0;background:var(--ink)}
+.field{position:relative;background:var(--paint)}
+.rows{list-style:none;margin:0;padding:0;position:relative}
+.rows li{display:grid;grid-template-columns:var(--label) 1fr var(--said);gap:0 18px;align-items:center;min-height:58px}
+.look{line-height:1.2}
+.look b{font-weight:700;display:block}
+.look span{color:var(--quiet);font-size:15px}
+.lane{position:relative;height:58px;display:grid;grid-template-columns:var(--end) 1fr var(--end);background:var(--turf)}
+.zone{background:var(--zone);display:flex;flex-wrap:wrap;gap:4px;align-content:center;justify-content:center;padding:4px 6px}
+.zone i{width:10px;height:10px;border-radius:50%;background:var(--team)}
+.yards{position:relative;border:solid var(--paint);border-width:0 5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Crect x='10' width='10' height='10' fill='%23236d48'/%3E%3Crect x='30' width='10' height='10' fill='%23236d48'/%3E%3Crect x='50' width='10' height='10' fill='%23236d48'/%3E%3Crect x='70' width='10' height='10' fill='%23236d48'/%3E%3Crect x='90' width='10' height='10' fill='%23236d48'/%3E%3Cpath d='M10 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M20 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M30 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M40 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M50 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M60 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M70 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M80 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M90 0V10' stroke='%23fff' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
+.yards i{position:absolute;top:50%;border-radius:50%}
+.yards .rest{width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid var(--paint);background:var(--turf)}
+.yards .team{width:28px;height:28px;margin:-14px 0 0 -14px;background:var(--team);border:3px solid var(--ink)}
+.yards u{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--team);transform-origin:left}
+.said{line-height:1.15}
+.said b{font-weight:700;font-size:25px;display:block}
+.said span{color:var(--quiet);font-size:15px}
+.scale{display:grid;grid-template-columns:var(--label) 1fr var(--said);gap:0 18px;align-items:end;color:var(--quiet);font-size:15px}
+.scale div{display:grid;grid-template-columns:var(--end) 1fr var(--end);text-align:center;background:var(--turf);color:var(--paint);font-weight:700;font-size:20px;line-height:1;align-items:center;height:50px}
+.scale div>span:not(.nums){background:var(--zone);height:100%;display:grid;place-items:center}
+.nums{position:relative;height:100%;border:solid var(--paint);border-width:0 5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Crect x='10' width='10' height='10' fill='%23236d48'/%3E%3Crect x='30' width='10' height='10' fill='%23236d48'/%3E%3Crect x='50' width='10' height='10' fill='%23236d48'/%3E%3Crect x='70' width='10' height='10' fill='%23236d48'/%3E%3Crect x='90' width='10' height='10' fill='%23236d48'/%3E%3C/svg%3E") 0 0/100% 100%}
+.nums em{position:absolute;bottom:0;transform:translateX(-50%);font-style:normal;font-size:46px;color:var(--paint);line-height:50px}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0 calc(var(--label) + 18px);font-size:16px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:3px solid var(--ink)}
+.key #mine::before{background:var(--team)}
+.then{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;align-items:center;margin-top:22px;min-height:64px}
+.then button{font-weight:700;font-size:20px;color:#fff;background:var(--ink);border:0;border-radius:4px;padding:14px 20px;cursor:pointer;touch-action:manipulation}
+.then button:active{transform:translateY(1px)}
+.then p{margin:0;max-width:60ch}
+.then b{font-weight:700}
+.how{color:var(--quiet);font-size:16px;max-width:78ch;margin:20px 0 0}
+@media (max-width:760px){
+  :root{--end:58px}
+  .teams{grid-template-columns:repeat(8,1fr)}
+  .head{min-height:210px;padding:20px 0 14px}
+  .when{grid-template-columns:1fr}.when label{min-width:0}
+  .rows li{grid-template-columns:1fr auto;gap:2px 12px;padding-top:12px}
+  .rows .lane{grid-column:1/-1;grid-row:2;height:46px}
+  .said{text-align:right}.said b{font-size:21px}
+  .scale{grid-template-columns:1fr}.scale>span{display:none}
+  .nums em{font-size:32px}
+  .key{margin-left:0}
+  .zone i{width:7px;height:7px}.zone{gap:3px}
+  .then{grid-template-columns:1fr;min-height:132px;align-content:start}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="teams" id="teams" role="group" aria-label="Pick an opponent"></div>
+  <div class="head" aria-live="polite"><h1 id="say"></h1><p id="plan"></p></div>
+  <div class="when"><label for="week" id="game"></label><input id="week" type="range" min="0" step="1"></div>
+  <div class="field">
+    <div class="scale" aria-hidden="true"><span></span><div><span>Run</span><span class="nums"><em style="left:20%">20</em><em style="left:50%">50</em><em style="left:80%">80</em></span><span>Pass</span></div><span>Chance of a pass</span></div>
+    <ul class="rows" id="rows"></ul>
+  </div>
+  <div class="key"><span>Any other offense in the same spots</span><span id="mine"></span></div>
+  <div class="then"><button id="reveal"></button><p id="truth" aria-live="polite"></p></div>
+  <p class="how">Built only from games before the week you pick. The open dot comes from down, distance, field position, score, clock and formation. The yellow dot moves away from it as the evidence grows: a habit seen on 50 snaps counts for half. Over three regular seasons these habits came through at full size in the next game ({{EST}} times what the page predicted, 90% range {{LO}} to {{HI}}). In weeks with a clear habit, the page landed closer than the situation alone {{BEAT}}% of the time.<span id="fakes"> Most first-down passes from under center are play fakes ({{FAKES}}%).</span></p>
+</main>
+<script>{{GSAP}}</script>
+<script>
+(() => {
+"use strict";
+const DATA = {{DATA}}, DOUBT = {{DOUBT}}, CLEAR = .05, LEAST = 15, SHOW = 8;
+const NAMES = {ARI:"Arizona",ATL:"Atlanta",BAL:"Baltimore",BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",CIN:"Cincinnati",CLE:"Cleveland",DAL:"Dallas",DEN:"Denver",DET:"Detroit",GB:"Green Bay",HOU:"Houston",IND:"Indianapolis",JAX:"Jacksonville",KC:"Kansas City",LAC:"The Chargers",LAR:"The Rams",LV:"Las Vegas",MIA:"Miami",MIN:"Minnesota",NE:"New England",NO:"New Orleans",NYG:"The Giants",NYJ:"The Jets",PHI:"Philadelphia",PIT:"Pittsburgh",SEA:"Seattle",SF:"San Francisco",TB:"Tampa Bay",TEN:"Tennessee",WAS:"Washington"};
+const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pct = v => `${Math.round(100 * v)}%`, inside = n => NAMES[n].replace(/^The /, "the "), plural = n => /^The /.test(NAMES[n]);
+const look = k => { const [d, t, g] = k.split("|"); return {spot: `${["", "1st", "2nd", "3rd", "4th"][d]} and ${t}`, from: g === "1" ? "shotgun" : "under center"}; };
+let off = "{{TEAM}}", at = Infinity, shown = false;
+const seen = new Map();
+
+function read() {
+  const t = DATA[off], week = t.weeks[at][0];
+  const rows = Object.entries(t.looks).map(([key, by]) => {
+    let n = 0, passes = 0, sum = 0;
+    for (const [w, a, b, c] of by) if (w < week) { n += a; passes += b; sum += c; }
+    const now = by.find(r => r[0] === week) || [week, 0, 0, 0], others = sum / n, habit = (passes - sum) / (n + DOUBT);
+    return {key, n, passes, others, habit, plan: others + habit, then: now};
+  }).filter(r => r.n >= LEAST).sort((a, b) => Math.abs(b.habit) - Math.abs(a.habit)).slice(0, SHOW);
+  return {week, rows, foe: t.weeks[at][1], away: t.weeks[at][2]};
+}
+function slide(el, to) {
+  const from = el.at ?? to, wide = el.parentElement.clientWidth; el.at = to; el.style.left = `${to}%`;
+  if (!calm && from !== to) gsap.fromTo(el, {x: (from - to) / 100 * wide}, {x: 0, duration: .5, ease: "power3.out", overwrite: true});
+}
+function row(r) {
+  let li = seen.get(r.key);
+  if (!li) {
+    li = document.createElement("li");
+    li.innerHTML = '<div class="look"><b></b><span></span></div><div class="lane" aria-hidden="true"><div class="zone run"></div><div class="yards"><u></u><i class="rest"></i><i class="team"></i></div><div class="zone pass"></div></div><div class="said"><b></b><span></span></div>';
+    seen.set(r.key, li);
+  }
+  const q = s => li.querySelector(s), {spot, from} = look(r.key), a = 100 * r.others, b = 100 * r.plan;
+  q(".look b").textContent = spot; q(".look span").textContent = `${from}, threw ${r.passes} of ${r.n}`;
+  q(".said b").textContent = pct(r.plan); q(".said span").textContent = pct(r.plan) === pct(r.others) ? "as others" : `others ${pct(r.others)}`;
+  q("u").style.left = `${Math.min(a, b)}%`; q("u").style.width = `${Math.abs(a - b)}%`;
+  li.next = [q(".rest"), a, q(".team"), b];
+  li.querySelectorAll(".zone").forEach(z => z.replaceChildren());
+  return li;
+}
+function draw() {
+  const t = DATA[off]; at = Math.min(at, t.weeks.length - 1); shown = false;
+  const {week, rows, foe, away} = read(), top = rows[0], name = NAMES[off];
+  $("week").max = t.weeks.length - 1; $("week").value = at; $("week").setAttribute("aria-valuetext", `Week ${week}`);
+  $("game").textContent = `Before week ${week} of 2025, ${away ? "at" : "against"} ${inside(foe)}`; $("mine").textContent = `${name}, from earlier weeks`;
+  const {spot, from} = look(top.key), strong = Math.abs(top.habit) >= CLEAR, verb = top.habit < 0 ? (plural(off) ? "run" : "runs") : (plural(off) ? "throw" : "throws");
+  $("say").textContent = strong ? `${name} ${verb} more than others on ${spot.replace("+", "")} from ${from}` : `${name} ${plural(off) ? "call" : "calls"} it like everyone else so far`;
+  $("plan").innerHTML = strong ? `Plan for a pass <b>${pct(top.plan)}</b> of the time, not ${pct(top.others)}. That rests on ${top.n} snaps.` : `The largest gap is on ${spot} from ${from}: ${pct(top.plan)}, against ${pct(top.others)} for others.`;
+  $("reveal").textContent = `Show what they called in week ${week}`; $("reveal").hidden = false; $("truth").textContent = "";
+  $("fakes").hidden = !rows.some(r => r.key === "1|10+|0");
+  const list = $("rows"), old = new Map([...list.children].map(li => [li, li.offsetTop]));
+  list.replaceChildren(...rows.map(row));
+  for (const li of list.children) {
+    const [g, a, b, c] = li.next; slide(g, a); slide(b, c);
+    if (!calm && old.has(li) && old.get(li) !== li.offsetTop) gsap.fromTo(li, {y: old.get(li) - li.offsetTop}, {y: 0, duration: .45, ease: "power3.out", overwrite: true});
+  }
+  document.querySelectorAll("#teams button").forEach(b => b.setAttribute("aria-pressed", b.dataset.off === off));
+  document.body.dataset.top = `${top.key} ${pct(top.others)} ${pct(top.plan)}`;
+}
+function reveal() {
+  if (shown) return; shown = true;
+  const {week, rows} = read(), dots = [];
+  rows.forEach(r => {
+    const li = seen.get(r.key), [, n, p] = r.then, mark = li.querySelector(".team").getBoundingClientRect();
+    [["run", n - p], ["pass", p]].forEach(([zone, count]) => { const z = li.querySelector(`.zone.${zone}`); for (let i = 0; i < count; i++) { const d = document.createElement("i"); z.append(d); dots.push([d, mark]); } });
+    li.querySelector(".look span").textContent = n ? `${look(r.key).from}, threw ${p} of ${n}` : `${look(r.key).from}, not used`;
+  });
+  if (!calm) dots.forEach(([d, m], i) => { const b = d.getBoundingClientRect(); gsap.from(d, {x: m.left + m.width / 2 - b.left - b.width / 2, y: m.top + m.height / 2 - b.top - b.height / 2, duration: .55, delay: i * .018, ease: "power2.inOut"}); });
+  const clear = rows.filter(r => Math.abs(r.habit) >= CLEAR && r.then[1]), sum = f => clear.reduce((s, r) => s + f(r), 0);
+  const n = sum(r => r.then[1]), got = sum(r => r.then[2]), said = sum(r => r.then[3] + r.then[1] * r.habit), rest = sum(r => r.then[3]);
+  $("reveal").hidden = true;
+  if (!clear.length) { $("truth").innerHTML = `Each dot is one snap from week ${week}. There was no clear habit to test that week.`; return; }
+  const near = Math.abs(got - said) - Math.abs(got - rest), end = Math.abs(near) < .05 ? "No difference this time." : near < 0 ? "The page was closer." : "The situation alone was closer this time.";
+  $("truth").innerHTML = `Each dot is one snap. On the looks with a clear habit they threw <b>${got} of ${n}</b>. The page said ${said.toFixed(1)}, and any other offense would have thrown ${rest.toFixed(1)}. <b>${end}</b>`;
+}
+$("teams").append(...Object.keys(NAMES).map(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.off = k; b.textContent = k; b.title = NAMES[k]; b.setAttribute("aria-label", NAMES[k]); b.addEventListener("click", () => { off = k; at = Infinity; draw(); }); return b; }));
+$("week").addEventListener("input", e => { at = +e.target.value; draw(); });
+$("reveal").addEventListener("click", reveal);
+draw();
+})();
+</script>
+</body>
+</html>
