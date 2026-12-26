@@ -27,6 +27,13 @@ def unpack(text, types):
         size = n * np.dtype(t).itemsize; out[name] = np.frombuffer(raw[at:at + size], t); at += size
     return pd.DataFrame(out)
 '''
+ATTACH = '''import kagglehub
+for contest in ("nfl-big-data-bowl-2023", "nfl-big-data-bowl-2020"):
+    try:
+        print("READY:", kagglehub.competition_download(contest))
+    except Exception as e:
+        print("NOT READY:", contest, "|", str(e)[:300])
+'''
 RUN = '''ROOT = Path(globals().get("ROOT", "/kaggle/input"))
 passing = [p.parent for p in ROOT.rglob("pffScoutingData.csv") if "pff_positionLinedUp" in pd.read_csv(p, nrows=1).columns]
 running = [p.parent for p in ROOT.rglob("train.csv") if {"NflId", "TimeHandoff"} <= set(pd.read_csv(p, nrows=1).columns)]
@@ -53,7 +60,7 @@ def main() -> None:
     men = public_combine(duckdb.connect()).sort_values("m")
     data = f"odds = unpack({pack(odds, ODDS_TYPES)!r}, {ODDS_TYPES})\nmen = unpack({pack(men, MEN_TYPES)!r}, {MEN_TYPES})\nprint(len(odds), 'plays with odds,', len(men), 'men')"
     code = [Path(f"headstart/{f}.py").read_text(encoding="utf-8") for f in ("table_pandas", "test_price")]
-    cells = [cell("Private check. Add the two older contests as inputs, then Run All.", "markdown"), *[cell(s) for s in (UNPACK, data, *code, RUN)]]
+    cells = [cell("Private check. Click Run All.", "markdown"), *[cell(s) for s in (ATTACH, UNPACK, data, *code, RUN)]]
     meta = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"cells": cells, "metadata": meta, "nbformat": 4, "nbformat_minor": 5}), encoding="utf-8")
