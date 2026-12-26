@@ -39,6 +39,17 @@ These are new games, mostly the same men (5% of edge rows and 18% of tackle rows
 - Strength, simulated from the regular season at this size, one-sided 5%: H1 about 100%, H2 87%, edge minus tackle on passes alone 48%, on runs alone 57%. That is why H3 averages the two.
 - One run. The price itself stays a regular-season number; the unseen edge-minus-tackle gap is printed beside it whichever way it goes.
 
+## Result (one run, 2026-12-26, `results/own_unseen.json`)
+| yd/s per doubling of the pass odds | Regular season | Unseen games | 90% range | p, one-sided |
+|---|---|---|---|---|
+| H1. Edge, real passes | +0.119 | **+0.125** | 0.104 to 0.146 | <0.0001 |
+| H2. Edge, runs that looked like passes | +0.043 | **+0.025** | 0.000 to 0.049 | 0.048 |
+| H3. Edge minus tackles, both | +0.041 | **+0.039** | 0.014 to 0.064 | 0.004 |
+| Edge minus tackles, passes only | +0.039 | +0.072 | 0.042 to 0.101 | <0.0001 |
+| Edge minus tackles, runs only | +0.043 | +0.006 | -0.029 to 0.040 | 0.39 |
+
+**Verdict by the locked rule: holds up.** H2 passed with nothing to spare (0.048 against 0.05). H3 is carried by passes; on runs alone the gap over tackles did not repeat. So the headline rests on real passes, and the run result is supporting evidence, always printed with its unseen number.
+
 ---
 
 # Version 2 (superseded, never run)
