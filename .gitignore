@@ -1,0 +1,11 @@
+data/
+work/.venv/
+*.zip
+*.csv
+*.parquet
+*.npy
+work/scan/
+work/RECON.bak.md
+.playwright-mcp/
+__pycache__/
+.env*
