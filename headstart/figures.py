@@ -122,7 +122,7 @@ def fig_curve() -> None:
         low.scatter(on, np.full(len(on), len(rows) - 1 - i), marker="|", s=48, color=INK if k in on else IDLE, lw=1.3)
     low.set_yticks(range(len(rows)), [r[2] for r in rows][::-1]); low.tick_params(axis="y", labelcolor=INK, labelsize=10); low.set_ylim(-.7, len(rows) - .3); low.set_xticks([])
     for a in (ax, low): a.spines[["left", "bottom"]].set_visible(False); a.set_xlim(-2, len(c) + 1)
-    heading(fig, f"Counted {len(c)} ways, knowing is always worth something", "Each blue dot is one reasonable way to count, with its 90% range (cut at 7). The marks below show the choices behind it;\ndarker rows are choices our headline makes.")
+    heading(fig, f"Counted {len(c)} ways, the price is usually higher than ours", "Each blue dot is one way to count, with its 90% range (cut at 7). Only ways whose Combine measure has a sure link to game speed\ncan give a price. The marks below show the choices behind each; darker rows are choices our headline makes.")
     save(fig, "4_ways")
 
 

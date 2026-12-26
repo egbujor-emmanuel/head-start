@@ -11,15 +11,15 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 
 
 def module(path: str) -> nbf.NotebookNode:
-    return code(f"%%writefile {path}\n" + Path(path).read_text(encoding="utf-8").rstrip())
+    """The file itself, folded away on Kaggle so that a reader sees the findings first and opens the code when wanted."""
+    return hidden(code(f"%%writefile {path}\n" + Path(path).read_text(encoding="utf-8").rstrip()))
 
 
 def packed(paths: list[Path]) -> nbf.NotebookNode:
     body = ",\n".join(f'    "{p.as_posix()}": "{base64.b64encode(p.read_bytes()).decode()}"' for p in paths)
     cell = code("# The typeface used in the charts and the game (Saira Semi Condensed, SIL Open Font License), packed so nothing is downloaded.\nimport base64\nFILES = {\n"
                 + body + "\n}\nfor name, data in FILES.items():\n    Path(name).parent.mkdir(parents=True, exist_ok=True)\n    Path(name).write_bytes(base64.b64decode(data))")
-    cell.metadata["_kg_hide-input"] = True
-    return cell
+    return hidden(cell)
 
 
 def hidden(cell: nbf.NotebookNode) -> nbf.NotebookNode:
@@ -50,13 +50,22 @@ def run(*step):
         raise RuntimeError(done.stderr[-3000:])
 
 
+def show(name, alt, **size):
+    display(Image(f"figures/{name}", alt=alt, **size))
+
+
 print("Contest files:", RAW)'''
 
 
 def cells() -> list[nbf.NotebookNode]:
     fonts = sorted(Path("headstart/fonts").glob("*.ttf")) + sorted(Path("game/vendor").glob("*.woff2"))
     return [
-        md("# Head Start: what knowing a pass is coming is worth in Combine speed\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
+        md("# Head Start: what knowing a pass is coming is worth in Combine speed\n\n"
+           "**An edge rusher who can tell a pass is coming starts as if he were 0.33 yards per second faster at the Combine** (90% range 0.13 to 0.59). That is about nine-tenths of the typical gap between two edge rushers.\n\n"
+           "- All 23 men with enough rushes of both kinds start quicker on near-sure passes than on coin-flip downs, by 0.36 yards per second on average.\n"
+           "- It held up in preseason and playoff games, tested once with the plan fixed first.\n"
+           "- For the same man, each extra yard per second at that moment goes with about 4 more pressures per 100 rushes.\n\n"
+           "Short on time? Go to **section 6** for the race and the call sheet, or **section 7** to try it on yourself.\n\nThis notebook rebuilds every number and figure in the writeup from the contest files alone, in a few minutes. "
            "It writes each step to a small file, runs it, and shows what it found.\n\n"
            "1. Read the contest files\n2. How sure was it a pass?\n3. One row per man and play\n4. The locked test\n5. The price in Combine speed\n6. The figures, the race and the call sheet\n7. Try it yourself"),
         code(SETUP), packed(fonts),
@@ -76,18 +85,23 @@ def cells() -> list[nbf.NotebookNode]:
         code("run(\"headstart.test_unseen\", \"regular\")"), code("run(\"headstart.test_unseen\", \"unseen\")"),
         md("## 5. The price in Combine speed\nHow much faster would a man have to be at the Combine to start as well while guessing? We divide what knowing adds, beyond what it adds for tackles, by the game speed that goes with 1 yd/s of **tracked top speed in the Combine 40-yard dash**.\n\n"
            "One choice was changed after the locked test: the test took men *listed* as DE or OLB, and some of them mostly line up inside. The price uses snaps where he **lined up on the edge**. With listed positions the price is about half as large; both are shown. "
-           "So that no choice is hidden, we compute the price every reasonable way and plot them all."),
+           "So that no choice is hidden, we try 576 ways of counting. In 292 of them the Combine measure has no sure link to game speed, so there is no exchange rate and no price; that includes every way that uses speed one second into the 40. The other 284 are plotted."),
         module("headstart/price.py"), code("run(\"headstart.price\")"),
         md("## 6. The figures, the race and the call sheet"),
-        module("headstart/figures.py"), code("run(\"headstart.figures\")\nfor name in (\"1_men\", \"2_knowing\", \"3_price\", \"4_ways\"):\n    display(Image(f\"figures/{name}.png\", width=820))"),
-        module("headstart/pair.py"), module("headstart/race.py"), code("run(\"headstart.race\")\ndisplay(Image(\"figures/0_race.gif\"))"),
-        module("headstart/sheet.py"), code("run(\"headstart.sheet\")\ndisplay(Image(\"figures/5_call_sheet.png\", width=820))"),
+        module("headstart/figures.py"), code("run(\"headstart.figures\")\nshow(\"1_men.png\", \"Each of 23 edge rushers starts quicker on near-sure passes than on coin-flip downs\", width=820)\n"
+                                                "show(\"2_knowing.png\", \"Speed gained per doubling of the pass odds, edge rushers and tackles, regular season and unseen games\", width=820)\n"
+                                                "show(\"3_price.png\", \"Tracked Combine top speed against speed one second after the snap for 31 edge rushers, with the price marked\", width=820)\n"
+                                                "show(\"4_ways.png\", \"The price counted 284 ways, smallest to largest, with the headline 47th smallest\", width=820)"),
+        module("headstart/pair.py"), module("headstart/race.py"), code("run(\"headstart.race\")\nshow(\"0_race.gif\", \"Animated race of 23 edge rushers, each against himself: near-sure passes against coin-flip downs\")"),
+        module("headstart/sheet.py"), code("run(\"headstart.sheet\")\nshow(\"5_call_sheet.png\", \"Inches gained or lost after one second in twelve down-and-distance situations\", width=820)"),
+        md("**Two smaller checks.** The pair of plays that opens the writeup, and third-and-10-or-more against shorter third downs that were just as sure to be passes: the same man in the same season, with the odds held fixed. We noticed the second one after looking at the call sheet, so read it as a question for the film room. It is there in 2023, 2025 and the unseen games, and not in 2024."),
+        module("headstart/long_third.py"), code("run(\"headstart.long_third\")"),
         md("**What a quicker start is worth.** The same man in the same game, with the odds, down, distance and spot held fixed: how many more pressures per 100 rushes go with each extra yard per second?"),
         module("headstart/value.py"), code("run(\"headstart.value\")"),
         md("## 7. Try it yourself\nSix snaps, about ten seconds. Half the time you know what is coming and half the time you guess. Then race your own head start against the NFL's."),
         hidden(module("game/template.html")), hidden(module("game/vendor/gsap.min.js")), module("headstart/build_game.py"),
-        code("import html\nrun(\"headstart.build_game\")\npage = html.escape(Path(\"game/head_start.html\").read_text(encoding=\"utf-8\"), quote=True)\n"
-             "display(HTML(f'<iframe title=\"Head Start, the reaction game\" srcdoc=\"{page}\" style=\"width:100%;height:760px;border:0\" allow=\"clipboard-write\"></iframe>'))"),
+        code("import html\nimport warnings\nrun(\"headstart.build_game\")\npage = html.escape(Path(\"game/head_start.html\").read_text(encoding=\"utf-8\"), quote=True)\n"
+             "warnings.filterwarnings(\"ignore\", message=\"Consider using IPython\")\ndisplay(HTML(f'<iframe title=\"Head Start, the reaction game\" srcdoc=\"{page}\" style=\"width:100%;height:760px;border:0\" allow=\"clipboard-write\"></iframe>'))"),
     ]
 
 

@@ -2,7 +2,7 @@
 
 **What knowing a pass is coming is worth, in Combine speed**
 
-It is November 2025, and Donovan Ezeiruaku lines up on the edge for 1st and 10. It is early in the game and could be a run or a pass. It is a pass, and one second after the snap he is moving at 3.40 yards per second. Late in the same half he lines up for another 1st and 10. This time there are 53 seconds left and the offense is not huddling. Everyone in the stadium knows. One second after the snap he is moving at 3.69.
+It is November 2025, and Donovan Ezeiruaku lines up on the edge for 1st and 10. It is early in the game and could be a run or a pass. It is a pass, and one second after the snap he is moving at 3.40 yards per second. Late in the same half he lines up for another 1st and 10. This time there are 53 seconds left and the offense is not huddling. Everyone in the stadium knows: we put the odds of a pass at 94%, against 51% before. One second after the snap he is moving at 3.69.
 
 Same man, same night, same down and distance. The Combine tells us how fast he is. It does not tell us how much of a fast start came from his legs and how much came from knowing.
 
@@ -26,7 +26,7 @@ We also needed men who are on the same field but have nothing to guess. Offensiv
 
 We count in *doublings* of the odds of a pass, because people slow down roughly in step with the logarithm of what they have to weigh up ([Hick, 1952](https://doi.org/10.1080/17470215208416600)). Each man is compared only with himself in the same game, with his line-up spot and the shotgun held fixed. Ranges come from resampling men, not plays.
 
-In the regular season, each doubling adds 0.119 yards per second to an edge rusher's start on real passes. On runs that looked like passes it still adds 0.043 after half a second, while tackles add nothing.
+In the regular season, each doubling adds 0.119 yards per second to an edge rusher's start on real passes. On runs that looked like passes it still adds 0.043 after half a second, while tackles gain nothing.
 
 **Then we tried to break it.** All of this was found in regular-season games. We fixed the code and the pass marks, and only then opened the speeds from preseason and playoff games, once. Three things had to hold after correcting for asking three questions. All three did:
 
@@ -40,7 +40,7 @@ The result on passes is firm. The result on runs only just passed, and tackles c
 
 ## What is it worth in Combine speed?
 
-Take a down that goes from a coin flip to 8-in-9 sure: three doublings. Tackles also move quicker on likely passes, so we subtract what they do and count only what is left. That leaves 0.12 yards per second.
+Take a down that goes from a coin flip to 8-in-9 sure: three doublings. In all, that adds 0.37 yards per second to a man's start. But tackles, who had nothing to guess, also move quicker on likely passes. So we take away what they gain and count only what is left: 0.12 yards per second. It is a deliberately strict count.
 
 How much faster would a man have to be at the Combine to start that well while guessing? The sensors give us the exchange rate. Edge rushers with a higher tracked top speed in the 40-yard dash also start faster in regular-season games (r = 0.52, 31 men).
 
@@ -48,11 +48,11 @@ How much faster would a man have to be at the Combine to start that well while g
 
 **Knowing is worth 0.33 yards per second of Combine top speed (90% range 0.13 to 0.59).** The typical gap between two edge rushers is 0.38. So knowing covers about nine-tenths of the gap between one edge rusher and the next.
 
-A price like this depends on choices, so we made all of them. We changed who counts as an edge rusher, whether tackles are subtracted, which games, which Combine measure, whether body weight is held fixed, and more. We kept every version where the Combine measure clearly tracks game speed. All 284 say knowing is worth something, and ours is the 47th smallest.
+A price like this depends on choices, so we tried 576 ways of counting. They differ in who counts as an edge rusher, whether tackles are subtracted, which games, which Combine measure, whether body weight is held fixed, and more. In 292 of them the Combine measure has no sure link to game speed, so there is no exchange rate. That covers every version that uses speed one second into the 40, which is worth knowing by itself: the first second of a sprint said little about the first second of a rush. In the 284 that do give a price, ours is the 47th smallest.
 
-![Chart of 284 ways to compute the price, sorted from smallest to largest, each with its 90% range. All are above zero. The headline is marked near the low end. Marks below show which choices each version makes.](../figures/4_ways.png)
+![Chart of the 284 ways that give a price, sorted from smallest to largest, each with its 90% range. The headline is marked near the low end. Marks below show which choices each version makes.](../figures/4_ways.png)
 
-One choice matters most, and we changed it after the test above. The test took every man *listed* as an end or outside linebacker. Some of those men mostly line up inside. The price uses only snaps where he lined up on the edge, which is the job we are talking about. With listed positions the price is 0.17. The test holds up either way.
+One choice matters most, and we changed it after the test above. The test took every man *listed* as an end or outside linebacker. Some of those men mostly line up inside. The price uses only snaps where he lined up on the edge, which is the job we are talking about. With listed positions the price is 0.17. The test holds up either way. The unseen games have too few rushes per man to measure the link to the Combine again, so the price itself comes from the regular season.
 
 ## Using it on Tuesday
 
@@ -60,11 +60,11 @@ One choice matters most, and we changed it after the test above. The test took e
 
 A quicker start matters. For the same man in the same game, at the same odds, down and distance, each extra yard per second after one second goes with 4.1 more pressures per 100 rushes, on a base of 12. In the unseen games it was 5.2.
 
-**For the defense.** The call sheet shows where the head start already comes free and where it is being left on the field. On 3rd and 10 or more a pass is as likely as on 3rd and 4 to 6, 93% in both. Yet rushers gain only 8 inches instead of 12. Hold the man, the game, the odds, his spot and the shotgun fixed and about 2 inches of that gap remain. It showed up again in the preseason and playoff games. They may be guarding against a draw or a screen. We noticed this after looking, so it is a question for a line coach to put to the film, not a verdict.
+**For the defense.** The call sheet shows where the head start already comes free and where it is being left on the field. On 3rd and 10 or more a pass is as likely as on 3rd and 4 to 6, 93% in both. Yet rushers gain only 8 inches instead of 12. Compare the same man in the same season at the same odds, and he is still 0.10 yards per second slower, or about 2 inches. The preseason and playoff games show the same, though 2024 on its own does not. Rushers may be guarding against a draw or a screen. We noticed this after looking, so it is a question for a line coach to take to the film, not a verdict.
 
 **For the offense.** A 1st and 10 pass from shotgun hands the rusher 4 inches. The same down thrown from under center, with no fake at all, puts him 13 inches behind his own coin-flip start. Part of that is the lower odds of a pass (37% against 73%), and part may be the formation itself. For a tackle facing a faster man, those 17 inches are worth a call or two on early downs.
 
-**For the scout.** Before crediting a fast start to the man, check the down. A highlight reel of third downs flatters everyone on it. The adjustment is simple: 0.12 yards per second for every doubling of the odds. What is left is closer to the speed he brings when he has to guess, and that is the number to put beside his 40.
+**For the scout.** Before crediting a fast start to the man, check the down. A highlight reel of third downs flatters everyone on it. The adjustment is simple: take off 0.12 yards per second for every doubling of the odds. What is left is closer to the speed he brings when he has to guess, and that is the number to put beside his 40.
 
 ## Try it on yourself
 

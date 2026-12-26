@@ -1,0 +1,120 @@
+{
+ "opening pair": [
+  {
+   "play": 368,
+   "down": 1,
+   "to go": 10,
+   "pass odds": 0.51,
+   "speed after 1.0 s": 3.4
+  },
+  {
+   "play": 2173,
+   "down": 1,
+   "to go": 10,
+   "pass odds": 0.94,
+   "speed after 1.0 s": 3.69
+  }
+ ],
+ "third and 10+ against shorter": {
+  "regular season": {
+   "yards per second": {
+    "long": 932,
+    "shorter": 1732,
+    "est": -0.1,
+    "range90": [
+     -0.17,
+     -0.04
+    ]
+   },
+   "inches": {
+    "long": 932,
+    "shorter": 1732,
+    "est": -2.0,
+    "range90": [
+     -3.75,
+     -0.25
+    ]
+   }
+  },
+  "preseason and playoffs": {
+   "yards per second": {
+    "long": 321,
+    "shorter": 623,
+    "est": -0.14,
+    "range90": [
+     -0.23,
+     -0.04
+    ]
+   },
+   "inches": {
+    "long": 321,
+    "shorter": 623,
+    "est": -2.18,
+    "range90": [
+     -4.81,
+     0.55
+    ]
+   }
+  },
+  "2023": {
+   "yards per second": {
+    "long": 151,
+    "shorter": 311,
+    "est": -0.23,
+    "range90": [
+     -0.3,
+     -0.12
+    ]
+   },
+   "inches": {
+    "long": 151,
+    "shorter": 311,
+    "est": -6.65,
+    "range90": [
+     -8.76,
+     -4.23
+    ]
+   }
+  },
+  "2024": {
+   "yards per second": {
+    "long": 302,
+    "shorter": 598,
+    "est": -0.03,
+    "range90": [
+     -0.14,
+     0.07
+    ]
+   },
+   "inches": {
+    "long": 302,
+    "shorter": 598,
+    "est": 0.47,
+    "range90": [
+     -2.57,
+     3.02
+    ]
+   }
+  },
+  "2025": {
+   "yards per second": {
+    "long": 479,
+    "shorter": 823,
+    "est": -0.11,
+    "range90": [
+     -0.2,
+     -0.02
+    ]
+   },
+   "inches": {
+    "long": 479,
+    "shorter": 823,
+    "est": -2.1,
+    "range90": [
+     -4.11,
+     -0.16
+    ]
+   }
+  }
+ }
+}
