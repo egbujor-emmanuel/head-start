@@ -39,4 +39,4 @@ H3 is only a hint in our own seasons. The older run file is about five times lar
 Raw price, price at equal body weight, speed at 0.5 s, the run effect by season (2017 speeds were recorded differently).
 
 ## Changes after locking
-None.
+1. **2026-12-26, before any unseen file was opened.** The files would not download, so the test runs inside a Kaggle notebook (`kaggle/unseen_check.ipynb`, built by `headstart/build_check_notebook.py`). The loader was rewritten with pandas (`headstart/table_pandas.py`) because DuckDB may be missing there. The two loaders return identical tables on made-up files, and all 39 numbers match (`tests/`, `work/try_notebook.py`). The statistics, the rules and the decision are unchanged.

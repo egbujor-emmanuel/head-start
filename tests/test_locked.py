@@ -102,3 +102,21 @@ def test_no_clue_means_no_finding():
                       "gun": rng.integers(0, 2, n), "B": rng.uniform(-1, 3, n), "s5": rng.normal(2, .5, n)})
     e, draws = test_price.slope(d, "s5", rng)
     assert abs(e) < 3 * draws.std()
+
+
+def same_table(a, b):
+    order = ["game_id", "play_id", "m"]
+    a, b = (d.sort_values(order).reset_index(drop=True).astype({"gun": float, "B": float}) for d in (a, b))
+    pd.testing.assert_frame_equal(a[sorted(a.columns)], b[sorted(a.columns)], check_dtype=False, rtol=1e-9)
+
+
+def test_kaggle_loader_reads_exactly_the_same_passes(tmp_path):
+    from headstart import table_pandas
+    combine, o = passing_files(tmp_path, np.random.default_rng(5), games=8, plays=20)
+    same_table(table.passes_2021(duckdb.connect(), tmp_path.as_posix(), combine, o), table_pandas.passes_2021(tmp_path, combine, pd.read_parquet(o)))
+
+
+def test_kaggle_loader_reads_exactly_the_same_runs(tmp_path):
+    from headstart import table_pandas
+    o = running_file(tmp_path, np.random.default_rng(6), games=8, plays=20)
+    same_table(table.runs_2017_2019(duckdb.connect(), tmp_path.as_posix(), o), table_pandas.runs_2017_2019(tmp_path, pd.read_parquet(o)))
