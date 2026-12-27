@@ -1,4 +1,4 @@
-data/
+/data/
 work/.venv/
 *.zip
 *.csv
@@ -13,3 +13,7 @@ game/opponent_page.html
 site/node_modules/
 site/dist/
 .netlify/
+video/film/node_modules/
+video/film/clips/
+video/film/out/
+video/film/*.log

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Head Start film</title><meta name="robots" content="noindex">
+<style>
+@font-face { font-family: Saira; font-weight: 500; src: url(/saira-semi-condensed-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Saira; font-weight: 700; src: url(/saira-semi-condensed-latin-700-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #1d6140; color: #fff; font: 500 27px/1.3 Saira, sans-serif; }
+#c, #s, #words { position: fixed; inset: 0; width: 1600px; height: 900px; }
+#words > * { position: absolute; left: 92px; }
+.head { font-weight: 700; font-size: 58px; line-height: 1.05; letter-spacing: -.012em; max-width: 520px; text-wrap: balance; }
+.sub { color: #cfe3d7; font-size: 30px; max-width: 470px; }
+.num { font-weight: 700; font-size: 168px; line-height: .9; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tag { position: absolute; left: 0 !important; top: 0; font-weight: 700; font-size: 34px; line-height: 1.1; padding: 5px 13px 8px; border-radius: 4px; color: #14231b; white-space: nowrap; }
+#s text { font-family: Saira, sans-serif; fill: #fff; }
+</style></head>
+<body><canvas id="c" width="1600" height="900"></canvas><svg id="s" viewBox="0 0 1600 900"></svg><div id="words"></div><script type="module" src="./film.ts"></script></body></html>
