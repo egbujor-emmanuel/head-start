@@ -30,3 +30,5 @@ video/film/first-cut/
 video/film/voice/
 video/film/sfx/
 kaggle/
+# two short tracking paths from the contest files; video/film/data.py rebuilds it
+site/film/data.json
