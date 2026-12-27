@@ -25,7 +25,7 @@ export function Opponent({ stage }: { stage: Stage | null }) {
   const reveal = () => { setShown(true); const [, n, p] = look.then; stage?.dropCalls(n - p, p); };
 
   return (
-    <Act id="opponent" name="Opponent" className="justify-end pt-[41svh] pb-19 wide:pb-6 wide:justify-center wide:pt-16">
+    <Act id="opponent" name="Opponent" className="justify-end pt-[41svh] pb-6 wide:pb-6 wide:justify-center wide:pt-16">
       <div className="words">
         <div aria-live="polite" className="wide:min-h-[11.2rem]"><h2>{headline(off, look)}</h2><p className="mt-2.5">{planLine(look)}</p></div>
         <div className="mt-4 min-h-[4.6rem]">

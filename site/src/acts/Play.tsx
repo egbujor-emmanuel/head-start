@@ -6,7 +6,7 @@ import { EACH, LATE_MS, Session, type Play as Call, type Result, type Snap } fro
 import { inchesFor, lead, seconds } from "@/lib/race";
 import type { Stage } from "@/stage/Stage";
 import type { Director } from "@/stage/director";
-import { cn, isCalm } from "@/lib/utils";
+import { isCalm } from "@/lib/utils";
 
 const SHOWN_MS = 480, AGAIN_MS = 1050, LANE_SECONDS = 2.6;
 const OPEN = { head: "How much quicker are you when you know?", note: "You are the yellow player. When the white line moves, press Run or Pass as fast as you can. Three times we tell you what is coming, three times you guess." };
@@ -92,7 +92,7 @@ export function Play({ stage, director, flat }: { stage: Stage | null; director:
   const busy = mode === "live" || mode === "demo";
 
   return (
-    <Act id="play" name="Play" className={cn(mode === "result" ? "narrow:pb-19" : "narrow:pb-7", "justify-between pt-20 pb-5 wide:justify-center wide:gap-8 wide:pt-16")}>
+    <Act id="play" name="Play" className="justify-between pt-20 pb-5 wide:justify-center wide:gap-8 wide:pt-16">
       {mode === "result" && result ? (
         <div className="words" data-gain={result.gain.toFixed(4)}>
           <h1 ref={head} tabIndex={-1}>{result.flat ? "Knowing made no difference to you this time" : quicker ? `Knowing made you ${s} s quicker` : `You were ${s} s quicker when guessing`}</h1>

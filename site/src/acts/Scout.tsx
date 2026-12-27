@@ -22,7 +22,7 @@ export function Scout({ stage }: { stage: Stage | null }) {
   }, [stage, chance]);
 
   return (
-    <Act id="scout" name="Scout" className="justify-end pt-[44svh] pb-19 wide:pb-6 wide:justify-center wide:pt-16">
+    <Act id="scout" name="Scout" className="justify-end pt-[44svh] pb-6 wide:pb-6 wide:justify-center wide:pt-16">
       <div ref={act} className="words">
         <h2>How much of that fast start was him?</h2>
         <p className="mt-3">Set the chance of a pass on the play you are watching. Take this much off an edge rusher's speed one second after the snap before you credit his legs.</p>

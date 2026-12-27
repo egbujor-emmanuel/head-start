@@ -25,7 +25,7 @@ const CLOSE: Record<(typeof ORDER)[number], number> = { play: 1, race: 1, board:
 const WIDE = "(min-width: 900px) or ((orientation: landscape) and (max-height: 599px))";
 export const isWide = () => matchMedia(WIDE).matches;
 /** On an upright screen the words above and below the field need this many pixels, however short the phone. */
-const KEEP: Partial<Record<Shot, [above: number, below: number]>> = { play: [262, 136], result: [186, 232], race: [318, 156] };
+const KEEP: Partial<Record<Shot, [above: number, below: number]>> = { play: [262, 128], result: [186, 178], race: [318, 112] };
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 function blend(a: Rig, b: Rig, t: number): Rig {

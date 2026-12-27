@@ -6,7 +6,7 @@ import type { Stage } from "@/stage/Stage";
 export function Race({ stage, time }: { stage: Stage | null; time: number }) {
   const done = time >= END - 0.01, inches = Math.round(lead(time));
   return (
-    <Act id="race" name="Race" tall className="justify-between pt-20 pb-19 wide:justify-center wide:gap-[clamp(.75rem,3vh,1.75rem)] wide:py-6">
+    <Act id="race" name="Race" tall className="justify-between pt-20 pb-8 wide:justify-center wide:gap-[clamp(.75rem,3vh,1.75rem)] wide:py-6">
       <div className="words">
         <h2>{men} edge rushers, each racing himself</h2>
         <p className="mt-3">Both players are the average of the same {men} men on real passes. The clear one could not tell run from pass. For the yellow one, a pass was near sure.</p>
