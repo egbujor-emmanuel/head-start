@@ -11,6 +11,13 @@ html, body { height: 100%; overflow: hidden; background: #1d6140; color: #fff; f
 .sub { color: #cfe3d7; font-size: 30px; max-width: 470px; }
 .num { font-weight: 700; font-size: 168px; line-height: .9; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .tag { position: absolute; left: 0 !important; top: 0; font-weight: 700; font-size: 34px; line-height: 1.1; padding: 5px 13px 8px; border-radius: 4px; color: #14231b; white-space: nowrap; }
+.part { font-weight: 700; font-size: 34px; line-height: 1.1; white-space: nowrap; }
+.step { display: flex; gap: 20px; align-items: flex-start; font-weight: 700; font-size: 44px; line-height: 1.12; letter-spacing: -.01em; }
+.step b { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #ffd23c; color: #14231b; display: grid; place-items: center; font-size: 34px; line-height: 1; }
+.key { background: #fff; color: #14231b; font-weight: 700; font-size: 40px; line-height: 1.1; padding: 10px 18px 12px; border-radius: 4px; white-space: nowrap; }
+.plan { width: 400px; background: #fff; color: #14231b; font-weight: 700; font-size: 44px; line-height: 1.1; border-radius: 6px; overflow: hidden; transform-origin: 0 0; }
+.plan > div { padding: 22px 28px 26px; }
+.plan > div + div { background: #ffd23c; }
 #s text { font-family: Saira, sans-serif; fill: #fff; }
 </style></head>
 <body><canvas id="c" width="1600" height="900"></canvas><svg id="s" viewBox="0 0 1600 900"></svg><div id="words"></div><script type="module" src="./film.ts"></script></body></html>

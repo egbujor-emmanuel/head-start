@@ -18,3 +18,5 @@ video/film/clips/
 video/film/out/
 video/film/*.log
 video/*.mp4
+video/film/first-cut/clips/
+video/film/first-cut/*.mp4

@@ -1,94 +1,87 @@
 // Every clip of the film. `node scenes.mjs game scout` films only those.
 import { record } from './recorder.mjs';
+import { CLIPS } from './timing.mjs';
 const SITE = process.env.SITE ?? 'https://head-start-snap.pages.dev/', FILM = 'http://localhost:5411/film/index.html';
+const DESK = { width: 1280, height: 720 }, PAGE = { width: 1440, height: 810 };
 
-const drawn = (id, extra = {}, act = null) => () => record(id, extra, async (rec) => {
+/** A scene from site/film: it draws itself, moves the pointer and names its own sounds. */
+const drawn = (id) => () => record(id, {}, async (rec) => {
+  rec.scene = true; rec.quiet = id === 'ending'; // the last card already carries the sentence
   await rec.page.goto(FILM); await rec.page.waitForFunction(() => window.film);
   await rec.page.evaluate(([n, c]) => window.film.load(n, c), [id, rec.cues]);
+  for (const { sound, at } of await rec.page.evaluate(() => window.film.sounds)) rec.sound(sound, at);
   await rec.page.evaluate(() => { window.__film.stop(); window.film.play(); });
-  if (act) await act(rec);
 });
-/** Opens the live site, waits for the field, and stops the clock on the part we want. */
-async function open({ page, skip }, part, share = 0) {
+/** Opens the live site with a part's words 40 px from the top, or scrolled by a share of the screen. */
+async function open({ page }, part, words = null) {
   await page.goto(SITE, { waitUntil: 'load' }); await page.waitForTimeout(3500);
-  await page.evaluate(([id, s]) => { const e = document.getElementById(id); scrollTo({ top: e.getBoundingClientRect().top + scrollY + s * innerHeight, behavior: 'instant' }); }, [part, share]);
-  await page.waitForTimeout(1500); await page.evaluate(() => window.__film.stop()); await skip(0.4);
+  await page.evaluate(([id, gap]) => { const e = gap === null ? document.getElementById(id) : document.querySelector(`#${id} .words`); scrollTo({ top: e.getBoundingClientRect().top + scrollY - (gap ?? 0), behavior: 'instant' }); }, [part, words]);
+  await page.waitForTimeout(1200);
 }
-const DESK = { width: 1280, height: 720 };
+const hold = async ({ page, skip }) => { await page.evaluate(() => window.__film.stop()); await skip(0.4); };
+const team = (page, name) => page.getByRole('button', { name, exact: true });
+const tag = (page, text) => page.locator('#opponent .tag').filter({ hasText: text });
 
-const scenes = {
-  opening: drawn('opening', {}, async (rec) => { rec.sound('pop', rec.at('three')); rec.sound('pop', rec.at('four', 1, 's1b')); }),
-  lanes: drawn('lanes', {}, async (rec) => { rec.sound('pop', rec.at('twenty-four')); }),
-  price: drawn('price', { pointer: { x: 1180, y: 860, shown: false } }, async (rec) => {
-    const { page, cursor } = rec; rec.sound('pop', rec.at('third'));
-    await rec.until(rec.at('answer') + 0.3); cursor.shown = true;
-    await rec.point(page.locator('#ours'), { seconds: 0.6, dx: 0.6, dy: 0.7 });
-    await rec.until(rec.at('nothing') - 0.45); await rec.point(page.locator('#low'), { seconds: 0.5, dx: 0.6, dy: 0.7 });
-    await rec.until(rec.at('almost') - 0.3); await rec.point(page.locator('#high'), { seconds: 0.5, dx: 0.6, dy: 0.7 });
-  }),
-  ending: drawn('ending', {}, async (rec) => { rec.sound('stamp', rec.at('head')); }),
-
-  race: () => record('race', DESK, async (rec) => {
-    await open(rec, 'race');
-    const { page } = rec, top = await page.evaluate(() => scrollY), far = await page.evaluate(() => document.getElementById('race').offsetHeight - innerHeight);
-    const from = rec.at('raced') - 0.1, to = rec.at('second') + 0.2;
+const live = {
+  race: () => // The big yard number painted under the captions is left off the grass here.
+    record('race', { ...DESK, prepare: () => { const write = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) { if (!/^\d+$/.test(text)) write.call(this, text, ...rest); }; } }, async (rec) => {
+    const { page } = rec; await open(rec, 'race'); await hold(rec);
+    const top = await page.evaluate(() => scrollY), far = await page.evaluate(() => document.getElementById('race').offsetHeight - innerHeight);
+    const from = rec.at('race') - 0.2, to = rec.total - 0.1;
     // The page is scrolled by hand speed: slow away, steady, slow to stop.
     const share = (t) => { const v = Math.min(1, Math.max(0, (t - from) / (to - from))); return v * v * (3 - 2 * v) * 0.35 + v * 0.65; };
-    while (rec.now() < rec.total - 0.001) { await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top + (far * 0.93) * share(rec.now())); await rec.frame(); }
+    await rec.label(2, 'Race each man against himself');
+    while (rec.now() < rec.total - 0.001) { await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top + far * 0.93 * share(rec.now())); await rec.frame(); }
   }),
 
-  opponent: () => record('opponent', { width: 1440, height: 810, sharp: 1.5, pointer: { x: 760, y: 700 } }, async (rec) => {
-    const { page } = rec;
-    await page.goto(SITE, { waitUntil: 'load' }); await page.waitForTimeout(3500);
-    await page.evaluate(() => { const e = document.querySelector('#opponent .words'); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 40, behavior: 'instant' }); });
-    await page.waitForTimeout(700); await page.getByRole('button', { name: 'Detroit', exact: true }).click(); await page.waitForTimeout(1500);
-    await page.evaluate(() => window.__film.stop()); await rec.skip(0.4);
-    const tag = (text) => page.locator('#opponent .tag').filter({ hasText: text });
-    await rec.until(rec.at('line') - 0.5);
-    await rec.point(page.getByRole('button', { name: 'Dallas', exact: true }), { seconds: 0.9 });
-    await rec.until(rec.at('carolina') - 0.45); await rec.click(page.getByRole('button', { name: 'Carolina', exact: true }), { seconds: 0.45, dx: 0.6, dy: 0.65 });
-    await rec.until(rec.at('first')); await rec.point(page.locator('#opponent li').first(), { dx: 0.4, dy: 0.7, seconds: 0.7 });
-    await rec.until(rec.at('other') - 0.2); await rec.point(tag('Others'), { dx: 0.8, dy: 1.1, seconds: 0.7 });
-    await rec.until(rec.at('carolina', 2) - 0.35); await rec.point(tag('Carolina'), { dx: 0.8, dy: 1.1, seconds: 0.6 });
-    await rec.until(rec.at('see', 1, 's5b') - 0.55); await rec.click(page.locator('#opponent .main-button'), { dx: 0.7, dy: 0.7, seconds: 0.6 });
-    const t = rec.now(); [0.32, 0.46, 0.6].forEach((d) => rec.sound('pop', t + d));
-    // The picture closes in on the answer, top left, while Lily says how often it holds.
-    rec.zoom = { from: rec.at('over', 1, 's5b') - 0.7, to: rec.at('three', 1, 's5b') + 0.5, by: 1.5 };
+  opponent: () => record('opponent', { ...PAGE, pointer: { x: 760, y: 640 } }, async (rec) => {
+    const { page } = rec; await open(rec, 'opponent', 40); await hold(rec);
+    await rec.until(rec.at('one') - 0.1); await rec.label(1, "Pick this week's opponent");
+    await rec.until(rec.at('pick') - 0.5); await rec.point(team(page, 'Dallas'), { seconds: 0.9 });
+    await rec.until(rec.at('denver') - 0.5); await rec.click(team(page, 'Denver'), { seconds: 0.45, dx: 0.6, dy: 0.65 });
+    await rec.until(rec.at('two', 1, 'c2') - 0.1); await rec.label(2, 'Read their habit');
+    await rec.until(rec.at('habit', 1, 'c2') - 0.4); await rec.point(page.locator('#opponent li').first(), { dx: 0.4, dy: 0.7, seconds: 0.7 });
+    await rec.until(rec.at('other', 1, 'c2') - 0.2); await rec.point(tag(page, 'Others'), { dx: 0.8, dy: 1.1, seconds: 0.7 });
+    await rec.until(rec.at('denver', 1, 'c2') - 0.35); await rec.point(tag(page, 'Denver'), { dx: 0.8, dy: 1.1, seconds: 0.6 });
+    await rec.until(rec.at('three', 2, 'c2')); await rec.glide({ x: rec.cursor.x + 26, y: rec.cursor.y + 18 }, 0.9);
+  }),
+
+  check: () => record('check', { ...PAGE, pointer: { x: 620, y: 420 } }, async (rec) => {
+    const { page } = rec; await open(rec, 'opponent', 40); await team(page, 'Denver').click(); await page.waitForTimeout(1500); await hold(rec);
+    await rec.until(rec.at('check') - 0.2); await rec.click(page.locator('#opponent .main-button'), { dx: 0.7, dy: 0.7, seconds: 0.7 });
+    const t = rec.now(); for (let k = 0; k < 9; k += 1) rec.sound('pop', t + 0.3 + k * 0.07);
     const said = page.locator('#opponent .words p').nth(1);
-    await rec.until(rec.at('really', 1, 's5b') + 0.2); await rec.point(said, { dx: 0.2, dy: 1.04, seconds: 0.6 });
-    await rec.until(rec.at('page', 1, 's5b') - 0.3); await rec.point(said, { dx: 0.47, dy: 1.04, seconds: 0.7 });
-    await rec.until(rec.at('situation', 1, 's5b') - 0.5); await rec.point(tag('Others'), { dx: 0.3, dy: 1.2, seconds: 0.8 });
-    await rec.until(rec.at('six', 1, 's5b') - 0.5); await rec.point(tag('Carolina'), { dx: 0.35, dy: -0.9, seconds: 0.8 });
+    await rec.until(rec.at('passed') - 0.4); await rec.point(said, { dx: 0.2, dy: 1.04, seconds: 0.6 });
+    await rec.until(rec.at('six')); await rec.label('', 'They called 6 passes in 9');
+    await rec.until(rec.at('page') - 0.6); await rec.point(said, { dx: 0.5, dy: 1.04, seconds: 0.7 });
+    await rec.label('', 'The page said 6.0'); await rec.until(rec.at('said') + 0.4); await rec.point(tag(page, 'Denver'), { dx: 0.5, dy: 1.2, seconds: 0.9 });
   }),
 
   scout: () => record('scout', { ...DESK, pointer: { x: 700, y: 560 } }, async (rec) => {
-    const { page } = rec;
-    await page.goto(SITE, { waitUntil: 'load' }); await page.waitForTimeout(3500);
-    await page.evaluate(() => { const e = document.querySelector('#scout .words'); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 70, behavior: 'instant' }); });
-    await page.waitForTimeout(700); const slider = page.locator('#scout [role=slider]'); await slider.focus(); await page.keyboard.press('Home'); await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(1200);
-    await page.evaluate(() => window.__film.stop()); await rec.skip(0.4);
-    const knob = slider.locator('.size-7'); await rec.point(knob, { seconds: 0.7, dx: 0.6, dy: 0.6 });
-    await rec.until(rec.at('sets') - 0.05); rec.cursor.press = 0.01; rec.sound('click'); await page.mouse.down();
-    const box = await slider.boundingBox(), y = rec.cursor.y; await rec.glide({ x: box.x + box.width * ((89 - 50) / 45), y }, 2.0); await page.mouse.up(); rec.sound('click');
-    await rec.until(rec.at('how') - 0.1); await rec.point(page.locator('#scout dd').first(), { dx: 0.42, dy: 0.5, seconds: 0.7 });
-    await rec.until(rec.at('take') - 0.2); await rec.point(page.locator('#scout dd').nth(1), { dx: 0.42, dy: 0.5, seconds: 0.7 });
-    await rec.until(rec.at('crediting') - 0.3); await rec.glide({ x: 1075, y: 300 }, 0.9);
+    const { page } = rec; await open(rec, 'scout', 70);
+    const slider = page.locator('#scout [role=slider]'); await slider.focus(); await page.keyboard.press('Home'); await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(1000); await hold(rec);
+    await rec.until(rec.at('one') - 0.7); await rec.point(slider.locator('.size-7'), { seconds: 0.7, dx: 0.6, dy: 0.6 }); await rec.label(1, 'Set how likely a pass was');
+    await rec.until(rec.at('set') - 0.05); rec.cursor.press = 0.01; rec.sound('click'); await page.mouse.down();
+    const box = await slider.boundingBox(), y = rec.cursor.y; await rec.glide({ x: box.x + box.width * ((89 - 50) / 45), y }, 1.9); await page.mouse.up(); rec.sound('click');
+    await rec.until(rec.at('two') - 0.1); await rec.label(2, 'Read how much to take off');
+    await rec.until(rec.at('read') - 0.4); await rec.point(page.locator('#scout dd').first(), { dx: 0.42, dy: 0.5, seconds: 0.7 });
+    await rec.until(rec.at('off')); await rec.glide({ x: rec.cursor.x + 18, y: rec.cursor.y + 10 }, 0.8);
   }),
 
   game: () => record('game', { ...DESK, pointer: { x: 330, y: 470 }, prepare: () => { let s = 11; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; } }, async (rec) => {
-    const { page } = rec; await open(rec, 'play');
+    const { page } = rec; await open(rec, 'play'); await hold(rec);
     // The first three snaps are played but not filmed, so the clip opens on the fourth.
     rec.dark = true; await rec.point(page.locator('#start'), { seconds: 0.3 }); await rec.press();
     const GUESS = [15, 16, 14], KNOW = [11, 12, 10], state = () => page.evaluate(() => ({ cue: document.getElementById('cue')?.dataset.cue || '', head: document.querySelector('#play h1').textContent, done: !!document.querySelector('[data-gain]') }));
-    let g = 0, k = 0, shown = 6;
-    for (let n = 0; n < shown; n += 1) {
+    let g = 0, k = 0;
+    for (let n = 0; n < 6; n += 1) {
       let s; const told = async () => /^You know/.test((s = await state()).head);
       while (!/^(You know|Coin flip)/.test((await state()).head)) await rec.frame();
       if (n === 3) rec.dark = false;
       const knows = await told(), box = async (p) => rec.spot(page.locator(`[data-key=${p}]`), p === 'run' ? 0.75 : 0.35, 0.72);
       // Told, he waits on the button. Guessing, he waits between the two.
-      const [r, p] = [await box('run'), await box('pass')], wait = knows ? (/pass/.test(s.head) ? p : r) : { x: (r.x + p.x) / 2, y: r.y + 4 };
-      const goal = wait, from = { x: rec.cursor.x, y: rec.cursor.y }; let i = 0;
+      const [r, p] = [await box('run'), await box('pass')], goal = knows ? (/pass/.test(s.head) ? p : r) : { x: (r.x + p.x) / 2, y: r.y + 4 };
+      const from = { x: rec.cursor.x, y: rec.cursor.y }; let i = 0;
       while (!(s = await state()).cue) { i += 1; const v = Math.min(1, i / 11), e = v * v * (3 - 2 * v); rec.cursor.x = from.x + (goal.x - from.x) * e; rec.cursor.y = from.y + (goal.y - from.y) * e; await page.mouse.move(rec.cursor.x, rec.cursor.y); await rec.frame(); }
       const late = knows ? KNOW[k++] : GUESS[g++], aim = s.cue === 'pass' ? p : r;
       if (knows) for (let j = 0; j < late; j += 1) await rec.frame(); else { for (let j = 0; j < late - 7; j += 1) await rec.frame(); await rec.glide(aim, 7 / 30); }
@@ -101,4 +94,4 @@ const scenes = {
   }),
 };
 const wanted = process.argv.slice(2);
-for (const [id, film] of Object.entries(scenes)) if (!wanted.length || wanted.includes(id)) { const t = Date.now(); await film(); console.log(`  filmed in ${((Date.now() - t) / 1000).toFixed(0)} s`); }
+for (const id of wanted.length ? wanted : Object.keys(CLIPS)) { const t = Date.now(); await (live[id] ?? drawn(id))(); console.log(`  filmed in ${((Date.now() - t) / 1000).toFixed(0)} s`); }

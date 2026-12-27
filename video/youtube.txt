@@ -2,7 +2,9 @@ Title:
 Head Start: what knowing a pass is coming is worth, in Combine speed (voice: elevenlabs.io)
 
 Description:
-The same NFL edge rusher starts faster when he knows a pass is coming. We raced 25 of them against themselves, priced the difference in Combine speed, and built a page that shows a defense which habits an offense is giving away.
+The same NFL edge rusher starts faster when he knows a pass is coming. So a scout can't tell how much of a fast start is the man, and a coach doesn't know which plays his rushers should see coming.
+
+Head Start separates the two in three steps: how likely a pass looked before every snap, 25 edge rushers raced against themselves, and a price for knowing in Combine speed. Then it shows a coach and a scout how to use it.
 
 Play six snaps and see what knowing is worth to you: https://head-start-snap.pages.dev
 

@@ -1,0 +1,15 @@
+# id: what Lily says. A bar ends a caption. {shown=spoken} writes a number the short way.
+p1: An edge rusher's job is to reach the quarterback|before he throws.|So NFL teams look for men who start fast.
+p2: But watch one man, twice in the same game.|On a play that could be a run or a pass:|{3.59=three point five nine} yards per second.|Late in the game, when everyone knows|a pass is coming: {4.07=four point oh seven}.
+p3: Same man, same legs.|So two people have a problem.|The scout can't tell how much|of a fast start is the man.|And the coach doesn't know which plays|his rushers should see coming.
+h1: Head Start separates the two, in three steps.|Step one: before every snap,|we work out how likely a pass looks,|from the down, the distance,|the score and the clock.
+h2: Step two: we race each man against himself,|guessing against knowing.|After a second and a half,|{24 of 25=twenty-four of twenty-five} are ahead,|by {16=sixteen} inches on average.
+h3: Step three: we put a price on it.|Knowing is worth about a third|of a yard per second of Combine speed.|That's our main estimate,|and the entry shows how it moves|when you count differently.
+c1: Here's how a coach uses it.|One: pick this week's opponent. Denver.
+c2: Two: read their habit.|On first and ten from shotgun,|other teams pass two times in three.|Denver, more than three in four.
+c3: Three: tell your rushers.|When you see this look, play the pass.|We found no sign that rushers|use these habits today,|so there is a head start left to teach.
+c4: Then check it after the game.|Denver passed six times in nine,|just what the page said.
+s1: Here's how a scout uses it.|One: set how likely a pass was on the play.|Two: read how much to take off.
+s2: Three: credit the man with the rest.|Our rusher's {4.07=four point oh seven}|becomes {3.71=three point seven one},|close to what he ran when he was guessing.
+t1: And you can feel it yourself. Play six snaps.|Half the time you guess,|half the time you know.
+t2: Head Start.|Know how much was the man,|and how much was knowing.

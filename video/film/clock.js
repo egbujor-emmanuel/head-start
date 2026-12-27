@@ -61,7 +61,25 @@
     ring.style.transform = `scale(${0.35 + press})`;
   };
 
+  // One small line of words, with a soft edge and nothing behind it. Never a box.
+  const EDGE = '0 0 .1em rgba(12,38,26,.95), 0 0 .22em rgba(12,38,26,.8), 0 .04em .12em rgba(12,38,26,.8)';
+  const line = (id, css) => {
+    let e = document.getElementById(id);
+    if (!e) { e = document.createElement('div'); e.id = id; e.style.cssText = 'position:fixed;z-index:2147483600;pointer-events:none;margin:0;color:#fff;white-space:nowrap;font-family:Saira,sans-serif;font-weight:700;line-height:1.15;' + css; document.documentElement.append(e); }
+    return e;
+  };
+
   window.__film = {
+    caption(text) { const e = line('film-caption', `left:64%;bottom:4.2vh;transform:translateX(-50%);font-size:1.85vw;text-shadow:${EDGE};`); if (e.textContent !== (text ?? '')) e.textContent = text ?? ''; },
+    /** The number and name of the step being shown on the live site. */
+    label(step) {
+      const e = line('film-step', `left:64%;top:4.6vh;transform:translateX(-50%);display:flex;align-items:center;gap:.8vw;font-size:2.3vw;text-shadow:${EDGE};`);
+      const now = step ? step.join(' ') : ''; if (e.dataset.now === now) return; e.dataset.now = now; e.replaceChildren(); if (!step) return;
+      const disc = document.createElement('b'), name = document.createElement('span'); disc.textContent = step[0]; name.textContent = step[1];
+      disc.style.cssText = 'display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:#ffd23c;color:#14231b;text-shadow:none;line-height:1'; if (step[0]) e.append(disc); e.append(name);
+    },
+    /** For scenes that move the pointer themselves. */
+    point(p) { if (!p) { if (pointer) pointer.style.opacity = '0'; return; } draw(p); pointer.style.opacity = String(p.shown ?? 1); },
     stop() {
       if (stopped) return;
       time = performance.now(); timeAtStop = time; dateAtStop = realDate(); stopped = true;
@@ -76,7 +94,8 @@
       timers.clear();
       for (const id of [...waiting.keys()]) realFrame(() => fire(id));
     },
-    async step(ms, cursor) {
+    async step(ms, cursor, caption) {
+      this.caption(caption);
       this.stop();
       // Scroll news reaches the page before the next real frame, so let it land first.
       await new Promise((done) => realFrame(() => done()));
@@ -92,8 +111,7 @@
       const now = waiting;
       waiting = new Map();
       for (const run of now.values()) run(time);
-      if (cursor) draw(cursor); else if (pointer) pointer.style.opacity = '0';
-      if (cursor && pointer) pointer.style.opacity = '1';
+      if (cursor !== 'scene') this.point(cursor);
       return new Promise((done) => realFrame(() => realFrame(() => done())));
     },
   };

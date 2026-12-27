@@ -14,18 +14,19 @@ export async function record(id, { width = 1600, height = 900, sharp = 1, pointe
   if (prepare) await context.addInitScript(prepare);
   const page = await context.newPage(); page.setDefaultTimeout(60_000);
   const bad = []; page.on('pageerror', (e) => bad.push(e.message));
-  const { cues, starts, total } = layout(id);
+  const { cues, starts, captions, total } = layout(id);
   mkdirSync(`${HERE}/clips`, { recursive: true });
   const ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${1920 * sharp}:${1080 * sharp}`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', `${HERE}/clips/${id}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
   const finished = new Promise((ok, no) => ffmpeg.on('close', (code) => (code === 0 ? ok() : no(new Error(`ffmpeg ended with ${code}`)))));
   const cursor = { x: width * 0.6, y: height * 0.62, press: 0, shown: !!pointer, ...(pointer ?? {}) }, sounds = [], each = [];
   let frames = 0;
   const now = () => frames / FPS;
-  const step = async () => { if (cursor.press > 0) cursor.press = Math.min(1, cursor.press + 1 / 14); await page.evaluate(([ms, c]) => window.__film.step(ms, c), [1000 / FPS, cursor.shown ? { ...cursor } : null]); for (const f of each) await f(); };
+  const step = async () => { if (cursor.press > 0) cursor.press = Math.min(1, cursor.press + 1 / 14); const said = rec.dark || rec.quiet ? '' : captions.find(({ from, to }) => now() >= from && now() < to)?.text ?? ''; await page.evaluate(([ms, c, text]) => window.__film.step(ms, c, text), [1000 / FPS, rec.scene ? 'scene' : cursor.shown ? { ...cursor } : null, said]); for (const f of each) await f(); };
   const frame = async () => { await step(); if (rec.dark) return; const jpg = await page.screenshot({ type: 'jpeg', quality: 95, animations: 'allow', caret: 'initial' }); if (!ffmpeg.stdin.write(jpg)) await new Promise((r) => ffmpeg.stdin.once('drain', r)); frames += 1; };
   const rec = {
-    dark: false, zoom: null, page, cues, now, total, cursor, each, frame,
+    dark: false, quiet: false, scene: false, zoom: null, page, cues, now, total, cursor, each, frame,
     at(word, nth = 1, line = Object.keys(cues)[0]) { const hit = cues[line].filter(({ w }) => plain(w) === word)[nth - 1]; if (!hit) throw new Error(`${id}: no "${word}" number ${nth}`); return hit.s; },
+    async label(n, text) { await page.evaluate((s) => window.__film.label(s), text ? [n, text] : null); },
     async until(time) { while (now() < time - 0.001) await frame(); },
     async skip(seconds) { for (let i = 0; i < seconds * FPS; i += 1) await step(); },
     async spot(target, dx = 0.5, dy = 0.5) { const b = await target.boundingBox(); if (!b) throw new Error(`${id}: nothing to point at`); return { x: b.x + b.width * dx, y: b.y + b.height * dy }; },
