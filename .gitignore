@@ -20,3 +20,8 @@ video/film/*.log
 video/*.mp4
 video/film/first-cut/clips/
 video/film/first-cut/*.mp4
+# working notes, kept on this computer only
+PRD.md
+SUBMISSION.md
+submit/
+work/

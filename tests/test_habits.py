@@ -53,7 +53,7 @@ def test_the_packed_page_is_whole_and_agrees_with_the_study():
         assert abs(p / n + (y - p) / (n + habits.FULL_TRUST) - row["plan"]) < .001
 
 
-@pytest.mark.skipif(not Path("results/long_third.json").exists(), reason="needs the results")
+@pytest.mark.skipif(not Path("data/pq/player_play.parquet").exists(), reason="needs the contest files")
 def test_the_opening_pair_shares_one_formation():
     import duckdb
     o = json.loads(Path("results/long_third.json").read_text())["opening pair"]
