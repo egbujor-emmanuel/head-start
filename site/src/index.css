@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@font-face { font-family: Saira; font-weight: 500; font-display: swap; src: url(/saira-semi-condensed-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Saira; font-weight: 700; font-display: swap; src: url(/saira-semi-condensed-latin-700-normal.woff2) format("woff2"); }
+/* Words beside the field on a wide screen or a phone held sideways, above and below it otherwise. Same test as isWide() in director.ts. */
+@custom-variant wide (@media (min-width: 900px) or ((orientation: landscape) and (max-height: 599px)));
+@custom-variant narrow (@media not ((min-width: 900px) or ((orientation: landscape) and (max-height: 599px))));
+@theme {
+  --color-turf: #1d6140; --color-mown: #236d48; --color-zone: #144a30; --color-paint: #ffffff; --color-know: #ffd23c; --color-ink: #14231b; --color-quiet: #cfe3d7;
+  --font-sans: Saira, "Arial Narrow", sans-serif;
+}
+@layer base {
+html { background: var(--color-turf); color: var(--color-paint); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font: 500 17px/1.42 var(--font-sans); overflow-x: clip; }
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+h1, h2 { font-weight: 700; font-size: clamp(1.72rem, 1.25rem + 1.65vw, 2.5rem); line-height: 1.1; letter-spacing: -.012em; text-wrap: balance; }
+p { text-wrap: pretty; }
+button, select, input { font: inherit; color: inherit; }
+button, select { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--color-paint); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+}
+@layer components {
+.stage { position: fixed; inset: 0; width: 100%; height: 100lvh; }
+/* A long lens on a small toy: the far and near edges fall out of focus. */
+.lens { position: fixed; inset: 0; height: 100lvh; pointer-events: none; }
+@media (min-width: 900px) and (pointer: fine) {
+  .lens::before, .lens::after { content: ""; position: absolute; inset-inline: 0; height: 17%; backdrop-filter: blur(5px); }
+  .lens::before { top: 0; mask-image: linear-gradient(#000 25%, transparent); }
+  .lens::after { bottom: 0; height: 12%; mask-image: linear-gradient(transparent, #000 85%); }
+}
+.words { width: min(100% - 2.5rem, 25.5rem); margin-inline: 1.25rem; }
+@media (min-width: 900px) { .words { margin-inline: clamp(2rem, 5vw, 5.5rem); } }
+@media (orientation: landscape) and (max-height: 599px) { .words { width: 47vw; margin-inline: 2rem; } }
+.main-button { background: var(--color-paint); color: var(--color-ink); font-weight: 700; font-size: 1.2rem; line-height: 1.2; padding: .85rem 1.25rem; border-radius: 4px; transition: transform .12s; }
+.main-button:active, .key:active { transform: translateY(2px); }
+.plain-button { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; padding: .85rem .25rem; }
+.key { background: var(--color-paint); color: var(--color-ink); font-weight: 700; font-size: 1.4rem; line-height: 1.15; padding: .95rem 1rem; border-radius: 4px; }
+.key small { display: block; font-weight: 500; font-size: .95rem; color: #4f6057; }
+@media (pointer: coarse) { .key small { display: none; } .key { padding-block: 1.35rem; } }
+.key[data-lit="true"] { background: var(--color-know); }
+.tag { position: fixed; pointer-events: none; top: 0; left: 0; white-space: nowrap; font-weight: 700; line-height: 1.1; padding: .22rem .5rem .28rem; border-radius: 3px; visibility: hidden; will-change: transform; }
+}
+.print-only { display: none; }
+@media print {
+  html, body { background: #fff; color: #14231b; }
+  #root > *:not(main), main > *:not(#opponent), #opponent > div > *:not(.print-only) { display: none !important; }
+  iframe { display: none; }
+  #opponent > div { display: block; min-height: 0; padding: 0; opacity: 1 !important; }
+  .print-only { display: block; padding: 1cm; }
+  .print-only table { width: 100%; border-collapse: collapse; margin-top: .6cm; font-size: 13pt; }
+  .print-only th, .print-only td { text-align: left; padding: .18cm .2cm; border-bottom: 1px solid #14231b; }
+}

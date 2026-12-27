@@ -10,3 +10,6 @@ work/RECON.bak.md
 __pycache__/
 .env*
 game/opponent_page.html
+site/node_modules/
+site/dist/
+.netlify/

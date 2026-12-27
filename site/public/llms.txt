@@ -1,0 +1,9 @@
+# Head Start
+
+> What knowing a pass is coming is worth to an NFL edge rusher. Made for the NFL Big Data Bowl 2027.
+
+The page has four parts: a six-snap reaction game, a race between the average edge rusher who could not tell and the same men when a pass was near sure, a page of the 2025 run and pass habits of all 32 offenses, and a slider that says how much of a fast start to credit to the situation.
+
+- [The page](/)
+- [Opponent counts, CC BY-SA 4.0](/opponents.json)
+- [nflverse play-by-play](https://github.com/nflverse/nflverse-data)
