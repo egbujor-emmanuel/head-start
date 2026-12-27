@@ -17,3 +17,4 @@ video/film/node_modules/
 video/film/clips/
 video/film/out/
 video/film/*.log
+video/*.mp4
