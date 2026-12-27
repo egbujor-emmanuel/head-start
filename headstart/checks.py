@@ -45,6 +45,7 @@ def passes(q: pd.DataFrame) -> dict:
     known = q.dropna(subset=["wide"])
     known = known.assign(band=pd.qcut(known.wide, 8, labels=False))
     return {"all": slope(q, "s10"), "down and distance held fixed": slope(q, "s10", "situation"), "1st and 10 from shotgun only": slope(q[(q.down == 1) & (q.ytg == 10) & (q.form == "shotgun")], "s10"),
+            **{f"{name} down from shotgun": slope(q[(q.down == n) & (q.form == "shotgun")], "s10") for n, name in ((1, "1st"), (2, "2nd"), (3, "3rd"))},
             "odds know the exact formation, and it is held fixed": slope(q.assign(B=q.B_form), "s10", "form"), "odds know formation and receivers": slope(q.assign(B=q.B_seen), "s10", "form"),
             "no hurry-up": slope(q[q.nh == 0], "s10"), "ball position known": slope(known, "s10"), "ball position known, width held fixed": slope(known, "s10", "band"),
             "league get-off time, seconds": slope(q, "player_get_off")}

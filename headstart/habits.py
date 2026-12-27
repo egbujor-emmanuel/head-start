@@ -34,7 +34,10 @@ def from_earlier_weeks(o: pd.DataFrame) -> pd.DataFrame:
     w = o.groupby(KEY + ["week"]).agg(sum=("gap", "sum"), size=("gap", "size"), passes=("y", "sum")).reset_index().sort_values(KEY + ["week"])
     past = w.groupby(KEY)[["sum", "size", "passes"]].cumsum() - w[["sum", "size", "passes"]]
     w = w.assign(habit=past["sum"] / (past["size"] + FULL_TRUST), seen=past["size"], rate=past["passes"] / past["size"])
-    q = o.merge(w[KEY + ["week", "habit", "seen", "rate"]], on=KEY + ["week"])
+    team = o.groupby(["season", "off", "week"]).gap.agg(["sum", "size"]).reset_index().sort_values(["season", "off", "week"])
+    before = team.groupby(["season", "off"])[["sum", "size"]].cumsum() - team[["sum", "size"]]
+    team = team.assign(lean=before["sum"] / (before["size"] + FULL_TRUST))       # the simple rival: one number for the whole offense
+    q = o.merge(w[KEY + ["week", "habit", "seen", "rate"]], on=KEY + ["week"]).merge(team[["season", "off", "week", "lean"]], on=["season", "off", "week"])
     return q[q.week >= FIRST_WEEK].sort_values(["game_id", "play_id"], ignore_index=True)
 
 
@@ -98,16 +101,16 @@ def page(o: pd.DataFrame, season: int, off: str, week: int) -> pd.DataFrame:
 
 
 def printed(q: pd.DataFrame) -> pd.DataFrame:
-    """One row per offense, week and look it used: snaps, passes, and three forecasts made before the game: the situation, the page, and the plain tendency sheet."""
+    """One row per offense, week and look it used: snaps, passes, and four forecasts made before the game: the situation, the page, one number for the whole offense, and the plain tendency sheet."""
     g = q.assign(both=(q.p + q.habit).clip(.01, .99)).groupby(["season", "off", "week"] + LOOK).agg(n=("y", "size"), y=("y", "sum"), p=("p", "sum"), var=("p", lambda v: float((v * (1 - v)).sum())),
-                 both=("both", "sum"), var_both=("both", lambda v: float((v * (1 - v)).sum())), habit=("habit", "first"), seen=("seen", "first"), rate=("rate", "first")).reset_index()
-    return g[g.seen >= LEAST].assign(said=lambda v: v.p + v.n * v.habit, tendency=lambda v: v.n * v.rate)
+                 both=("both", "sum"), var_both=("both", lambda v: float((v * (1 - v)).sum())), habit=("habit", "first"), seen=("seen", "first"), rate=("rate", "first"), lean=("lean", "first")).reset_index()
+    return g[g.seen >= LEAST].assign(said=lambda v: v.p + v.n * v.habit, tendency=lambda v: v.n * v.rate, single=lambda v: v.p + v.n * v.lean)
 
 
 def record(q: pd.DataFrame, seed: int = 27) -> dict:
-    """Print the page for every offense and week. How often does it land closer to the passes then called than the situation alone, or than a plain tendency sheet?"""
+    """Print the page for every offense and week. How often does it land closer to the passes then called than the situation alone, than one number per offense, or than a plain tendency sheet?"""
     g = printed(q); rng = np.random.default_rng(seed); by = ["season", "off", "week"]
-    week = lambda v: v.groupby(by)[["n", "y", "p", "said", "tendency", "var", "both", "var_both"]].sum()
+    week = lambda v: v.groupby(by)[["n", "y", "p", "said", "tendency", "single", "var", "both", "var_both"]].sum()
     miss = lambda w, x: (w.y - w[x]).abs()
     share = lambda b: round(100 * float((b > 0).mean()))
 
@@ -123,10 +126,12 @@ def record(q: pd.DataFrame, seed: int = 27) -> dict:
 
     w, every = week(g[g.habit.abs() >= CLEAR]), week(g)
     b, s, a = miss(w, "p") - miss(w, "said"), miss(w, "tendency") - miss(w, "said"), miss(every, "tendency") - miss(every, "said")
+    c = miss(w, "single") - miss(w, "said")
     return {"pages with a clear habit used that week": len(b), "page closer": int((b > 0).sum()), "%": share(b), "range90, offenses resampled": spread(b), "by season": {str(y): {"weeks": len(v), "%": share(v)} for y, v in b.groupby("season")},
             "snaps a week": round(float(w.n.mean()), 1), "average miss, passes": {x: round(float(miss(w, k).mean()), 2) for x, k in (("situation", "p"), ("page", "said"), ("tendency sheet", "tendency"))},
             "if habits were only noise, %": yardstick(w, "p", "var"), "if every habit were exactly true, %": yardstick(w, "both", "var_both"),
-            "closer than the tendency sheet, %": share(s), "the same on every look seen 15 times": {"weeks": len(a), "%": share(a), "range90": spread(a), "average miss, passes": {"page": round(float(miss(every, "said").mean()), 2), "tendency sheet": round(float(miss(every, "tendency").mean()), 2)}}}
+            "closer than the tendency sheet, %": share(s), "the same on every look seen 15 times": {"weeks": len(a), "%": share(a), "range90": spread(a), "average miss, passes": {"page": round(float(miss(every, "said").mean()), 2), "tendency sheet": round(float(miss(every, "tendency").mean()), 2)}},
+            "against one number per offense": {"page closer, %": share(c), "range90": spread(c), "average miss, passes": round(float(miss(w, "single").mean()), 2)}}
 
 
 def forward(o: pd.DataFrame) -> dict:

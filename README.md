@@ -30,7 +30,7 @@ python -m pytest tests
 python -m headstart.check_entry
 ```
 
-You should see 28 passed and 2 skipped, then "problems 0". The two skipped tests need the contest files and run once you add them.
+You should see 30 passed and 2 skipped, then "problems 0". The two skipped tests need the contest files and run once you add them.
 
 **Run the website on your own machine.** You need Node.js.
 
@@ -68,7 +68,7 @@ Five minutes, in this order:
 | Does it repeat in games we had not used? | On real passes, yes: 0.118 yards per second for each doubling of the odds, then 0.126 in preseason and playoff games. The plan was [locked first](PLAN_UNSEEN.md) |
 | What is it worth? | 0.33 yards per second of tracked Combine top speed (90% range 0.13 to 0.57), a regular-season estimate |
 | What do rushers leave behind? | Offenses keep their habits from game to game, and rushers show no sign of using them |
-| Can a coach use that? | One page per opponent. Over 950 team-weeks with a clear habit, it came closer to the real number of passes than the situation alone 59% of the time |
+| Can a coach use that? | One page per opponent. Over 950 team-weeks with a clear habit, it came closer to the real number of passes than the situation alone 59% of the time. One number per offense does nearly as well on the count; the page shows which looks to play as run and which as pass |
 
 ![Opponent page for Carolina. On 1st and 10 from under center it gives a pass 22%, against 33% for others. Then the real snaps land.](figures/7_opponent_page.gif)
 

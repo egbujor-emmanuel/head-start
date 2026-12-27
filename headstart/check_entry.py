@@ -31,7 +31,6 @@ X, Y = hb["the two examples"]
 sw = one["stopwatch 40 time"]
 ppr = val["regular season"]["points per yd/s"]
 jp = val["regular season"]["points on the full jump"]
-sh = ck["the race on shotgun snaps only"]
 sc = ck["a season of rushes after the scout's correction"]
 k3 = "odds know the exact formation, and it is held fixed"
 r2 = lambda v, n=2: f"{round(v, n) + 0:.{n}f}"
@@ -45,6 +44,11 @@ assert (
     and us["difference"]["range90"][0] > 0
 )
 assert o["man"] == "Tavius Robinson" and o["formation"] == "shotgun" and o["receivers"] == "3x1"
+solo = rec["against one number per offense"]
+public = json.load(open("site/src/data/opponents.json", encoding="utf-8"))  # the website's own counts, from public play-by-play
+then = next(w for w in public["teams"]["DEN"]["looks"]["1|10+|shotgun"] if w[0] == 18)
+third = {k: v["yards per second"] for k, v in lt["third and 10+ against shorter"].items()}
+assert all(third[k]["range90"][1] < 0 for k in ("regular season", "preseason and playoffs")) and third["2024"]["range90"][1] > 0
 want = [
     ("flip", o, f"moving at {r2(o['coin flip']['speed after 1.0 s'])} yards"),
     ("sure", o, f"moving at {r2(o['near sure']['speed after 1.0 s'])}."),
@@ -55,9 +59,9 @@ want = [
     ("16in", race["lead after 1.5 s, inches"], "16 inches"),
     ("sooner", race["head start in seconds, to the spot he reaches in 1.0 s when guessing"], "0.07 seconds"),
     ("all", P["all"], f"Overall it is {r2(P['all']['est'])}"),
-    ("1st&10", P["1st and 10 from shotgun only"], f"shotgun alone it is {r2(P['1st and 10 from shotgun only']['est'])}"),
+    ("down held", P["down and distance held fixed"], f"With down and distance held fixed it is {r2(P['down and distance held fixed']['est'])}"),
+    ("by down", 0, f"first down ({r2(P['1st down from shotgun']['est'])}) and weakest on third ({r2(P['3rd down from shotgun']['est'])})"),
     ("form", P[k3], f"held fixed, it is {r2(P[k3]['est'])}"),
-    ("shotgun race", sh, f"all {sh['men']} men" if sh["quicker"] == sh["men"] else f"{sh['quicker']} of {sh['men']} men"),
     ("width", P["ball position known"], f"from {r2(P['ball position known']['est'])} to {r2(P['ball position known, width held fixed']['est'])}"),
     ("center tracked", P["ball position known"]["rows"] / P["all"]["rows"], "one rush in ten"),
     ("hurry", P["no hurry-up"]["est"], "still 0.12"),
@@ -103,12 +107,13 @@ want = [
     ("%", 0, f"{rec['%']}% of the time ({rec['range90, offenses resampled'][0]} to {rec['range90, offenses resampled'][1]})"),
     ("noise", 0, f"noise would give {rec['if habits were only noise, %']}%"),
     ("miss", 0, f"miss was {r2(am['page'])} passes, against {r2(am['situation'])} for the situation alone and {r2(am['tendency sheet'])} for"),
+    ("one number", 0, f"misses by {r2(solo['average miss, passes'])}, and the page beats it only {solo['page closer, %']}% of the time ({solo['range90'][0]} to {solo['range90'][1]})"),
+    ("public counts", 0, f"counts that Denver game as {then[2]} of {then[1]} and has the page closer in {public['proof']['closer']}% of weeks"),
     ("fifth", la["share of snaps where the habit moves the chance by 5 points"], "One snap in five"),
     ("half", hb["clear habits that lean to the run, % of snaps"], "half of those point to the run"),
     ("inch", hb["worth, if he started on it as he does on the situation, yd/s"] * race["lead after 1.0 s, inches"] / men["mean gain"], "about one per snap"),
     ("fakes", 0, f"{hb['under-center first-down passes that were play fakes, %']}% of first-down"),
     ("scout", sc, "hardly changes the order"),
-    ("table2", 0, "| 0 | " + " | ".join(r2(H["price"] * i / 3) for i in (1, 2, 3)) + " |"),
     (
         "jump",
         0,

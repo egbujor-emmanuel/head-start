@@ -28,6 +28,33 @@
      0.199
     ]
    },
+   "1st down from shotgun": {
+    "rows": 2296,
+    "men": 55,
+    "est": 0.135,
+    "range90": [
+     0.094,
+     0.178
+    ]
+   },
+   "2nd down from shotgun": {
+    "rows": 2871,
+    "men": 56,
+    "est": 0.099,
+    "range90": [
+     0.067,
+     0.132
+    ]
+   },
+   "3rd down from shotgun": {
+    "rows": 2797,
+    "men": 51,
+    "est": 0.057,
+    "range90": [
+     0.0,
+     0.114
+    ]
+   },
    "odds know the exact formation, and it is held fixed": {
     "rows": 10213,
     "men": 56,
@@ -144,6 +171,33 @@
     "range90": [
      0.085,
      0.237
+    ]
+   },
+   "1st down from shotgun": {
+    "rows": 710,
+    "men": 60,
+    "est": 0.184,
+    "range90": [
+     0.112,
+     0.255
+    ]
+   },
+   "2nd down from shotgun": {
+    "rows": 897,
+    "men": 60,
+    "est": 0.123,
+    "range90": [
+     0.069,
+     0.175
+    ]
+   },
+   "3rd down from shotgun": {
+    "rows": 1001,
+    "men": 61,
+    "est": 0.105,
+    "range90": [
+     0.031,
+     0.18
     ]
    },
    "odds know the exact formation, and it is held fixed": {

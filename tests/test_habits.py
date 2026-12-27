@@ -32,6 +32,22 @@ def test_a_page_never_sees_this_week_or_later():
     assert (a[a.week == 11].habit < b[b.week == 11].habit).all()
 
 
+def test_a_team_wide_lean_is_caught_by_one_number_and_uses_earlier_weeks_only():
+    q = habits.from_earlier_weeks(season(.12))
+    lean = q.groupby("off").lean.last()
+    assert (lean[lean.index.str[1:].astype(int) % 2 == 1] > 0).all() and (lean[lean.index.str[1:].astype(int) % 2 == 0] < 0).all()
+    a, b = (habits.from_earlier_weeks(season(.1, late=v)) for v in (0, 1))
+    upto = lambda v: v[v.week <= 10].drop_duplicates(["off", "week"]).set_index(["off", "week"]).lean
+    pd.testing.assert_series_equal(upto(a), upto(b))
+    assert np.allclose(q.lean, q.habit)               # one look per offense, so one number says it all
+
+
+def test_the_page_beats_one_number_when_habits_differ_by_look():
+    s = season(.2); other = season(-.2, seed=4).assign(form="under center", play_id=lambda v: v.play_id + 50)
+    rival = habits.record(habits.from_earlier_weeks(pd.concat([s, other], ignore_index=True)))["against one number per offense"]
+    assert rival["range90"][0] > 50
+
+
 def test_planted_habits_last_and_chance_does_not():
     real, none = (habits.slope(q.habit, q.gap, q.team) for q in (habits.from_earlier_weeks(season(s)) for s in (.12, 0)))
     assert real["range90"][0] > .8

@@ -120,6 +120,14 @@
     "page": 2.65,
     "tendency sheet": 3.09
    }
+  },
+  "against one number per offense": {
+   "page closer, %": 51,
+   "range90": [
+    49,
+    54
+   ],
+   "average miss, passes": 1.44
   }
  },
  "odds from earlier seasons only": {
